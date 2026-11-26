@@ -88,6 +88,8 @@
     baseApiUrl : getBaseApiUrl(),
     baseUIUrl : getBaseUIUrl(),
     mapsApiUrl : getMapsApiUrl(),
+    // The maps API has no hex league, so map mode asks for Star VIII's maps
+    mapsLeague : 'star-viii',
     // this may duplicate / between the base url and simulator
     baseSimulatorUrl : getBaseUIUrl() + '/simulator/index.html',
 
@@ -449,7 +451,7 @@
         var cols = this.getColsFromUrlSafely();
 
         // Load a random map from the /map API endpoint
-        let url = this.mapsApiUrl + '/map/hex/' + this.patternName + '/r/' + this.getRowsFromUrlSafely() + '/c/' + this.getColsFromUrlSafely();
+        let url = this.mapsApiUrl + '/map/' + this.mapsLeague + '/' + this.patternName + '/r/' + this.getRowsFromUrlSafely() + '/c/' + this.getColsFromUrlSafely();
         fetch(url)
         .then(res => res.json())
         .then((mapApiResult) => {
