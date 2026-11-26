@@ -263,7 +263,7 @@
       <table border="0" class="grid-holder">
         <tr>
           <td colspan="2">
-            <canvas id="canvas" width="900" height="450">
+            <canvas id="canvas" width="900" height="450" style="image-rendering: pixelated;">
             </canvas>
           </td>
         </tr>
@@ -295,8 +295,10 @@
     to turn the grid on and off.
     </p>
 
-    <p>This simulator is a two-color version of Star Wars, a three-state two-dimensional cellular automata with a
+    <p>This simulator is a two-color, hexagonal version of Star Wars, a three-state two-dimensional cellular automata with a
     birth-death rule of B2/S345, plus the requirement that a dead cell must wait 2 generations before coming alive again.
+    Each hexagon has six neighbors. The grid wraps around at its edges, so the half hexagons along the left and right
+    edges are halves of the same cells.
     </p>
 
   </div>

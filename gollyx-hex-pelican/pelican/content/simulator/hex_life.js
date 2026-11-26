@@ -24,14 +24,15 @@
 
     // http://www.mirekw.com/ca/rullex_gene.html
 
-    // Star Wars CA
+    // Star Wars CA, counted over the 6 neighbors of each hex
     ruleParams : {
       b : [2],
       s : [3, 4, 5],
       c : 4,
       tolZero : 1e-8,
       tolStable : 1e-6,
-      runningAvgMaxDim: 280,
+      // A multiple of the 120- and 240-generation cycles that hex boards settle into
+      runningAvgMaxDim: 240,
     },
 
     // // Banners
@@ -66,25 +67,22 @@
     // },
 
     // Initial Conditions:
-    s1Default: '[{"49":[93,94,95,97,98,100,101,144,145,146,147,148,149,151]},{"50":[94,95,96,97,98,99,100,101,143,144,147,149,150,151]},{"51":[93,96,97,98,99,100,101,144,145,146,147,148,150,151]},{"52":[93,94,95,96,97,98,99,100,101,143,144,145,146,148,149,150,151]},{"53":[93,95,96,97,98,99,100,101,143,144,145,148,149,150,151]},{"54":[93,94,96,97,98,100,101,143,145,146,147,149,150,151]},{"55":[93,94,95,96,98,99,100,101,143,144,145,146,148,151]},{"56":[93,94,95,96,97,98,100,101,144,146,147,148,149]},{"57":[93,94,95,96,97,99,100,144,145,146,148,149,150]},{"58":[93,94,96,97,99,100,101,144,145,147,150]},{"59":[93,94,96,97,98,99,100,101,143,144,145,149,150,151]},{"60":[93,94,95,96,98,99,100,143,144,145,146,147,149,151]},{"61":[93,94,95,96,97,99,100,101,143,144,146,147,148,149,150,151]},{"62":[93,94,95,96,97,98,99,100,144,145,146,148,149,150,151]},{"63":[93,94,96,97,98,99,101,147,149,150,151]},{"64":[93,94,96,97,98,99,100,143,144,145,146,147,149,150,151]},{"65":[93,97,98,99,100,101,143,144,145,146,147,148,149,150,151]},{"66":[93,94,95,97,98,99,100,144,147,148,150,151]},{"67":[93,95,97,99,100,101,145,146,149,150,151]},{"68":[94,95,96,97,98,99,100,101,143,144,145,146,147,148,149]},{"69":[93,95,96,97,101,143,144,148,149,150,151]},{"70":[94,95,96,97,98,99,100,143,144,146,147,148,149,150,151]},{"71":[93,94,95,96,97,98,99,101,143,144,145,146,147,148,149,150]},{"72":[93,94,96,97,98,99,100,101,143,144,149,150,151]},{"73":[93,94,95,96,97,98,101,143,145,147,148,149,150]},{"74":[93,94,96,97,99,100,101,143,144,145,146,147,148,149,150,151]},{"75":[93,94,95,96,97,99,100,101,143,145,146,147,148,150,151]},{"76":[93,94,95,97,98,100,143,145,146,147,148,149,151]},{"77":[93,94,95,96,97,98,99,100,101,143,144,145,146,147,151]},{"78":[93,94,96,97,98,99,100,101,144,145,146,149,150,151]},{"79":[93,95,96,97,98,99,100,143,146,149,151]},{"80":[93,94,95,97,98,99,100,101,143,144,145,146,147,148,149,150,151]},{"81":[93,94,95,96,97,98,99,100,101,143,144,146,147,148,149,150,151]},{"82":[93,94,95,96,98,99,100,101,143,144,145,146,147,148,149,150,151]},{"83":[93,95,97,98,99,100,101,143,144,145,146,147,148,149,150,151]},{"84":[93,94,95,96,97,99,100,101,144,145,146,147,148,149,151]},{"85":[94,96,97,98,99,144,145,146,147,148,149,150,151]},{"86":[93,94,95,96,97,98,99,100,101,143,145,146,147,148,149,150,151]},{"87":[94,95,96,97,98,100,101,143,144,146,147,149,151]},{"88":[93,94,95,96,97,98,99,100,143,144,145,146,147,148,149,150,151]},{"89":[93,94,96,97,98,99,100,101,144,145,147,148,149,150,151]},{"90":[98,100,143,144,145,146,147,148,149,151]},{"91":[93,94,96,97,98,99,100,101,143,144,146,147,148,149,150,151]},{"92":[93,94,95,96,97,98,99,100,101,143,144,145,147,148,149,150,151]},{"93":[93,94,95,96,97,99,100,143,144,145,146,147,148,149,150]},{"94":[93,95,96,97,98,99,100,143,145,146,147,148,149,150]},{"95":[93,94,95,96,97,98,99,100,101,143,145,146,147,148,149,150,151]},{"96":[93,94,95,96,97,98,99,100,101,143,144,145,146,147,148,149,150,151]},{"97":[94,95,96,97,98,99,100,101,144,146,147,148,149]}]',
-    s2Default: '[{"47":[52,53,54,55,56,57,58,59,188,189,190,191,192,194,195,196]},{"48":[54,55,56,57,58,60,188,189,190,192,193,195,196]},{"49":[52,53,55,56,57,58,59,188,189,190,191,193,194,195,196]},{"50":[52,53,54,56,58,59,60,189,190,191,192,193,194,196]},{"51":[52,53,54,55,56,57,58,188,189,190,191,192,193,195,196]},{"52":[54,56,57,58,59,60,188,189,190,192,193,194]},{"53":[53,54,55,56,57,58,59,188,189,190,191,192,194,195]},{"54":[52,53,54,57,58,60,188,189,190,192,193,194,195,196]},{"55":[52,53,54,55,56,57,59,60,190,193,194,195,196]},{"56":[52,53,54,55,56,57,58,60,188,189,190,191,192,193,194]},{"57":[52,53,55,56,57,59,60,189,190,192,193,195]},{"58":[52,53,55,57,60,188,189,192,193,194,195,196]},{"59":[52,53,55,56,57,58,60,188,189,190,191,193,194,195,196]},{"60":[53,54,55,56,57,58,59,60,188,189,190,192,193,194,196]},{"61":[53,54,55,56,57,58,60,188,189,190,192,193,194,195,196]},{"62":[52,53,54,55,56,57,58,59,60,188,190,192,196]},{"63":[52,53,56,58,59,188,189,190,191,192,193,194,195,196]},{"64":[53,54,55,57,59,60,189,190,191,192,194,195]},{"65":[53,56,57,59,60,188,189,190,191,192,195,196]},{"66":[52,53,54,56,57,58,59,188,189,190,192,194,195]},{"67":[52,53,54,56,57,58,59,189,191,193,194,195,196]},{"68":[52,53,55,56,57,58,59,60,189,190,191,192,193,194,195,196]},{"69":[52,53,54,55,56,57,58,59,60,188,189,190,192,193,194,195,196]},{"70":[52,53,54,56,57,58,59,60,188,189,190,191,192,193,194,195,196]},{"71":[52,55,57,58,59,60,190,191,192,193,195,196]},{"72":[52,53,54,55,56,57,58,59,60,189,190,191,192,193,194,195]},{"73":[52,54,55,56,58,59,60,189,190,191,192,193,194,195,196]},{"74":[52,53,54,55,56,57,58,59,188,190,191,192,193,194,195,196]},{"75":[52,53,54,55,56,188,190,191,192,193,194,195,196]},{"76":[52,53,55,56,57,58,59,60,188,190,191,192,193,194,196]},{"77":[52,53,55,56,57,58,59,60,188,189,190,191,192,193,194,195,196]},{"78":[52,53,54,55,56,57,58,59,60,188,190,191,192,194,195]},{"79":[53,55,56,57,58,59,60,189,190,191,192,193,194,195,196]},{"80":[52,54,55,56,57,58,59,60,189,190,193,194,195]},{"81":[52,53,54,55,56,58,59,60,188,189,190,191,193,194,195]},{"82":[52,53,54,55,57,58,59,60,188,189,190,191,192,193,195,196]},{"83":[52,53,54,56,58,59,60,188,189,190,191,193,195,196]},{"84":[52,53,54,55,56,57,58,59,60,189,190,191,193,194,195]},{"85":[52,53,54,55,56,57,59,60,188,189,190,191,192,193,194,195,196]},{"86":[52,55,56,57,58,60,188,189,190,191,192,193,194,195]},{"87":[52,53,55,57,58,59,60,188,189,190,191,192,194,195]},{"88":[52,54,55,56,57,58,60,189,192,193,194,196]},{"89":[53,54,55,57,58,59,60,188,189,190,191,192,193,194,196]},{"90":[52,53,54,55,56,57,58,59,60,188,189,191,192,194,195,196]},{"91":[52,53,54,55,57,58,59,60,188,189,190,192,193,194,195]},{"92":[52,53,54,55,56,58,59,60,188,189,190,191,192,193,195]},{"93":[52,53,55,56,57,58,59,188,190,191,193,194,195,196]},{"94":[52,53,54,55,56,57,59,60,189,191,192,193,194,195,196]},{"95":[52,53,54,55,56,57,58,60,188,189,190,191,192,193,195]}]',
+    // Default board: two random-fill strips per team, at the same fractions of the board as Star VIII
+    s1Default: '[{"8":[27,28,29,30,31,41,42,43,45]},{"9":[27,28,29,31,42,43,44,45]},{"10":[27,29,30,31,41,42,44,45]},{"11":[27,29,31,41,42,44]},{"12":[27,28,29,30,31,42,43,44,45]},{"13":[27,28,29,30,41,43,44,45]},{"14":[27,30,31,41,43,44]},{"15":[27,28,29,30,31,41,42,43]},{"16":[28,29,30,31,41,42,43,44,45]},{"17":[27,28,30,31,41,42,43]},{"18":[27,28,29,31,41,43]},{"19":[27,28,29,31,41,42,43,44,45]},{"20":[27,28,29,31,42,45]},{"21":[28,29,30,31,41,42,43,45]},{"22":[29,30,31,41,42,43,44,45]},{"23":[27,29,30,31,42,43,44,45]},{"24":[27,29,30,31,41,42,43,45]},{"25":[27,28,29,30,41,43,44,45]},{"26":[27,28,29,30,41,45]},{"27":[28,29,31,42,43,45]},{"28":[27,28,29,30,31,44,45]},{"29":[27,29,30,41,42,44,45]},{"30":[28,29,30,31,41,43,44]},{"31":[27,28,29,30,41,42,43,44,45]},{"32":[27,28,29,30,31,41,42,43,44,45]},{"33":[27,29,30,31,41,42,43,44,45]}]',
+    s2Default: '[{"8":[15,16,17,18,19,55,56,57]},{"9":[15,16,19,54,55,56,57]},{"10":[16,17,18,19,54,56,58]},{"11":[15,16,17,18,19,54,57,58]},{"12":[17,54,55,58]},{"13":[16,54,55,57,58]},{"14":[15,16,17,18,19,54,55,56,57,58]},{"15":[16,17,18,56,57]},{"16":[15,17,18,19,54,55,57,58]},{"17":[17,18,19,54,55,56,57]},{"18":[15,16,17,18,19,54,55,56,57,58]},{"19":[15,16,17,18,19,54,55,56,57,58]},{"20":[15,17,18,19,54,55,56,57,58]},{"21":[15,16,17,18,19,55,56,57,58]},{"22":[15,17,18,19,55,57,58]},{"23":[15,16,18,19,54,55,57]},{"24":[15,16,17,18,54,55,56,57,58]},{"25":[15,16,17,18,19,54,55,56,57,58]},{"26":[15,17,18,19,55,57,58]},{"27":[15,16,17,18,19,54,55,56,58]},{"28":[15,16,17,18,19,54,56,57,58]},{"29":[15,16,17,19,54,56,57,58]},{"30":[18,19,54,55,56,58]},{"31":[15,16,18,19,54,55,56,57,58]},{"32":[15,16,17,18,19,54,55,57,58]},{"33":[15,16,17,54,55,56,57,58]}]',
 
     // two acorns
     //s1Default: '[{"50":[60,160]},{"51":[62,162]},{"52":[59,60,63,64,65,159,160,163,164,165]}]',
     //s2Default: '[{"60":[60,160]},{"61":[62,162]},{"62":[59,60,63,64,65,159,160,163,164,165]}]',
 
     // Geometry:
-    defaultCols: 280,
-    defaultRows: 180,
-    // Cells are drawn on a pitch of cellSize + 1 px; without a cellSize URL param the grid is fit to the page width.
+    // Pointy-top hexes in rows; odd rows sit half a hex to the right (odd-r offset coordinates).
+    // Small enough that the fit-to-page cell size shows hexagons
+    defaultCols: 80,
+    defaultRows: 52,
+    // Hexes are drawn on a horizontal pitch of cellSize + 1 px; without a cellSize URL param the grid is fit to the page width.
     minCellSize: 0,
     maxCellSize: 20,
-
-    //// Stability:
-    //// Previously this was 240, but that was a bit too small for Star Wars CA
-    //// If increased to 300, it never converges if oscillators are present
-    //// This should be rule-specific
-    //runningAvgMaxDim: 280,
 
     // URLs:
     baseApiUrl : getBaseApiUrl(),
@@ -341,9 +339,11 @@
       // The following configuration/user variables can always be set,
       // regardless of whether in game mode, map mode, or sandbox mode
 
-      // Initial grid config
+      // Initial grid config: on unless ?grid=0, since the grid lines show the hexagons
       grid = parseInt(this.helpers.getUrlParameter('grid'), 10);
-      if (isNaN(grid) || grid < 1 || grid > this.grid.schemes.length) {
+      if (isNaN(grid)) {
+        grid = 1;
+      } else if (grid < 1 || grid > this.grid.schemes.length) {
         grid = 0;
       }
       this.grid.current = 1 - grid;
@@ -802,6 +802,7 @@
       if (isNaN(rows) || rows < 0 || rows > 1000) {
         rows = this.defaultRows;
       }
+      rows = this.evenRows(rows);
       if (rows >= 200) {
         // Turn off the grid
         this.grid.current = 1;
@@ -864,6 +865,19 @@
         this.rows = this.getRowsFromUrlSafely();
         this.cellSize = this.getCellSizeFromUrlSafely();
       }
+      this.rows = this.evenRows(this.rows);
+      if (this.cellSize <= 5) {
+        // Turn off the grid (game mode gets its cell size from the API)
+        this.grid.current = 1;
+      }
+    },
+
+    /**
+     * Round an odd row count down to even (minimum 2): odd rows are shifted half a hex,
+     * so the top-bottom wraparound only lines up when the row count is even.
+     */
+    evenRows : function(rows) {
+      return Math.max(2, rows - (rows % 2));
     },
 
     /**
@@ -1294,6 +1308,7 @@
           GOL.canvas.changeCelltoDead(x, y);
         }
       }
+      GOL.canvas.flush();
 
       guiTime = (new Date()) - guiTime;
 
@@ -1605,8 +1620,21 @@
       width : null,
       height : null,
       age : null,
-      cellSize : null,
-      cellSpace : null,
+
+      // Pixel map, built once by buildPixelMap()
+      pitch : null,        // horizontal distance between hex centers, px
+      rowPitch : null,     // vertical distance between hex rows, px
+      owner : null,        // cell index (y * columns + x) of each canvas pixel
+      kind : null,         // per pixel: 0 = cell interior, 1 = grid line, 2 = map-zone midline
+      cellPixStart : null, // the pixels of cell k are cellPix[cellPixStart[k]] .. cellPix[cellPixStart[k + 1] - 1]
+      cellPix : null,
+      imageData : null,
+      pixels : null,       // 32-bit view of imageData
+      gridOn : false,
+      gridRgba : 0,
+      midlineRgba : 0,
+      rgbaCache : {},
+      littleEndian : new Uint8Array(new Uint32Array([1]).buffer)[0] === 1,
 
 
       /**
@@ -1617,8 +1645,7 @@
         this.canvas = document.getElementById('canvas');
         this.context = this.canvas.getContext('2d');
 
-        this.cellSize = GOL.cellSize;
-        this.cellSpace = 1;
+        this.buildPixelMap();
 
         // register the mousedown/mouseup/mousemove events with function callbacks
         GOL.helpers.registerEvent(this.canvas, 'mousedown', GOL.handlers.canvasMouseDown, false);
@@ -1626,6 +1653,171 @@
         GOL.helpers.registerEvent(this.canvas, 'mousemove', GOL.handlers.canvasMouseMove, false);
 
         this.clearWorld();
+      },
+
+
+      /**
+       * buildPixelMap
+       * Size the canvas to exactly one period of the wrapped grid (columns hex widths by rows row pitches)
+       * and give every pixel to its nearest hex center, measured across the wraparound.
+       * Cells that straddle an edge of the canvas show up as pieces on both sides.
+       */
+      buildPixelMap : function() {
+        var cols = GOL.columns, rows = GOL.rows;
+        var P = GOL.cellSize + 1;
+        var V = Math.max(1, Math.round(P * Math.sqrt(3) / 2));
+        var W = cols * P, H = rows * V, npix = W * H, ncells = cols * rows;
+        var px, py, p, k;
+
+        this.pitch = P;
+        this.rowPitch = V;
+        this.width = W;
+        this.height = H;
+        this.canvas.setAttribute('width', W);
+        this.canvas.setAttribute('height', H);
+        this.imageData = this.context.createImageData(W, H);
+        this.pixels = new Uint32Array(this.imageData.data.buffer);
+
+        // Compare the nearest center in the row above and the row below each pixel center.
+        // Ties go to the upper row, and Math.round settles ties within a row, so same-parity cells get the same shape.
+        var owner = new Int32Array(npix);
+        for (py = 0; py < H; py++) {
+          var yc = py + 0.5;
+          var r0 = Math.floor(yc / V - 0.5);
+          var dy0 = yc - (r0 + 0.5) * V, dy1 = dy0 - V;
+          var par0 = r0 & 1, par1 = 1 - par0; // rows is even, so row -1 (the last row) is odd
+          var rowOff0 = (((r0 % rows) + rows) % rows) * cols;
+          var rowOff1 = (((r0 + 1) % rows + rows) % rows) * cols;
+          for (px = 0; px < W; px++) {
+            var xc = px + 0.5;
+            var x0 = Math.round(xc / P - 0.5 - 0.5 * par0);
+            var x1 = Math.round(xc / P - 0.5 - 0.5 * par1);
+            var dx0 = xc - (x0 + 0.5 + 0.5 * par0) * P;
+            var dx1 = xc - (x1 + 0.5 + 0.5 * par1) * P;
+            if (dx0 * dx0 + dy0 * dy0 <= dx1 * dx1 + dy1 * dy1) {
+              owner[py * W + px] = rowOff0 + (((x0 % cols) + cols) % cols);
+            } else {
+              owner[py * W + px] = rowOff1 + (((x1 % cols) + cols) % cols);
+            }
+          }
+        }
+
+        // Grid lines are a cell's pixels that touch a different cell to the right or below.
+        // With a map overlay, grid lines between the two middle columns or the two middle rows are midlines.
+        var kind = new Uint8Array(npix);
+        var midCol = parseInt(cols / 2), midRow = parseInt(rows / 2);
+        var overlay = (GOL.grid.mapOverlay == true);
+        for (py = 0; py < H; py++) {
+          var belowOff = ((py + 1) % H) * W;
+          for (px = 0; px < W; px++) {
+            p = py * W + px;
+            var o = owner[p];
+            var nRight = owner[py * W + (px + 1) % W];
+            var nBelow = owner[belowOff + px];
+            if (nRight !== o || nBelow !== o) {
+              kind[p] = 1;
+              if (overlay && (this.crossesMidline(o, nRight, cols, midCol, midRow) || this.crossesMidline(o, nBelow, cols, midCol, midRow))) {
+                kind[p] = 2;
+              }
+            }
+          }
+        }
+
+        // Group pixel indices by owner cell
+        var start = new Int32Array(ncells + 1);
+        for (p = 0; p < npix; p++) {
+          start[owner[p] + 1]++;
+        }
+        for (k = 0; k < ncells; k++) {
+          start[k + 1] += start[k];
+        }
+        var next = start.slice(0, ncells);
+        var list = new Int32Array(npix);
+        for (p = 0; p < npix; p++) {
+          list[next[owner[p]]++] = p;
+        }
+
+        this.owner = owner;
+        this.kind = kind;
+        this.cellPixStart = start;
+        this.cellPix = list;
+      },
+
+
+      /**
+       * True if cells a and b sit on opposite sides of the middle column boundary or the middle row boundary
+       */
+      crossesMidline : function(a, b, cols, midCol, midRow) {
+        if (a === b) {
+          return false;
+        }
+        var ax = a % cols, ay = (a / cols) | 0;
+        var bx = b % cols, by = (b / cols) | 0;
+        return (ax === midCol - 1 && bx === midCol) || (ax === midCol && bx === midCol - 1) ||
+               (ay === midRow - 1 && by === midRow) || (ay === midRow && by === midRow - 1);
+      },
+
+
+      /**
+       * Cell [x, y] that owns canvas pixel (px, py), clamped to the canvas
+       */
+      cellAt : function(px, py) {
+        px = Math.min(this.width - 1, Math.max(0, Math.floor(px)));
+        py = Math.min(this.height - 1, Math.max(0, Math.floor(py)));
+        var o = this.owner[py * this.width + px];
+        return [o % GOL.columns, Math.floor(o / GOL.columns)];
+      },
+
+
+      /**
+       * Pack a CSS color into a 32-bit RGBA pixel value in this machine's byte order
+       */
+      rgba : function(color) {
+        var v = this.rgbaCache[color];
+        if (v === undefined) {
+          this.context.fillStyle = '#000000';
+          this.context.fillStyle = color; // the browser normalizes opaque colors to #rrggbb
+          var n = parseInt(String(this.context.fillStyle).slice(1), 16);
+          var r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+          if (this.littleEndian) {
+            v = ((255 << 24) | (b << 16) | (g << 8) | r) >>> 0;
+          } else {
+            v = ((r << 24) | (g << 16) | (b << 8) | 255) >>> 0;
+          }
+          this.rgbaCache[color] = v;
+        }
+        return v;
+      },
+
+
+      /**
+       * Write a cell's pixels into the image buffer; with the grid on, grid line pixels take the grid colors
+       */
+      paintCell : function(i, j, color) {
+        var k = j * GOL.columns + i;
+        var v = this.rgba(color);
+        var pixels = this.pixels, kind = this.kind, list = this.cellPix;
+        var m, end = this.cellPixStart[k + 1];
+        if (this.gridOn) {
+          var gridV = this.gridRgba, midV = this.midlineRgba;
+          for (m = this.cellPixStart[k]; m < end; m++) {
+            var p = list[m];
+            var kd = kind[p];
+            pixels[p] = (kd === 0) ? v : ((kd === 1) ? gridV : midV);
+          }
+        } else {
+          for (m = this.cellPixStart[k]; m < end; m++) {
+            pixels[list[m]] = v;
+          }
+        }
+      },
+
+
+      /**
+       * Copy the image buffer to the canvas
+       */
+      flush : function() {
+        this.context.putImageData(this.imageData, 0, 0);
       },
 
 
@@ -1655,27 +1847,14 @@
       drawWorld : function() {
         var i, j;
 
-        // Special no grid case (a cellSize of 0 leaves no room for grid lines)
-        if (GOL.grid.schemes[GOL.grid.current].color === '' || GOL.cellSize < 1) {
-          this.setNoGridOn();
-          this.width = this.height = 0;
-        } else {
-          this.setNoGridOff();
-          this.width = this.height = 1;
+        // The grid needs a grid color and cells of at least 1 px (a cellSize of 0 leaves no room for grid lines)
+        this.gridOn = !(GOL.grid.schemes[GOL.grid.current].color === '' || GOL.cellSize < 1);
+        if (this.gridOn) {
+          this.gridRgba = this.rgba(GOL.grid.schemes[GOL.grid.current].color);
+          this.midlineRgba = this.rgba(mapZoneStrokeColor);
         }
 
-        // Dynamic canvas size
-        this.width = this.width + (this.cellSpace * GOL.columns) + (this.cellSize * GOL.columns);
-        this.canvas.setAttribute('width', this.width);
-
-        this.height = this.height + (this.cellSpace * GOL.rows) + (this.cellSize * GOL.rows);
-        this.canvas.setAttribute('height', this.height);
-
-        // Fill background
-        this.context.fillStyle = GOL.grid.schemes[GOL.grid.current].color;
-        this.context.fillRect(0, 0, this.width, this.height);
-
-        // Fill each cell
+        // Fill each cell (together the cells cover every pixel)
         for (i = 0 ; i < GOL.columns; i++) {
           for (j = 0 ; j < GOL.rows; j++) {
             if (GOL.listLife.isAlive(i, j)) {
@@ -1690,24 +1869,7 @@
           }
         }
 
-      },
-
-
-      /**
-       * setNoGridOn
-       */
-      setNoGridOn : function() {
-        this.cellSize = GOL.cellSize + 1;
-        this.cellSpace = 0;
-      },
-
-
-      /**
-       * setNoGridOff
-       */
-      setNoGridOff : function() {
-        this.cellSize = GOL.cellSize;
-        this.cellSpace = 1;
+        this.flush();
       },
 
 
@@ -1715,14 +1877,15 @@
        * drawCell
        */
       drawCell : function (i, j, aliveDeadState, color = -1) {
+        var fill;
 
         if (aliveDeadState === 0) {
 
           // aliveDeadState = 0 means this cell is dead
           if (GOL.trail.current && this.age[i][j] < 0) {
-            this.context.fillStyle = GOL.colors.trail[(this.age[i][j] * -1) % GOL.colors.trail.length];
+            fill = GOL.colors.trail[(this.age[i][j] * -1) % GOL.colors.trail.length];
           } else {
-            this.context.fillStyle = GOL.colors.dead;
+            fill = GOL.colors.dead;
           }
 
         } else if (aliveDeadState === 1 ) {
@@ -1731,50 +1894,24 @@
           // (use alive colors)
           if (color === -1) {
             // look up this cell's color using state lists
-            this.context.fillStyle = GOL.colors.alive[GOL.listLife.getCellColor(i, j) - 1];
+            fill = GOL.colors.alive[GOL.listLife.getCellColor(i, j) - 1];
           } else {
             // save time by using user-specified color
-            this.context.fillStyle = GOL.colors.alive[color - 1];
+            fill = GOL.colors.alive[color - 1];
           }
 
         } else {
 
           // Rules that specify a value for c will have dead/alive and c-2 remaining states
           // Calling this function with aliveDeadState > 1 will move cells to dead wait states
-          c = aliveDeadState - 2;
+          var c = aliveDeadState - 2;
 
-          this.context.fillStyle = GOL.colors.deadWait[c][color - 1];
+          fill = GOL.colors.deadWait[c][color - 1];
           // No default option for color, user must provide
 
         }
 
-        this.context.fillRect(this.cellSpace + (this.cellSpace * i) + (this.cellSize * i), this.cellSpace + (this.cellSpace * j) + (this.cellSize * j), this.cellSize, this.cellSize);
-
-        // Draw light strokes cutting the canvas through the middle
-        if (i===parseInt(GOL.columns/2)) {
-          if (GOL.grid.mapOverlay==true) {
-            this.context.fillStyle = mapZoneStrokeColor;
-            this.context.fillRect(
-              (this.cellSpace * i+1) + (this.cellSize * i+1) - 2*this.cellSpace,
-              (this.cellSpace * j) + (this.cellSize * j) + this.cellSpace,
-              this.cellSpace,
-              this.cellSize,
-            );
-          }
-        }
-
-        if (j===parseInt(GOL.rows/2)) {
-          if (GOL.grid.mapOverlay==true) {
-            this.context.fillStyle = mapZoneStrokeColor;
-            this.context.fillRect(
-              (this.cellSpace * i+1) + (this.cellSize * i+1) - 2*this.cellSpace,
-              (this.cellSpace * j) + (this.cellSize * j) + this.cellSpace,
-              this.cellSize,
-              this.cellSpace,
-            );
-          }
-        }
-
+        this.paintCell(i, j, fill);
       },
 
 
@@ -1920,9 +2057,9 @@
         this.checkedStamp = new Uint32Array(size);
         this._currentStamp = 1;
 
-        // Survive/birth lookup by number of alive neighbors
-        this.survive = new Uint8Array(9);
-        this.born = new Uint8Array(9);
+        // Survive/birth lookup by number of alive neighbors (0 to 6)
+        this.survive = new Uint8Array(7);
+        this.born = new Uint8Array(7);
         for (i = 0; i < GOL.ruleParams.s.length; i++) {
           this.survive[GOL.ruleParams.s[i]] = 1;
         }
@@ -1946,8 +2083,8 @@
           this.colRight[x] = x === cols - 1 ? 0 : x + 1;
         }
 
-        // Scratch list of the 8 neighbor indices of a cell
-        this.nbrs = new Int32Array(8);
+        // Scratch list of the 6 neighbor indices of a cell
+        this.nbrs = new Int32Array(6);
 
         // Reusable result object for getLiveCounts
         this._liveCountsResult = {liveCells: 0, liveCellsColors: [0, 0, 0], livePct: 0};
@@ -1985,8 +2122,10 @@
 
 
       /**
-       * Fill this.nbrs with the indices of the 8 neighbors of cell (x, y),
-       * in the order NW, N, NE, W, E, SW, S, SE
+       * Fill this.nbrs with the indices of the 6 neighbors of hex (x, y),
+       * in the order upper left, upper right, left, right, lower left, lower right.
+       * Odd rows sit half a hex to the right, so even rows touch columns x-1 and x in the rows above and below,
+       * and odd rows touch columns x and x+1.
        */
       setNeighbors : function(x, y) {
         var cols = this._cols;
@@ -1995,22 +2134,22 @@
         var yp1Off = this.rowDown[y] * cols;
         var xm1 = this.colLeft[x];
         var xp1 = this.colRight[x];
+        var xa = (y & 1) ? x : xm1;
+        var xb = (y & 1) ? xp1 : x;
         var nbrs = this.nbrs;
-        nbrs[0] = ym1Off + xm1;
-        nbrs[1] = ym1Off + x;
-        nbrs[2] = ym1Off + xp1;
-        nbrs[3] = yOff + xm1;
-        nbrs[4] = yOff + xp1;
-        nbrs[5] = yp1Off + xm1;
-        nbrs[6] = yp1Off + x;
-        nbrs[7] = yp1Off + xp1;
+        nbrs[0] = ym1Off + xa;
+        nbrs[1] = ym1Off + xb;
+        nbrs[2] = yOff + xm1;
+        nbrs[3] = yOff + xp1;
+        nbrs[4] = yp1Off + xa;
+        nbrs[5] = yp1Off + xb;
       },
 
 
       /**
        * The main driver method: advance the state of the simulator forward one generation.
        *
-       * Rules (Star Wars is B2/S345/C4):
+       * Rules (Star Wars is B2/S345/C4, counted over the 6 neighbors of each hex):
        * - Alive cells with a survive number of alive neighbors stay alive, the rest enter dead wait phase 0.
        *   Either way the cell takes the majority color of its alive team neighbors. A tie goes to the
        *   majority color of alive plus dead wait team neighbors, and a second tie (or no alive team
@@ -2050,17 +2189,17 @@
           var yp1Off = rowDown[y] * cols;
           var xm1 = colLeft[x];
           var xp1 = colRight[x];
+          var xa = (y & 1) ? x : xm1;
+          var xb = (y & 1) ? xp1 : x;
 
           inc = packedInc[color[idx]];
 
-          packed[ym1Off + xm1] += inc;
-          packed[ym1Off + x]   += inc;
-          packed[ym1Off + xp1] += inc;
-          packed[yOff  + xm1]  += inc;
-          packed[yOff  + xp1]  += inc;
-          packed[yp1Off + xm1] += inc;
-          packed[yp1Off + x]   += inc;
-          packed[yp1Off + xp1] += inc;
+          packed[ym1Off + xa] += inc;
+          packed[ym1Off + xb] += inc;
+          packed[yOff + xm1]  += inc;
+          packed[yOff + xp1]  += inc;
+          packed[yp1Off + xa] += inc;
+          packed[yp1Off + xb] += inc;
         }
 
         // Phase 2: Survive and birth steps.
@@ -2088,7 +2227,7 @@
             c = 2;
           } else if (n1 > 0) {
             var dw1 = 0, dw2 = 0;
-            for (m = 0; m < 8; m++) {
+            for (m = 0; m < 6; m++) {
               if (state[nbrs[m]] >= 2) {
                 if (color[nbrs[m]] === 1) {
                   dw1++;
@@ -2111,8 +2250,8 @@
             redrawList.push([x, y, 3, c]); // First phase of dead wait
           }
 
-          // Birth: check all 8 neighbors of this alive cell for dead (not dead wait) candidates
-          for (m = 0; m < 8; m++) {
+          // Birth: check all 6 neighbors of this alive cell for dead (not dead wait) candidates
+          for (m = 0; m < 6; m++) {
             var nIdx = nbrs[m];
             if (state[nIdx] === 0 && checkedStamp[nIdx] !== stamp) {
               checkedStamp[nIdx] = stamp;
@@ -2355,41 +2494,15 @@
 
 
       /**
-       *
+       * Cell [x, y] under the mouse, looked up in the canvas pixel map
        */
       mousePosition : function (e) {
-        // http://www.malleus.de/FAQ/getImgMousePos.html
-        // http://www.quirksmode.org/js/events_properties.html#position
-        var event, x, y, domObject, posx = 0, posy = 0, top = 0, left = 0, cellSize = GOL.cellSize + 1;
-
-        event = e;
-        if (!event) {
-          event = window.event;
-        }
-
-        if (event.pageX || event.pageY)     {
-          posx = event.pageX;
-          posy = event.pageY;
-        } else if (event.clientX || event.clientY)  {
-          posx = event.clientX + document.body.scrollLeft + document.documentElement.scrollLeft;
-          posy = event.clientY + document.body.scrollTop + document.documentElement.scrollTop;
-        }
-
-        domObject = event.target || event.srcElement;
-
-        while ( domObject.offsetParent ) {
-          left += domObject.offsetLeft;
-          top += domObject.offsetTop;
-          domObject = domObject.offsetParent;
-        }
-
-        domObject.pageTop = top;
-        domObject.pageLeft = left;
-
-        x = Math.ceil(((posx - domObject.pageLeft)/cellSize) - 1);
-        y = Math.ceil(((posy - domObject.pageTop)/cellSize) - 1);
-
-        return [x, y];
+        var event = e || window.event;
+        var canvas = GOL.canvas.canvas;
+        var rect = canvas.getBoundingClientRect();
+        var px = (event.clientX - rect.left) * (canvas.width / rect.width);
+        var py = (event.clientY - rect.top) * (canvas.height / rect.height);
+        return GOL.canvas.cellAt(px, py);
       },
 
       /**
