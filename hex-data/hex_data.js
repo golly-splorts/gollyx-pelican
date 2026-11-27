@@ -13,11 +13,14 @@ const SERIES = path.join(DIR, 'series.jsonl');
 const REPORT = path.join(DIR, 'report.md');
 const MAPS_API = 'https://maps.golly456.life';
 const COLS = 120, ROWS = 100, N = COLS * ROWS;
-const MAX_GEN = 10000, WINDOW = 240, SERIES_EVERY = 10, FETCHES_PER_MAP = 3;
+const MAX_GEN = 10000, WINDOW = 240, SERIES_EVERY = 10, FETCHES_PER_MAP = 10;
 
+// The sweep rules run on the first SWEEP_VERSIONS versions of each map; the picked rules run on every version
+const SWEEP_VERSIONS = 3;
 const RULES = [];
-for (const b of ['23', '2']) for (let c = 8; c <= 16; c++) RULES.push({ b, s: '23', c });
+for (const b of ['23', '2', '3']) for (let c = 8; c <= 16; c++) RULES.push({ b, s: '23', c });
 RULES.push({ b: '234', s: '23', c: 10 });
+const PICKS = [{ b: '23', s: '23', c: 14 }, { b: '2', s: '23', c: 8 }, { b: '2', s: '23', c: 12 }, { b: '2', s: '23', c: 15 }];
 const ruleName = (r) => `B${r.b}/S${r.s}/C${r.c}`;
 
 // ---------- engine: two-color Star Wars family on the odd-r hex torus, same rules and end checks as hex_life.js ----------
@@ -96,17 +99,18 @@ function parseIC(str, team) {
 
 async function fetchMaps(apply) {
   const list = await (await fetch(`${MAPS_API}/maps/star-viii/0`)).json();
-  console.log(`${list.length} maps, ${FETCHES_PER_MAP} requests each at ${COLS} x ${ROWS}, into ${MAPS_DIR}`);
+  console.log(`${list.length} maps, up to ${FETCHES_PER_MAP} versions each at ${COLS} x ${ROWS}, into ${MAPS_DIR} (versions already there are kept)`);
   if (!apply) { console.log('dry run: add --apply to download'); return; }
   fs.mkdirSync(MAPS_DIR, { recursive: true });
   for (const m of list) {
-    const versions = [];
-    for (let k = 0; k < FETCHES_PER_MAP; k++) {
+    const file = path.join(MAPS_DIR, `${m.patternName}.json`);
+    const versions = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')).versions : [];
+    for (let k = versions.length; k < FETCHES_PER_MAP; k++) {
       const r = await (await fetch(`${MAPS_API}/map/star-viii/${m.patternName}/r/${ROWS}/c/${COLS}`)).json();
       const v = { ic1: r.initialConditions1, ic2: r.initialConditions2, ic3: r.initialConditions3 || '[]' };
       if (!versions.some((w) => w.ic1 === v.ic1 && w.ic2 === v.ic2 && w.ic3 === v.ic3)) versions.push(v);
     }
-    fs.writeFileSync(path.join(MAPS_DIR, `${m.patternName}.json`), JSON.stringify({ patternName: m.patternName, mapName: m.mapName, versions }));
+    fs.writeFileSync(file, JSON.stringify({ patternName: m.patternName, mapName: m.mapName, versions }));
     console.log(`${m.patternName}: ${versions.length} distinct version(s)`);
   }
 }
@@ -120,13 +124,13 @@ function jobs() {
   const done = new Set();
   if (fs.existsSync(RUNS)) for (const l of fs.readFileSync(RUNS, 'utf8').split('\n')) if (l) { const r = JSON.parse(l); done.add(`${r.rule}|${r.map}|${r.version}`); }
   const out = [];
-  for (const m of loadMaps()) m.versions.forEach((_, v) => { for (const r of RULES) if (!done.has(`${ruleName(r)}|${m.patternName}|${v}`)) out.push({ rule: r, map: m.patternName, version: v }); });
+  for (const m of loadMaps()) m.versions.forEach((_, v) => { for (const r of (v < SWEEP_VERSIONS ? RULES : PICKS)) if (!done.has(`${ruleName(r)}|${m.patternName}|${v}`)) out.push({ rule: r, map: m.patternName, version: v }); });
   return { out, done: done.size };
 }
 
 async function runAll(apply) {
   const { out, done } = jobs();
-  console.log(`${RULES.length} rules x ${loadMaps().reduce((a, m) => a + m.versions.length, 0)} map versions: ${out.length} runs to do, ${done} already in ${RUNS}`);
+  console.log(`${RULES.length} sweep rules on ${SWEEP_VERSIONS} versions per map, ${PICKS.length} picked rules on all ${loadMaps().reduce((a, m) => a + m.versions.length, 0)} map versions: ${out.length} runs to do, ${done} already in ${RUNS}`);
   if (!apply) { console.log('dry run: add --apply to run'); return; }
   const maps = Object.fromEntries(loadMaps().map((m) => [m.patternName, m]));
   let next = 0, finished = 0;
@@ -157,6 +161,8 @@ const pct = (n, d) => d ? `${Math.round(100 * n / d)}%` : '-';
 // Flag thresholds (choices, not measurements)
 const QUICK_GEN = 300, QUICK_SHARE = 0.75, ENDLESS_SHARE = 0.75, LOPSIDED_SHARE = 0.9, LOPSIDED_MIN = 10;
 const LONG_GOOD_MIN = 1000, LEADS_GOOD_MIN = 3;
+// Map set classes: kept at KEEP_LONG_SHARE long games and no quick ones, dud under DUD_LONG_SHARE; a median of 0 lead changes is a strike
+const KEEP_LONG_SHARE = 0.8, DUD_LONG_SHARE = 0.5;
 
 function summarize(runs) {
   const n = runs.length, shut = runs.filter((r) => r.end === 'shutout'), set = runs.filter((r) => r.end === 'settled'), cap = runs.filter((r) => r.end === 'cap');
@@ -178,13 +184,14 @@ function report() {
   // Map versions that start with an empty team are left out of every count below
   const broken = new Set();
   for (const m of allMaps) m.versions.forEach((v, i) => { if (!parseIC(v.ic1, 1).length || !parseIC(v.ic2, 2).length) broken.add(`${m.patternName}|${i}`); });
-  const runs = fs.readFileSync(RUNS, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)).filter((r) => !broken.has(`${r.map}|${r.version}`));
+  const allRuns = fs.readFileSync(RUNS, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)).filter((r) => !broken.has(`${r.map}|${r.version}`));
+  const runs = allRuns.filter((r) => r.version < SWEEP_VERSIONS);
   const maps = allMaps.filter((m) => m.versions.some((_, i) => !broken.has(`${m.patternName}|${i}`)));
   const brokenMaps = allMaps.filter((m) => m.versions.some((_, i) => broken.has(`${m.patternName}|${i}`)));
   const nameOf = Object.fromEntries(maps.map((m) => [m.patternName, m.mapName]));
   const L = [];
   L.push('# Hex rule data', '');
-  L.push(`Runs from \`hex_data.js\`: ${RULES.length} rules (${RULES.map(ruleName).join(', ')}) on the ${maps.length} Star VIII maps, as served by the maps API at ${COLS} columns x ${ROWS} rows (${maps.reduce((a, m) => a + m.versions.length, 0)} distinct map versions from ${FETCHES_PER_MAP} requests per map). Each run goes up to ${MAX_GEN} generations and ends like the simulator does: one team at zero live cells (shutout) or the ${WINDOW}-generation stability check (settled). ${runs.length} runs in all.`, '');
+  L.push(`Runs from \`hex_data.js\`: ${RULES.length} rules (${RULES.map(ruleName).join(', ')}) on the ${maps.length} Star VIII maps, as served by the maps API at ${COLS} columns x ${ROWS} rows, using the first ${SWEEP_VERSIONS} versions of each map (every request returns a new random version). Each run goes up to ${MAX_GEN} generations and ends like the simulator does: one team at zero live cells (shutout) or the ${WINDOW}-generation stability check (settled). ${runs.length} runs in all.`, '');
   L.push('Terms:', '');
   L.push('- **Lead changes:** times the leading team switched, counting a team as leading once it is ahead by more than 5% of the team cells.');
   L.push('- **Live fraction:** average share of the board alive (both teams plus referees) over the run.');
@@ -205,9 +212,31 @@ function report() {
     L.push(`- **${m.mapName} (\`${m.patternName}\`, ${m.versions.length} version${m.versions.length > 1 ? 's' : ''})${flags.length ? ', flagged ' + flags.join(' and ') : ''}:** ${line(s)}`);
   }
   L.push('', `Flags (thresholds chosen for this report): quick shutouts when ${QUICK_SHARE * 100}% or more of a map's runs end in a shutout before generation ${QUICK_GEN}; rarely ends when ${ENDLESS_SHARE * 100}% or more are still running at ${MAX_GEN}; lopsided when one team wins ${LOPSIDED_SHARE * 100}% or more of at least ${LOPSIDED_MIN} decided games. Maps are sorted by median lead changes.`, '');
+  L.push('## Map sets for the picked rules', '');
+  L.push(`Each picked rule on every map version (up to ${FETCHES_PER_MAP} per map, ${allRuns.filter((r) => r.rule === ruleName(PICKS[0])).length} games per rule). Long games end in a shutout or settle at generation ${LONG_GOOD_MIN} or later; quick games are shutouts before generation ${QUICK_GEN}. Maps are sorted by long games, then median lead changes.`, '');
+  L.push('Map classes:', '');
+  L.push(`- **Kept:** ${KEEP_LONG_SHARE * 100}% or more of the map's versions give long games, and none gives a quick game.`);
+  L.push(`- **Dud:** under ${DUD_LONG_SHARE * 100}% of the map's versions give long games.`);
+  L.push('- **Middle:** every other map.');
+  L.push('- **Strike:** a median of 0 lead changes, noted in any class.', '');
+  for (const p of PICKS.map(ruleName)) {
+    L.push(`### ${p}`, '');
+    const rows = maps.map((m) => {
+      const rr = allRuns.filter((x) => x.rule === p && x.map === m.patternName);
+      return { m, s: summarize(rr), long: rr.filter((x) => x.end !== 'cap' && x.gen >= LONG_GOOD_MIN).length };
+    }).filter((x) => x.s.n).sort((a, b) => b.long - a.long || b.s.leadsMed - a.s.leadsMed);
+    const cls = (x) => x.long < DUD_LONG_SHARE * x.s.n ? 'dud' : x.long >= KEEP_LONG_SHARE * x.s.n && x.s.quick === 0 ? 'kept' : 'middle';
+    const names = (c) => rows.filter((x) => cls(x) === c).map((x) => x.m.mapName + (x.s.leadsMed === 0 ? ' (strike)' : '')).join(', ') || 'none';
+    L.push(`- **Kept:** ${names('kept')}`, `- **Middle:** ${names('middle')}`, `- **Duds:** ${names('dud')}`, '');
+    for (const { m, s, long } of rows) {
+      L.push(`- **${m.mapName} (\`${m.patternName}\`):** ${long} long, ${s.quick} quick, ${s.cap} still running at ${MAX_GEN}, of ${s.n}; `
+        + (s.endMed === null ? 'no game ended' : `ended games median generation ${s.endMed}`) + `; median lead changes ${s.leadsMed}; team 1 won ${s.w1} of ${s.decided} decided`);
+    }
+    L.push('');
+  }
   L.push('## Long, contested games', '');
   L.push(`Rule and map pairs where the game ended between generation ${LONG_GOOD_MIN} and ${MAX_GEN} with at least ${LEADS_GOOD_MIN} lead changes (thresholds chosen for this report), most lead changes first. The maps API returns a new random version of every map on each request, so each link carries that run's exact starting cells in \`s1\` and \`s2\` and opens in sandbox mode, without the map overlay:`, '');
-  const good = runs.filter((r) => r.end !== 'cap' && r.gen >= LONG_GOOD_MIN && r.leadChanges >= LEADS_GOOD_MIN).sort((a, b) => b.leadChanges - a.leadChanges);
+  const good = allRuns.filter((r) => r.end !== 'cap' && r.gen >= LONG_GOOD_MIN && r.leadChanges >= LEADS_GOOD_MIN).sort((a, b) => b.leadChanges - a.leadChanges);
   const byName = Object.fromEntries(maps.map((m) => [m.patternName, m]));
   for (const r of good.slice(0, 40)) {
     const v = byName[r.map].versions[r.version];
