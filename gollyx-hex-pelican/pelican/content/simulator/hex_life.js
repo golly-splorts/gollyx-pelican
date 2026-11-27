@@ -24,11 +24,11 @@
 
     // http://www.mirekw.com/ca/rullex_gene.html
 
-    // Star Wars CA, counted over the 6 neighbors of each hex
+    // Hex Cup rule B23/S23/C14, counted over the 6 neighbors of each hex
     ruleParams : {
-      b : [2],
-      s : [3, 4, 5],
-      c : 4,
+      b : [2, 3],
+      s : [2, 3],
+      c : 14,
       tolZero : 1e-8,
       tolStable : 1e-6,
       // A multiple of the 120- and 240-generation cycles that hex boards settle into
@@ -91,8 +91,7 @@
     baseApiUrl : getBaseApiUrl(),
     baseUIUrl : getBaseUIUrl(),
     mapsApiUrl : getMapsApiUrl(),
-    // The maps API has no hex league, so map mode asks for Star VIII's maps
-    mapsLeague : 'star-viii',
+    mapsLeague : 'hex',
     // this may duplicate / between the base url and simulator
     baseSimulatorUrl : getBaseUIUrl() + '/simulator/index.html',
 
@@ -353,12 +352,15 @@
       }
       this.grid.current = 1 - grid;
 
-      // Rule override, e.g. ?b=2&s=245&c=6: birth and survival neighbor counts, and c - 2 dead wait generations
-      this.ruleParams.b = this.parseRuleDigits(this.helpers.getUrlParameter('b'), /^[1-6]+$/, this.ruleParams.b);
-      this.ruleParams.s = this.parseRuleDigits(this.helpers.getUrlParameter('s'), /^[0-6]+$/, this.ruleParams.s);
-      var cParam = this.helpers.getUrlParameter('c');
-      if (cParam != null && /^[0-9]+$/.test(cParam) && parseInt(cParam, 10) >= this.minC && parseInt(cParam, 10) <= this.maxC) {
-        this.ruleParams.c = parseInt(cParam, 10);
+      // Rule override outside game mode, e.g. ?b=2&s=245&c=6: birth and survival neighbor counts, and c - 2 dead wait
+      // generations; games always replay on the cup's rule
+      if (this.gameId == null) {
+        this.ruleParams.b = this.parseRuleDigits(this.helpers.getUrlParameter('b'), /^[1-6]+$/, this.ruleParams.b);
+        this.ruleParams.s = this.parseRuleDigits(this.helpers.getUrlParameter('s'), /^[0-6]+$/, this.ruleParams.s);
+        var cParam = this.helpers.getUrlParameter('c');
+        if (cParam != null && /^[0-9]+$/.test(cParam) && parseInt(cParam, 10) >= this.minC && parseInt(cParam, 10) <= this.maxC) {
+          this.ruleParams.c = parseInt(cParam, 10);
+        }
       }
       var wait = this.ruleParams.c - 2;
       var ruleElem = document.getElementById('rule-bsc');
