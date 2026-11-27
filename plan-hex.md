@@ -14,16 +14,26 @@ Build `gollyx-hex-pelican`, a copy of `gollyx-star-viii-pelican` (the Star VIII 
 8. Verify in the browser: build the site with Pelican, serve it locally, and drive the simulator in a headless browser.
 9. Keep the Decisions section of this file current as execution adds decisions.
 
-No commits; the work stays uncommitted on `mainx`.
-
 ## Decisions
+
+### Cup
+
+- **Union**: cascadia, a third union beside golly (Hellmouth) and peninsula (Star), with its own 20 teams: Puget Sound League and Columbia River League, Cedar and Basalt divisions, Pacific Northwest towns (`teams/cascadia_real.json` and `cascadia_test.json` in gollyx-automator-data). League shape and season length are Star's: 11-day seasons, then LDS (best of 5), LCS (best of 7) and the cup series (best of 7).
+- **Cup series label**: HXS. HCS is the Hellmouth Cup Series.
+- **Rule**: B23/S23/C14, the rule data run's pick (`hex-rules.md`). It is the simulator's default and the only rule in game mode; `?b=`, `?s=` and `?c=` apply in sandbox and map mode.
+- **Board**: 120 columns by 100 rows at cellSize 6, the size of the rule data run.
+- **Maps**: the 15 Star VIII maps that gave long games under B23/S23/C14 at 120 x 100 (6 or more long games of 10 versions, no strike): New York Style, East Hellmouth, Combs, Faraday Cage, St. Louis Style, Chicago Style, Flying V 2, Kitchen Sink, Rice Pudding, Square Star, Evaporation, Flying V 1, Candy Choo Choo, Denaturation, Gas Tank. They start with live cells only, and gollyx-maps serves them as the `hex` league.
+- **Game limits**: a game counts once it stops by itself at generation 1,000 or later, in the regular season and the playoffs; 15,000 generations at most; stopping window 240.
+- **Time slot**: Thursdays, first game at 10 AM Pacific. Star plays Monday to Wednesday and Hellmouth starts Wednesday. Integration airs from February 4, 2027, prod from February 11, 2027.
+- **Team icons**: a 2-3-2 cluster of pointy-top hexes with a different set of cells filled for each team, in the team color.
+- **Map cards**: drawn with the simulator's pixel map at 120 x 100 and cellSize 5 (720 x 500), live cells only, grid off.
 
 ### Naming
 
 - **Replacement rules**: matched as whole tokens, so words that merely contain "star" (start, flex-start, ontouchstart, countdownStart) stay untouched:
   - `gollyx-star-viii-pelican` becomes `gollyx-hex-pelican`
   - `star.viii` (domains and deploy repos) becomes `hex`, giving `hex.golly.life` and `cloud.hex.golly.life`
-  - `star-viii` (league name in maps API paths) becomes `hex`, except in the simulator's map mode and the maps page (see Scope)
+  - `star-viii` (league name in maps API paths) becomes `hex`
   - `Star VIII` becomes `Hex`, giving "Hex Cup"; `Star_VIII_Cup` (wiki links) becomes `Hex_Cup`
   - `star_life`, `star-cup`, `star-favicon` become `hex_life`, `hex-cup`, `hex-favicon`
 - **Dropping "viii"**: the directory name you chose has no "viii", and `gollyx-star-pelican` uses the same pattern for the first site of a series ("Star Cup", `star.golly.life`). A literal star-to-hex replace would also leave `GOLLYX_PELICAN_HOME` pointing at a `gollyx-hex-viii-pelican` directory that doesn't exist.
@@ -44,10 +54,10 @@ No commits; the work stays uncommitted on `mainx`.
 
 ### Rule
 
-- **B2/S345/C4 unchanged**, now counted out of six neighbors. Color rules unchanged: a surviving cell takes the majority color of its live team neighbors, with ties going to the majority of dead-wait neighbors and then to its own color; a newborn takes the majority color of its live team neighbors, and a tie makes a referee.
-- **Rule URL parameters**: `?b=` and `?s=` take digit strings (B digits 1 to 6, S digits 0 to 6, such as `?b=23&s=245`) and replace the birth and survival counts; a missing or invalid string keeps B2/S345, and B0 is invalid because births are only checked next to alive cells. `?c=` takes a whole number from 3 to 20 (at least one dead wait generation; 20 caps memory for the dead wait lists), and anything else keeps C4. The rule sentence under the canvas shows the rule in use as B/S/C and the number of dead wait generations.
+- **Star Wars state machine**, counted out of six neighbors, with the Hex Cup rule B23/S23/C14 as the default (see Cup). Color rules are Star VIII's: a surviving cell takes the majority color of its live team neighbors, with ties going to the majority of dead-wait neighbors and then to its own color; a newborn takes the majority color of its live team neighbors, and a tie makes a referee.
+- **Rule URL parameters**: `?b=` and `?s=` take digit strings (B digits 1 to 6, S digits 0 to 6, such as `?b=23&s=245`) and replace the birth and survival counts; a missing or invalid string keeps B23/S23, and B0 is invalid because births are only checked next to alive cells. `?c=` takes a whole number from 3 to 20 (at least one dead wait generation; 20 caps memory for the dead wait lists), and anything else keeps C14. Game mode ignores all three. The rule sentence under the canvas shows the rule in use as B/S/C and the number of dead wait generations.
 - **Victory window**: the running-average window of the stability check (`runningAvgMaxDim`, the number of recent generations averaged) goes from 280 to 240. Why: two hex boards that never settled were cycling with periods of 120 and 240 generations; 280 is a multiple of neither, so the average keeps wobbling, and 240 is a multiple of both. Measurements below.
-- **Default patterns**: two random-fill strips per team, 9 wide by 49 tall (Star VIII's strip size), in rows 16 to 64, at the same fractions of the board width as Star VIII's strips and at Star VIII's 80% fill (seeded random generator, seed 6). This pattern settles at generation 301 with 70 and 80 live team cells (scratch script and headless Brave). Of seeds 1 to 12, seeds 1 and 4 lost a team within 45 generations and the other ten settled between generations 287 and 322.
+- **Default patterns**: two random-fill strips per team, 9 wide by 49 tall (Star VIII's strip size), in rows 16 to 64, at the same fractions of the board width as Star VIII's strips and at Star VIII's 80% fill (seeded random generator, seed 6). Under B23/S23/C14 team 2 is shut out at generation 1,233 (the site engine run in Node).
 
 ### Rendering
 
@@ -63,7 +73,7 @@ No commits; the work stays uncommitted on `mainx`.
 
 ### Scope
 
-- Only the simulator becomes hexagonal. The mini game previews on the season pages (`pelican/theme/static/js/minilife_core.js`) stay square. Game mode, the other pages, the deploy script, and the footer and wiki links point at hex names that have no backend, repo, or wiki page yet. Map mode (`?patternName=`) asks the maps API for Star VIII's maps (`/map/star-viii/<pattern>/r/<rows>/c/<cols>`), since the API has no hex league and answers `/map/hex/...` with HTTP 500. The maps page lists Star VIII's maps from `/maps/star-viii/0` without asking the hex game API for the season (every Star VIII season lists the same 27 maps, all starting at season 0). Sandbox mode, map mode, and the maps page work end to end.
+- Only the simulator becomes hexagonal. The mini game previews on the season pages (`pelican/theme/static/js/minilife_core.js`) stay square. Game mode reads the Hex Cup API (`cloud.hex.golly.life`); map mode and the maps page read the `hex` league of the maps API (`/map/hex/<pattern>/r/<rows>/c/<cols>` and `/maps/hex/<season>`).
 
 ## Rule measurements
 
@@ -89,13 +99,13 @@ All checks below pass. The harness scripts live in the session scratchpad.
   - midline pixels sit only on the middle-column and middle-row boundaries
   - the click lookup returns each pixel's owner, and incremental repaints after three generations equal a full redraw
   - PNG renders show regular hexes, the zigzag and sawtooth midlines, and split cells on both edges
-- **Browser**: a local Pelican build driven in headless Brave over the Chrome DevTools Protocol (Claude in Chrome is turned off in settings):
-  - the default sandbox draws the 120 x 100 board on an 840 x 600 canvas with the grid on and pixelated scaling, and runs until the stability check stops it at generation 301, with a clean console
-  - `?patternName=squarestar`, `chicago`, and `spaceelevator` load from `/map/star-viii/...` (HTTP 200), draw on 840 x 600 with the zigzag and sawtooth midlines, show titles such as "Hex: Chicago Style", and stop at generations 4 (all cells dead), 278, and 85
-  - `?b=2&s=345`, `?b=2&s=24`, `?b=2&s=245`, `?b=23&s=245`, and `?b=2&s=23` show their rule under the canvas and stop at the same generation as the scratch reference engine on the default pattern; `?b=02&s=245` runs B2/S245 and `?s=x` runs B2/S345
-  - B2/S23/C3, B2/S23/C6, B23/S23/C10, and B2/S345/C4 match a scratch reference engine with C as a parameter in live cells for every one of 120 stepped generations, and two Grid toggles (two full redraws) leave the canvas identical to the incremental repaint; `?c=2`, `c=21`, and `c=x` run C4
-  - the maps page shows 27 map cards with their images and "Open in Sandbox" links to `?patternName=`; the only console error is the navbar's failed `/mode` request
+- **Python engine**: `HexGOL` in gollyx-python (branch `feature/hex`) matches `hex_life.js` count for count on every generation of four stepped boards, and stops on the same generation with the same counts on three full 120 x 100 games (`tests/test_hex.py`, fixtures made from this file by `scripts/make_hex_fixtures.js`). A local Hex Cup season run through gollyx-automator-data replays on `hex_life.js` in Node for all 36 sampled games.
+- **Browser**: a local Pelican build against a local Hex Cup API (one season from a local data run, packed by gollyx-nongo) and a local maps API, driven in headless Brave over the Chrome DevTools Protocol (Claude in Chrome is turned off in settings):
+  - the index, season, postseason, league and maps pages load with a clean console: 110 regular-season game cards; 15 LDS games and 4 Hex Cup Series games, with the table of contents linking `#hxs`; both Cascadia leagues with 20 team icons; 15 map cards whose 720 x 500 images all load
+  - the default sandbox shows B23/S23/C14 and 12 dead wait generations; `?patternName=chicago&b=2&c=8` loads the 120 x 100 hex map from `/map/hex/...` and runs B2/S23/C8; game mode keeps B23/S23/C14 whatever the URL says
+  - pressing Run in game mode replays a Hex Cup Series game, an LDS game and a regular-season game to the record's generation and scores (6,497, 3,466 and 1,413 generations)
+  - `?b=2&s=345`, `?b=2&s=24`, `?b=2&s=245`, `?b=23&s=245`, and `?b=2&s=23` show their rule under the canvas and stop at the same generation as the scratch reference engine on the default pattern; `?b=02&s=245` runs B2/S245
+  - B2/S23/C3, B2/S23/C6, B23/S23/C10, and B2/S345/C4 match a scratch reference engine with C as a parameter in live cells for every one of 120 stepped generations, and two Grid toggles (two full redraws) leave the canvas identical to the incremental repaint
   - `?cols=60&rows=40&cellSize=14&grid=1` draws 900 x 520, every speed position advances generations, the fastest shows HYPER, and the trail, color, and grid toggles redraw
   - `rows=41` draws 40 rows
   - clicking the left half of the split edge cell paints both halves team 1, and clicking the right half moves the same cell to team 2
-  - the console shows only the failed request to `cloud.hex.golly456.life/mode` (the navbar asks the hex API, which doesn't exist) and Brave blocking the statcounter analytics script
