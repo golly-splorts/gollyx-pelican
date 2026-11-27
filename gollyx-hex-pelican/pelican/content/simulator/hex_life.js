@@ -34,6 +34,9 @@
       // A multiple of the 120- and 240-generation cycles that hex boards settle into
       runningAvgMaxDim: 240,
     },
+    // Range for the ?c= URL parameter: at least one dead wait generation
+    minC : 3,
+    maxC : 20,
 
     // // Banners
     // ruleParams : {
@@ -349,6 +352,23 @@
         grid = 0;
       }
       this.grid.current = 1 - grid;
+
+      // Rule override, e.g. ?b=2&s=245&c=6: birth and survival neighbor counts, and c - 2 dead wait generations
+      this.ruleParams.b = this.parseRuleDigits(this.helpers.getUrlParameter('b'), /^[1-6]+$/, this.ruleParams.b);
+      this.ruleParams.s = this.parseRuleDigits(this.helpers.getUrlParameter('s'), /^[0-6]+$/, this.ruleParams.s);
+      var cParam = this.helpers.getUrlParameter('c');
+      if (cParam != null && /^[0-9]+$/.test(cParam) && parseInt(cParam, 10) >= this.minC && parseInt(cParam, 10) <= this.maxC) {
+        this.ruleParams.c = parseInt(cParam, 10);
+      }
+      var wait = this.ruleParams.c - 2;
+      var ruleElem = document.getElementById('rule-bsc');
+      if (ruleElem) {
+        ruleElem.innerHTML = 'B' + this.ruleParams.b.join('') + '/S' + this.ruleParams.s.join('') + '/C' + this.ruleParams.c;
+      }
+      var waitElem = document.getElementById('rule-wait');
+      if (waitElem) {
+        waitElem.innerHTML = wait + (wait === 1 ? ' generation' : ' generations');
+      }
 
       // Add ?autoplay=1 to the end of the URL to enable autoplay
       this.autoplay = this.helpers.getUrlParameter('autoplay') === '1' ? true : this.autoplay;
@@ -680,8 +700,26 @@
       const r = rgb >> 16;
       const g = (rgb >> 8) % 256;
       const b = rgb % 256;
-    
+
       return [r, g, b];
+    },
+
+    /**
+     * Dead wait colors: one row of [team 1, team 2, referee] per dead wait phase (c - 2 rows).
+     * Team colors fade toward the background; referees fade from #999999 to #444444.
+     */
+    deadWaitColors : function(alive) {
+      var phases = this.ruleParams.c - 2, rows = [], k, t, ref;
+      for (k = 0; k < phases; k++) {
+        t = phases > 1 ? k / (phases - 1) : 0;
+        ref = Math.round(0x99 + (0x44 - 0x99) * t).toString(16);
+        rows.push([
+          '#' + this.interpolateDeadWaitColor(alive[0], realBackgroundColor, k + 1),
+          '#' + this.interpolateDeadWaitColor(alive[1], realBackgroundColor, k + 1),
+          '#' + ref + ref + ref,
+        ]);
+      }
+      return rows;
     },
 
     /**
@@ -706,10 +744,7 @@
           // Hard-coded referee color
           aliveLabels : [this.gameApiResult.team1Name, this.gameApiResult.team2Name, 'Referees'],
           alive : [this.gameApiResult.team1Color, this.gameApiResult.team2Color, '#ffffff'],
-          deadWait : [
-            ['#' + this.interpolateDeadWaitColor(this.gameApiResult.team1Color, realBackgroundColor, 1), '#' + this.interpolateDeadWaitColor(this.gameApiResult.team2Color, realBackgroundColor, 1), '#999999'],
-            ['#' + this.interpolateDeadWaitColor(this.gameApiResult.team1Color, realBackgroundColor, 2), '#' + this.interpolateDeadWaitColor(this.gameApiResult.team2Color, realBackgroundColor, 2), '#444444'],
-          ],
+          deadWait : this.deadWaitColors([this.gameApiResult.team1Color, this.gameApiResult.team2Color]),
         });
         this.colors.currentScheme = 0;
         this.colors.alive = this.colors.schemes[this.colors.currentScheme].alive;
@@ -720,10 +755,7 @@
         this.colors.currentScheme = 0;
 
         this.colors.alive = this.colors.schemes[this.colors.currentScheme].alive;
-        this.colors.deadWait = [
-            ['#' + this.interpolateDeadWaitColor(this.colors.alive[0], realBackgroundColor, 1), '#' + this.interpolateDeadWaitColor(this.colors.alive[1], realBackgroundColor, 1), '#999999'],
-            ['#' + this.interpolateDeadWaitColor(this.colors.alive[0], realBackgroundColor, 2), '#' + this.interpolateDeadWaitColor(this.colors.alive[1], realBackgroundColor, 2), '#444444'],
-        ];
+        this.colors.deadWait = this.deadWaitColors(this.colors.alive);
       }
     },
 
@@ -870,6 +902,24 @@
      */
     evenRows : function(rows) {
       return Math.max(2, rows - (rows % 2));
+    },
+
+    /**
+     * Neighbor counts from a URL digit string such as "245"; a missing or invalid string keeps the fallback.
+     * Births are only checked next to alive cells, so B digits start at 1.
+     */
+    parseRuleDigits : function(param, pattern, fallback) {
+      if (param == null || !pattern.test(param)) {
+        return fallback;
+      }
+      var counts = [], i, n;
+      for (i = 0; i < param.length; i++) {
+        n = parseInt(param[i], 10);
+        if (counts.indexOf(n) < 0) {
+          counts.push(n);
+        }
+      }
+      return counts.sort();
     },
 
     /**
@@ -1287,15 +1337,13 @@
         color = GOL.listLife.redrawList[i][3];
 
         // Decide which action to take
-        // TODO: this matches up with the current value of c, but update it so it can handle c != 4
+        // Actions: 0=die, 1=birth, 2=keep alive, 3 and up=dead wait phase (action - 3)
         if (action === 1) {
           GOL.canvas.changeCelltoAlive(x, y, color);
         } else if (action === 2) {
           GOL.canvas.keepCellAlive(x, y, color);
-        } else if (action === 3) {
-          GOL.canvas.changeCelltoDeadWait(x, y, color, c=0);
-        } else if (action === 4) {
-          GOL.canvas.changeCelltoDeadWait(x, y, color, c=1);
+        } else if (action >= 3) {
+          GOL.canvas.changeCelltoDeadWait(x, y, color, action - 3);
         } else {
           GOL.canvas.changeCelltoDead(x, y);
         }
@@ -1546,10 +1594,7 @@
           if (GOL.colors.schemes.length > 1) {
             GOL.colors.currentScheme = (GOL.colors.currentScheme + 1) % GOL.colors.schemes.length;
             GOL.colors.alive = GOL.colors.schemes[GOL.colors.currentScheme].alive;
-            GOL.colors.deadWait = [
-                ['#' + GOL.interpolateDeadWaitColor(GOL.colors.alive[0], realBackgroundColor, 1), '#' + GOL.interpolateDeadWaitColor(GOL.colors.alive[1], realBackgroundColor, 1), '#999999'],
-                ['#' + GOL.interpolateDeadWaitColor(GOL.colors.alive[0], realBackgroundColor, 2), '#' + GOL.interpolateDeadWaitColor(GOL.colors.alive[1], realBackgroundColor, 2), '#444444'],
-            ];
+            GOL.colors.deadWait = GOL.deadWaitColors(GOL.colors.alive);
             if (GOL.gameMode === false) {
               GOL.teamNames = GOL.colors.schemes[GOL.colors.currentScheme].aliveLabels;
             }
@@ -1851,10 +1896,9 @@
           for (j = 0 ; j < GOL.rows; j++) {
             if (GOL.listLife.isAlive(i, j)) {
               this.drawCell(i, j, 1, GOL.listLife.getCellColor(i, j));
-            } else if (GOL.listLife.isDeadWait(i, j, c=0)) {
-              this.drawCell(i, j, 2, GOL.listLife.getDeadWaitColor(i, j, c=0));
-            } else if (GOL.listLife.isDeadWait(i, j, c=1)) {
-              this.drawCell(i, j, 3, GOL.listLife.getDeadWaitColor(i, j, c=1));
+            } else if (GOL.listLife.isDeadWait(i, j)) {
+              // Dense state 2 + phase is drawn as aliveDeadState 2 + phase
+              this.drawCell(i, j, GOL.listLife.state[GOL.listLife.cellIndex(i, j)], GOL.listLife.getDeadWaitColor(i, j));
             } else {
               this.drawCell(i, j, 0);
             }
