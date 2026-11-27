@@ -814,8 +814,8 @@
           // Hex Cup Series
           // Scheduled
 
-          // SCS has no league, single-column
-          var leagueContainerElem = document.getElementById('scs-league-waiting-container');
+          // HXS has no league, single-column
+          var leagueContainerElem = document.getElementById('hxs-league-waiting-container');
           for (let g in currGamesApiResult) {
             var game = currGamesApiResult[g];
             if (!game.hasOwnProperty('id')) {
@@ -1100,8 +1100,8 @@
           // Hex Cup Series
           // In progress
 
-          // SCS has no league, single-column
-          var leagueContainerElem = document.getElementById('scs-league-ongoing-container');
+          // HXS has no league, single-column
+          var leagueContainerElem = document.getElementById('hxs-league-ongoing-container');
           var g;
           for (g = 0; g < currGamesApiResult.length; g++) {
             var game = currGamesApiResult[g];

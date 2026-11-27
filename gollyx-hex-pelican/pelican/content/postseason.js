@@ -14,7 +14,7 @@
       'season-header-container',
       'postseason-toc-container',
       'postseason-champion-container',
-      'postseason-scs-container',
+      'postseason-hxs-container',
       'postseason-lcs-container',
       'postseason-lds-container'
     ],
@@ -196,8 +196,8 @@
               this.fillLdsSeriesContainer(postseasonApiResult[series]);
             } else if (lower=='lcs') {
               this.fillLcsSeriesContainer(postseasonApiResult[series]);
-            } else if (lower=='scs') {
-              this.fillScsSeriesContainer(postseasonApiResult[series]);
+            } else if (lower=='hxs') {
+              this.fillHxsSeriesContainer(postseasonApiResult[series]);
             }
           }
         } // end for each series
@@ -330,19 +330,19 @@
     },
 
     /**
-     * Fill the SCS game container (only one)
+     * Fill the HXS game container (only one)
      */
-    fillScsSeriesContainer : function(miniseason) {
-      var container = document.getElementById('postseason-scs-container');
-      var leagueContainer = document.getElementById('scs-league-container');
-      this.populateScsGames(miniseason, leagueContainer);
+    fillHxsSeriesContainer : function(miniseason) {
+      var container = document.getElementById('postseason-hxs-container');
+      var leagueContainer = document.getElementById('hxs-league-container');
+      this.populateHxsGames(miniseason, leagueContainer);
       container.classList.remove('invisible');
     },
 
     /**
-     * Populate a SCS series container with games.
+     * Populate an HXS series container with games.
      */
-    populateScsGames : function(miniseason, seriesContainerElem) {
+    populateHxsGames : function(miniseason, seriesContainerElem) {
       var iDay;
       for (iDay = 0; iDay < miniseason.length; iDay++) {
         var miniday = miniseason[iDay];
