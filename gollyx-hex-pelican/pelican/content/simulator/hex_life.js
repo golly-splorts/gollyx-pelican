@@ -151,8 +151,8 @@
           alive: ['#ffc20a', '#dc3220', '#ffffff'],
         },
         {
-          aliveLabels: ['Pink', 'Green', 'Referees'],
-          alive: ['#ff8fc0', '#7fd98a', '#ffffff'],
+          aliveLabels: ['Orange', 'Purple', 'Referees'],
+          alive: ['#e66100', '#9963ab', '#ffffff'],
         },
         {
           aliveLabels: ['Bright', 'Not So Bright', 'Referees'],
