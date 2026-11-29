@@ -143,16 +143,16 @@
       // https://www.colorhexa.com/ffc20a-to-272b30
       schemes : [
         {
-          aliveLabels: ['Orange', 'Blue', 'Referees'],
-          alive:       ['#e66100', '#0c7bdc', '#ffffff'],
+          aliveLabels: ['Pink', 'Green', 'Referees'],
+          alive:       ['#ff8fc0', '#7fd98a', '#ffffff'],
         },
         {
           aliveLabels: ['Yellow', 'Red', 'Referees'],
           alive: ['#ffc20a', '#dc3220', '#ffffff'],
         },
         {
-          aliveLabels: ['Orange', 'Purple', 'Referees'],
-          alive: ['#e66100', '#9963ab', '#ffffff'],
+          aliveLabels: ['Pink', 'Green', 'Referees'],
+          alive: ['#ff8fc0', '#7fd98a', '#ffffff'],
         },
         {
           aliveLabels: ['Bright', 'Not So Bright', 'Referees'],
