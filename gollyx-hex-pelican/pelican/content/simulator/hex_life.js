@@ -144,7 +144,7 @@
       schemes : [
         {
           aliveLabels: ['Pink', 'Green', 'Referees'],
-          alive:       ['#ff8fc0', '#7fd98a', '#ffffff'],
+          alive:       ['#ff2e93', '#2ee65c', '#ffffff'],
         },
         {
           aliveLabels: ['Yellow', 'Red', 'Referees'],
