@@ -248,7 +248,9 @@
     clearStandings: function() {
         const ids = [
             'league-1-division-1-tbody', 'league-1-division-2-tbody',
-            'league-2-division-1-tbody', 'league-2-division-2-tbody'
+            'league-1-division-3-tbody', 'league-1-division-4-tbody',
+            'league-2-division-1-tbody', 'league-2-division-2-tbody',
+            'league-2-division-3-tbody', 'league-2-division-4-tbody'
         ];
         ids.forEach(id => {
             const elem = document.getElementById(id);
@@ -315,6 +317,10 @@
     populateStandings: function(standingsApiResult, seedsApiResult) {
         const mode = this.modeApiResult.mode;
         const showGamesLeft = mode >= 10 && mode < 20;
+
+        // Football model: 4 division winners plus 2 wild cards per league.
+        const numWildCards = 2;
+        const numPlayoffTeams = standingsApiResult.divisions.length + numWildCards;
 
         const gl_headers = document.getElementsByClassName('games-left-col');
         for (let i = 0; i < gl_headers.length; i++) {
@@ -505,20 +511,21 @@
                         }
                     } else { // Not division leader
                         const elim_val = (this.daysPerSeason + 1) - divisionLeaderForPrefix.teamWinLoss[0] - our_losses;
-                        let wc_elim_val = Infinity;
-                        if (wc_standings.length > 1) {
-                            wc_elim_val = (this.daysPerSeason + 1) - wc_standings[1].teamWinLoss[0] - our_losses;
+                        let is_eliminated = (elim_val <= 0);
+                        if (numWildCards > 0 && wc_standings.length > numWildCards) {
+                            const wc_challenger = wc_standings[numWildCards - 1];
+                            const wc_elim_val = (this.daysPerSeason + 1) - wc_challenger.teamWinLoss[0] - our_losses;
+                            is_eliminated = (elim_val <= 0) && (wc_elim_val <= 0);
                         }
-                        const is_eliminated = (elim_val <= 0 && (wc_elim_val <= 0 || wc_standings.length < 2));
                         if (is_eliminated) {
                             prefix = 'e-';
                         }
                     }
 
-                    if (!prefix) { // Playoff Clinch (w-)
+                    if (!prefix && numWildCards > 0) { // Playoff Clinch (w-)
                         let is_playoff_clinched = false;
-                        if (overall_league_standings.length > 4) {
-                            const challenger = overall_league_standings[4];
+                        if (overall_league_standings.length > numPlayoffTeams) {
+                            const challenger = overall_league_standings[numPlayoffTeams];
                             const playoff_clinch_magic = (this.daysPerSeason + 1) - our_wins - challenger.teamWinLoss[1];
                             if (playoff_clinch_magic <= 0) {
                                 is_playoff_clinched = true;
@@ -664,12 +671,12 @@
               // Col 8: WC Elim #
               var tdWcElim = document.createElement('td');
               tdWcElim.classList.add('text-center'); // Align right
-              if (iS === 0) {
+              if (iS === 0 || numWildCards === 0) {
                   tdWcElim.textContent = '-';
               } else {
                 let wc_elim_val_str = '-';
-                if (wc_standings.length > 1) {
-                    const wc_elim_val = (this.daysPerSeason + 1) - wc_standings[1].teamWinLoss[0] - our_losses;
+                if (wc_standings.length > numWildCards - 1) {
+                    const wc_elim_val = (this.daysPerSeason + 1) - wc_standings[numWildCards - 1].teamWinLoss[0] - our_losses;
                     if (wc_elim_val > 0) {
                       wc_elim_val_str = wc_elim_val;
                     } else {

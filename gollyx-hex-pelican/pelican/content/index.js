@@ -15,9 +15,11 @@
       'container-loading',
       'container-mode0009',
       'container-mode1019',
+      'container-mode20',
       'container-mode21',
       'container-mode22',
       'container-mode23',
+      'container-mode30',
       'container-mode31',
       'container-mode32',
       'container-mode33',
@@ -190,7 +192,9 @@
 
       // Handle special cases
       var container;
-      if (mode==21) {
+      if (mode==20) {
+        container = this.filterContainers('container-mode20');
+      } else if (mode==21) {
         container = this.filterContainers('container-mode21');
       } else if (mode==22) {
         container = this.filterContainers('container-mode22');
@@ -212,7 +216,9 @@
 
       // Handle special cases
       var container;
-      if (mode==31) {
+      if (mode==30) {
+        container = this.filterContainers('container-mode30');
+      } else if (mode==31) {
         container = this.filterContainers('container-mode31');
       } else if (mode==32) {
         container = this.filterContainers('container-mode32');
@@ -669,7 +675,7 @@
         var leagues = Array.from(leaguesSet);
         leagues.sort();
 
-        if ((mode==21) || (mode==22)) {
+        if ((mode==20) || (mode==21) || (mode==22)) {
 
           /////////////////////////////////////////////
           // Division Series and Championship Series
@@ -814,8 +820,8 @@
           // Hex Cup Series
           // Scheduled
 
-          // HXS has no league, single-column
-          var leagueContainerElem = document.getElementById('hxs-league-waiting-container');
+          // XCS has no league, single-column
+          var leagueContainerElem = document.getElementById('xcs-league-waiting-container');
           for (let g in currGamesApiResult) {
             var game = currGamesApiResult[g];
             if (!game.hasOwnProperty('id')) {
@@ -947,7 +953,7 @@
         var leagues = Array.from(leaguesSet);
         leagues.sort();
 
-        if ((mode==31) || (mode==32)) {
+        if ((mode==30) || (mode==31) || (mode==32)) {
 
           /////////////////////////////////////////////
           // Division Series and Championship Series
@@ -1100,8 +1106,8 @@
           // Hex Cup Series
           // In progress
 
-          // HXS has no league, single-column
-          var leagueContainerElem = document.getElementById('hxs-league-ongoing-container');
+          // XCS has no league, single-column
+          var leagueContainerElem = document.getElementById('xcs-league-ongoing-container');
           var g;
           for (g = 0; g < currGamesApiResult.length; g++) {
             var game = currGamesApiResult[g];
