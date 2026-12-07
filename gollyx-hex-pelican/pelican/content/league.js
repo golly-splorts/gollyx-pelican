@@ -4,7 +4,7 @@
 
     baseApiUrl : getBaseApiUrl(),
     baseUIUrl : getBaseUIUrl(),
-    daysPerSeason: 11,
+    daysPerSeason: 21,
 
     loadingElem : null,
     season : null,
