@@ -282,6 +282,10 @@
       .then(res => res.json())
       .then((standingsApiResult) => {
 
+        // Puget Sound League first, then Columbia River League
+        const leagueOrder = ['Puget Sound League', 'Columbia River League'];
+        standingsApiResult.leagues.sort((a, b) => leagueOrder.indexOf(a) - leagueOrder.indexOf(b));
+
         const mode = this.modeApiResult.mode;
         const currentSeason0 = this.modeApiResult.season;
         const selectedSeason0 = season - 1;
