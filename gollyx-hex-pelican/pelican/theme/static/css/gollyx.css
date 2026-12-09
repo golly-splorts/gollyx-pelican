@@ -75,6 +75,7 @@ a:hover { color: #a8e6ff; }
   font-weight: 700;
   font-size: 18px;
   text-shadow: none;
+  border-right: 0;
 }
 
 .site-nav .navbar-brand-logo { width: 28px; height: 28px; margin: 0; }
