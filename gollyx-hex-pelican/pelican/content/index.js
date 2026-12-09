@@ -15,6 +15,7 @@
       'container-loading',
       'container-mode0009',
       'container-mode1019',
+      'container-mode11',
       'container-mode20',
       'container-mode21',
       'container-mode22',
@@ -61,7 +62,7 @@
           } else if (mode < 10) {
             this.mode0009(mode, start);
           } else if (mode < 20) {
-            this.mode1019(mode);
+            this.mode1019(mode, start);
           } else if (mode < 30) {
             this.mode2029(mode, start);
           } else if (mode < 40) {
@@ -179,7 +180,15 @@
     /**
      * Function called if site is in mode 10-19 (season underway)
      */
-    mode1019 : function(mode) {
+    mode1019 : function(mode, countdownStart) {
+      if (mode == 11) {
+        // Overnight break: count down to the next game day and list its games
+        var container = this.filterContainers('container-mode11');
+        this.updateSeasonHeader();
+        this.updateCountdownClock(countdownStart);
+        this.populateSeasonGames(mode, container);
+        return;
+      }
       var container = this.filterContainers('container-mode1019');
       this.updateSeasonHeader();
       this.populateSeasonGames(mode, container);
@@ -423,7 +432,7 @@
     /**
      * Utility method to populate a league div with results from the /currentGames API
      */
-    fillLeagueContainer : function(leagueContainerElem, leagueNameElem, leagueName, currGamesApiResult) {
+    fillLeagueContainer : function(leagueContainerElem, leagueNameElem, leagueName, currGamesApiResult, templateId) {
 
       leagueNameElem.innerHTML = leagueName;
 
@@ -433,7 +442,7 @@
         if (game.league==leagueName) {
 
           // Create a clone of the template
-          var gametemplate = document.getElementById('inprogress-game-template');
+          var gametemplate = document.getElementById(templateId);
           var cloneFragment = gametemplate.content.cloneNode(true);
 
           // Add the game id to the template game id
@@ -586,7 +595,8 @@
           var leagueNameElem = leagueNames[i];
           var leagueName = leagues[i];
 
-          this.fillLeagueContainer(leagueContainerElem, leagueNameElem, leagueName, currGamesApiResult);
+          var templateId = (mode == 11) ? 'scheduled-game-template' : 'inprogress-game-template';
+          this.fillLeagueContainer(leagueContainerElem, leagueNameElem, leagueName, currGamesApiResult, templateId);
 
         } // end for each league
 
