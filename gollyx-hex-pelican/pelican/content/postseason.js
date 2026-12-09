@@ -115,11 +115,11 @@
           this.updatePostseasonHeader(this.season);
           if (mode < 0) {
             throw "Invalid mode " + mode;
-          } else if ((mode < 20) || (mode==21)) {
-            // Waiting for postseason to start
+          } else if (mode <= 20) {
+            // Waiting for the postseason (the wild card round) to start
             this.postseasonWaitingMessage()
-          } else if (mode==31 && modeApiResult.elapsed<3600) {
-            // Waiting for first day to finish
+          } else if (mode==30 && modeApiResult.elapsed<3600) {
+            // Waiting for the wild card games to finish
             this.postseasonWaitingMessage()
           } else {
             this.processPostseasonData(this.season);
