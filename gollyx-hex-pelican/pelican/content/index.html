@@ -29,10 +29,6 @@
   {% include "scheduled_postgame.html" %}
 </template>
 
-<template id="seed-table-template">
-  {% include "seed_table.html" %}
-</template>
-
 <div class="container invisible" id="container-loading">
 
   <div class="row text-center notify-header invisible loading-message" id="season-loading-message">
@@ -125,7 +121,7 @@
       </div>
     </div>
 
-    <div class="seed-table waiting-seed-table" id="lds-waiting-seed-table">
+    <div class="postseason-bracket">
     </div>
 
 </div>
@@ -162,7 +158,7 @@
       </div>
     </div>
 
-    <div class="seed-table waiting-seed-table" id="lcs-waiting-seed-table">
+    <div class="postseason-bracket">
     </div>
 
 </div>
@@ -198,7 +194,7 @@
       </div>
     </div>
 
-    <div class="seed-table waiting-seed-table" id="lcs-waiting-seed-table">
+    <div class="postseason-bracket">
     </div>
 
 </div>
@@ -229,7 +225,7 @@
       </div>
     </div>
 
-    <div class="seed-table ongoing-seed-table" id="xcs-ongoing-seed-table">
+    <div class="postseason-bracket">
     </div>
 
 </div>
@@ -261,7 +257,7 @@
       </div>
     </div>
 
-    <div class="seed-table ongoing-seed-table" id="lds-ongoing-seed-table">
+    <div class="postseason-bracket">
     </div>
 
 </div>
@@ -293,7 +289,7 @@
       </div>
     </div>
 
-    <div class="seed-table ongoing-seed-table" id="lcs-ongoing-seed-table">
+    <div class="postseason-bracket">
     </div>
 
 </div>
@@ -325,7 +321,7 @@
       </div>
     </div>
 
-    <div class="seed-table ongoing-seed-table" id="lcs-ongoing-seed-table">
+    <div class="postseason-bracket">
     </div>
 
 </div>
@@ -352,7 +348,7 @@
       </div>
     </div>
 
-    <div class="seed-table ongoing-seed-table" id="xcs-ongoing-seed-table">
+    <div class="postseason-bracket">
     </div>
 
 </div>
@@ -426,5 +422,6 @@
   <script type="text/javascript" src="{{ SITEURL }}/theme/js/json-sans-eval.js"></script>
   <script type="text/javascript" src="{{ SITEURL }}/theme/js/minilife_core.js"></script>
   <script type="text/javascript" src="{{ SITEURL }}/theme/js/flipdown.min.js"></script>
+  <script type="text/javascript" src="{{ SITEURL }}/theme/js/bracket.js"></script>
   <script type="text/javascript" src="index.js"></script>
   {% endblock %}

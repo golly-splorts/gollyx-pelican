@@ -423,19 +423,84 @@ div.league-container, div#ws-league-container { margin-top: 24px; }
 .game-winner { font-weight: 700; }
 .game-loser { font-weight: 400; opacity: 0.7; }
 
-/* ---------- seed tables ---------- */
+/* ---------- postseason bracket ---------- */
 
-div.seed-table-header { margin-top: 56px; }
-.seed-table h4 { color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; margin: 16px 0 12px; }
-.seed-table .list-group { margin-bottom: 16px; }
-.seed-table-team-name { font-weight: 600; }
+.postseason-bracket { margin-top: 56px; }
+.bracket-heading { margin-bottom: 24px; }
+.bracket-scroll { overflow-x: auto; padding-bottom: 8px; }
 
-.seed-number {
-  font-family: var(--mono);
-  font-size: 13px;
-  min-width: 28px;
-  border-radius: 6px;
+.bracket {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(210px, 1fr));
+  column-gap: 32px;
+  row-gap: 12px;
+  min-width: 960px;
 }
+
+.bracket-lines { position: absolute; top: 0; left: 0; pointer-events: none; overflow: visible; }
+.bracket-lines path { fill: none; stroke: var(--border-strong); stroke-width: 1.5; }
+
+.bracket-round { text-align: center; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+.bracket-round-name { font-weight: 700; font-size: 15px; }
+.bracket-round-length { color: var(--muted); font-size: 12px; }
+
+.bracket-league {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding-top: 20px;
+}
+
+.bracket-matchup {
+  position: relative;
+  z-index: 1;
+  align-self: center;
+  margin: 40px 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.bracket-matchup-label {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  margin-bottom: 7px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  white-space: nowrap;
+}
+
+.bracket-matchup-active { border-color: var(--accent-line); box-shadow: 0 0 0 3px var(--accent-soft); }
+
+.bracket-slot { display: flex; align-items: center; gap: 7px; height: 38px; padding: 0 9px; min-width: 0; }
+.bracket-slot + .bracket-slot { border-top: 1px solid var(--border); }
+.bracket-seed { flex: none; width: 20px; text-align: right; color: var(--muted); font-family: var(--mono); font-size: 12px; }
+
+.bracket-icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+
+.bracket-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; font-size: 14px; }
+.bracket-wins { flex: none; min-width: 12px; text-align: right; font-family: var(--mono); font-weight: 700; font-size: 14px; font-variant-numeric: tabular-nums; }
+.bracket-wins:empty { display: none; }
+.bracket-slot-won .bracket-name { font-weight: 800; }
+.bracket-slot-lost { opacity: 0.4; }
+.bracket-placeholder { color: var(--muted); font-size: 13px; font-style: italic; }
 
 /* ---------- champion / countdown / minilife ---------- */
 

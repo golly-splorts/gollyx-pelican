@@ -205,7 +205,7 @@
       }
       this.updateSeasonHeader();
       this.updateCountdownClock(countdownStart);
-      this.updateSeedTable();
+      this.updateBracket();
       this.populatePostseasonWaiting(mode, container);
     },
 
@@ -228,7 +228,7 @@
         this.error(-1);
       }
       this.updateSeasonHeader();
-      this.updateSeedTable();
+      this.updateBracket();
       this.populatePostseasonOngoing(mode, container);
     },
 
@@ -304,78 +304,25 @@
     },
 
     /**
-     * Use the seed table template to add a postseason seed table to the
-     * container elem, and populate it with information from the API /seed endpoint.
+     * Draw the postseason bracket in the container's .postseason-bracket div from the API /seeds, /teams
+     * and /postseason endpoints; the series underway or up next is outlined.
      */
-    updateSeedTable : function() {
-
-      // Load the leagues and seeds from the API /seeds endpoint
-      let url = this.baseApiUrl + '/seeds';
-      fetch(url)
-      .then(res => res.json())
-      .then((seedsApiResult) => {
-
-        var seedtables = document.getElementsByClassName("seed-table");
-        var template = document.getElementById('seed-table-template');
-        var clone = template.content.cloneNode(true);
-
-        // Create each div on the page
-        var s;
-        for (s = 0; s < seedtables.length; s++) {
-          seedTableElem = seedtables[s];
-          seedTableElem.appendChild(clone);
-        }
-
-        // Assemble a sorted list of leagues
-        var leaguesSet = new Set();
-        Object.keys(seedsApiResult).forEach(function(key) {
-          leaguesSet.add(key);
-        });
-        var leagues = Array.from(leaguesSet);
-        leagues.sort();
-
-        // Loop over each seed table tag set (should just be one)
-        for (s = 0; s < seedtables.length; s++) {
-          // Loop over each league, populate league headers and seeds
-          seedTableElem = seedtables[s];
-          var iL;
-          for (iL = 0; iL < leagues.length; iL++) {
-            var iLp1 = iL+1;
-
-            // Populate league headers
-            var leagueHead = document.getElementById('seed-table-league-'+iLp1+'-name');
-            var leagueName = leagues[iL];
-            leagueHead.innerHTML = leagueName;
-            var leagueSeedList = seedsApiResult[leagueName];
-
-            // Populate seeds with the team name and win-loss record
-            var iSeed;
-            for (iSeed = 0; iSeed < leagueSeedList.length; iSeed++) {
-              var iSp1 = iSeed + 1;
-
-              var seedTeamObject = leagueSeedList[iSeed];
-              var seedTeamName = seedTeamObject['teamName'];
-              var seedTeamRecord = seedTeamObject['teamWinLoss'];
-              var seedTeamRecordStr = "(" + seedTeamRecord[0] + "-" + seedTeamRecord[1] + ")";
-
-              var nameElemId = 'league-'+iLp1+'-seed-'+iSp1;
-              var nameElem = document.getElementById(nameElemId);
-
-              var recordElemId = nameElemId + '-record';
-              var recordElem = document.getElementById(recordElemId);
-
-              nameElem.innerHTML = seedTeamName;
-              recordElem.innerHTML = seedTeamRecordStr;
-            }
-          }
-        }
+    updateBracket : function() {
+      var elem = document.getElementsByClassName('postseason-bracket')[0];
+      if (elem == null) {
+        return;
+      }
+      var activeSeries = {20: 'WC', 30: 'WC', 21: 'LDS', 31: 'LDS', 22: 'LCS', 32: 'LCS', 23: 'XCS', 33: 'XCS'}[this.mode];
+      var api = this.baseApiUrl;
+      Promise.all(['/seeds', '/teams', '/postseason'].map(endpoint => fetch(api + endpoint).then(res => res.json())))
+      .then(([seeds, teams, postseason]) => {
+        PostseasonBracket.draw(elem, seeds, teams, postseason, activeSeries);
       })
       .catch(err => {
-        console.log("Error while calling /seeds API")
+        console.log("Error while drawing the postseason bracket");
         console.log(err);
         this.error(-1);
-      }); // end /seeds api call
-
+      });
     },
 
     /**
