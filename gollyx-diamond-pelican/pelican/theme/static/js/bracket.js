@@ -1,17 +1,19 @@
 /*
- * 12-team postseason bracket: in each league, the wild card round (seed 3 vs 6, seed 4 vs 5), the division
- * series (seed 1 vs the 4-5 winner, seed 2 vs the 3-6 winner) and the championship series, then the cup series.
- * Series wins come from the API's /postseason response, which holds only games that have aired.
+ * 12-team postseason bracket for three leagues: in each league the division series (seed 1 vs 4, seed 2 vs 3)
+ * and the championship series; then the two pennant winners behind the one with the best record play the cup
+ * semifinal, and its winner meets that pennant winner in the cup series.
+ * Series wins come from the API's /postseason response, which holds only games that have aired; the games of the
+ * series up next (API /currentGames) name the semifinal and cup series teams before their first game airs.
  */
 var PostseasonBracket = (function () {
 
   var ROUNDS = [
-    {series: 'WC', name: 'Wild Card', length: 'Single game'},
     {series: 'LDS', name: 'Division Series', length: 'Best of 5'},
     {series: 'LCS', name: 'Championship Series', length: 'Best of 7'},
+    {series: 'CSF', name: 'Cup Semifinal', length: 'Best of 5'},
     {series: 'MCS', name: 'Diamond Cup', length: 'Best of 7'}
   ];
-  var WINS_NEEDED = {WC: 1, LDS: 3, LCS: 4, MCS: 4};
+  var WINS_NEEDED = {LDS: 3, LCS: 4, CSF: 3, MCS: 4};
   var SVG_NS = 'http://www.w3.org/2000/svg';
 
   function el(tag, cls, text) {
@@ -36,6 +38,14 @@ var PostseasonBracket = (function () {
       });
     });
     return wins;
+  }
+
+  // The two teams of a series without a league, from its first aired game, or from the upcoming games of the
+  // series up next; null while neither names them
+  function seriesTeams(series, postseason, ctx) {
+    var days = postseason[series] || [];
+    var game = days.length ? days[0][0] : (series === ctx.activeSeries && ctx.upcoming.length ? ctx.upcoming[0] : null);
+    return game ? [game.team1Name, game.team2Name] : null;
   }
 
   function matchup(series, teams, placeholders, wins) {
@@ -117,14 +127,15 @@ var PostseasonBracket = (function () {
    * seeds: API /seeds ({league: [{teamName, teamWinLoss}, ...]} in seed order)
    * teams: API /teams ([{teamName, teamAbbr, teamColor, ...}])
    * postseason: API /postseason ({series: [[game, ...], ...]})
-   * activeSeries: the series underway or up next ('WC', 'LDS', 'LCS' or 'MCS'), outlined in the bracket
+   * activeSeries: the series underway or up next ('LDS', 'LCS', 'CSF' or 'MCS'), outlined in the bracket
+   * upcoming: API /currentGames while a series waits to start (optional)
    */
-  function draw(elem, seeds, teams, postseason, activeSeries) {
+  function draw(elem, seeds, teams, postseason, activeSeries, upcoming) {
     var leagues = Object.keys(seeds).sort();
-    if (leagues.length !== 2) {
+    if (leagues.length !== 3) {
       return;
     }
-    var ctx = {activeSeries: activeSeries, wins: seriesWins(postseason), teams: {}, seeds: {}};
+    var ctx = {activeSeries: activeSeries, upcoming: upcoming || [], wins: seriesWins(postseason), teams: {}, seeds: {}};
     teams.forEach(function (t) { ctx.teams[t.teamName] = t; });
     leagues.forEach(function (league) {
       seeds[league].forEach(function (t, i) {
@@ -154,43 +165,58 @@ var PostseasonBracket = (function () {
 
     // Rows: 1 round names; per league a name row and two rows, one per division series
     var links = [];
-    var leagueBoxes = [];
-    var champions = [];
+    var champions = {};
+    var lcsBoxes = {};
     leagues.forEach(function (league, iL) {
       var row = 2 + 3 * iL;
       var s = seeds[league].map(function (t) { return t.teamName; });
-      grid.appendChild(place(el('div', 'bracket-league', league), '1 / 4', row));
+      grid.appendChild(place(el('div', 'bracket-league', league), '1 / 3', row));
 
-      var wc = [
-        matchup('WC', [s[3], s[4]], [], ctx.wins),
-        matchup('WC', [s[2], s[5]], [], ctx.wins)
-      ];
       var lds = [
-        matchup('LDS', [s[0], wc[0].winner], ['', 'Winner, 4 vs 5'], ctx.wins),
-        matchup('LDS', [s[1], wc[1].winner], ['', 'Winner, 3 vs 6'], ctx.wins)
+        matchup('LDS', [s[0], s[3]], [], ctx.wins),
+        matchup('LDS', [s[1], s[2]], [], ctx.wins)
       ];
       var lcs = matchup('LCS', [lds[0].winner, lds[1].winner],
                         ['Division Series winner', 'Division Series winner'], ctx.wins);
-      champions.push(lcs.winner);
+      champions[league] = lcs.winner;
 
-      var lcsBox = place(matchupBox(lcs, ctx, league), 3, (row + 1) + ' / ' + (row + 3));
+      var lcsBox = place(matchupBox(lcs, ctx), 2, (row + 1) + ' / ' + (row + 3));
       [0, 1].forEach(function (t) {
-        var wcBox = place(matchupBox(wc[t], ctx), 1, row + 1 + t);
-        var ldsBox = place(matchupBox(lds[t], ctx), 2, row + 1 + t);
-        grid.appendChild(wcBox);
+        var ldsBox = place(matchupBox(lds[t], ctx), 1, row + 1 + t);
         grid.appendChild(ldsBox);
-        links.push({from: wcBox, to: ldsBox, slot: 1});
         links.push({from: ldsBox, to: lcsBox, slot: t});
       });
       grid.appendChild(lcsBox);
-      leagueBoxes.push(lcsBox);
+      lcsBoxes[league] = lcsBox;
     });
 
-    var cup = matchup('MCS', champions, [leagues[0] + ' winner', leagues[1] + ' winner'], ctx.wins);
-    var cupBox = place(matchupBox(cup, ctx), 4, '3 / 8');
+    // The semifinal's games name its teams; the third pennant winner waits for the cup series
+    var csfTeams = seriesTeams('CSF', postseason, ctx) || [null, null];
+    var csf = matchup('CSF', csfTeams, ['Pennant winner', 'Pennant winner'], ctx.wins);
+    var waiting = null;
+    if (csfTeams[0]) {
+      leagues.forEach(function (league) {
+        var c = champions[league];
+        if (c && csfTeams.indexOf(c) < 0) { waiting = c; }
+      });
+    }
+    var cupTeams = seriesTeams('MCS', postseason, ctx) || [waiting, csf.winner];
+    var cup = matchup('MCS', cupTeams, ['Best pennant winner', 'Semifinal winner'], ctx.wins);
+
+    var csfBox = place(matchupBox(csf, ctx), 3, '5 / 9');
+    var cupBox = place(matchupBox(cup, ctx), 4, '4 / 8');
+    grid.appendChild(csfBox);
     grid.appendChild(cupBox);
-    links.push({from: leagueBoxes[0], to: cupBox, slot: 0});
-    links.push({from: leagueBoxes[1], to: cupBox, slot: 1});
+    leagues.forEach(function (league) {
+      var c = champions[league];
+      if (c && csfTeams.indexOf(c) >= 0) {
+        links.push({from: lcsBoxes[league], to: csfBox, slot: csfTeams.indexOf(c)});
+      } else if (c && cupTeams.indexOf(c) >= 0) {
+        links.push({from: lcsBoxes[league], to: cupBox, slot: cupTeams.indexOf(c)});
+      }
+    });
+    var csfSlot = csf.winner && cupTeams.indexOf(csf.winner) >= 0 ? cupTeams.indexOf(csf.winner) : 1;
+    links.push({from: csfBox, to: cupBox, slot: csfSlot});
 
     var redraw = function () { drawLines(grid, path, links); };
     if (window.ResizeObserver) {

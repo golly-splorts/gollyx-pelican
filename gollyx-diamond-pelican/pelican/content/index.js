@@ -321,11 +321,13 @@
       if (elem == null) {
         return;
       }
-      var activeSeries = {20: 'WC', 30: 'WC', 21: 'LDS', 31: 'LDS', 22: 'LCS', 32: 'LCS', 23: 'MCS', 33: 'MCS'}[this.mode];
+      var activeSeries = {20: 'LDS', 30: 'LDS', 21: 'LCS', 31: 'LCS', 22: 'CSF', 32: 'CSF', 23: 'MCS', 33: 'MCS'}[this.mode];
       var api = this.baseApiUrl;
-      Promise.all(['/seeds', '/teams', '/postseason'].map(endpoint => fetch(api + endpoint).then(res => res.json())))
-      .then(([seeds, teams, postseason]) => {
-        PostseasonBracket.draw(elem, seeds, teams, postseason, activeSeries);
+      // While a series waits to start, its first games name the teams of the semifinal and cup series
+      var endpoints = ['/seeds', '/teams', '/postseason'].concat(this.mode < 30 ? ['/currentGames'] : []);
+      Promise.all(endpoints.map(endpoint => fetch(api + endpoint).then(res => res.json())))
+      .then(([seeds, teams, postseason, upcoming]) => {
+        PostseasonBracket.draw(elem, seeds, teams, postseason, activeSeries, upcoming);
       })
       .catch(err => {
         console.log("Error while drawing the postseason bracket");
@@ -632,7 +634,7 @@
         var leagues = Array.from(leaguesSet);
         leagues.sort();
 
-        if ((mode==20) || (mode==21) || (mode==22)) {
+        if ((mode==20) || (mode==21)) {
 
           /////////////////////////////////////////////
           // Division Series and Championship Series
@@ -771,14 +773,14 @@
             } // end loops updating divs for each game in the league
           } // end for each league
 
-        } else if(mode==23) {
+        } else if ((mode==22) || (mode==23)) {
 
           ////////////////////////////
-          // Diamond Cup Series
+          // Cup semifinal and cup series
           // Scheduled
 
-          // MCS has no league, single-column
-          var leagueContainerElem = document.getElementById('mcs-league-waiting-container');
+          // CSF and MCS have no league, single-column
+          var leagueContainerElem = document.getElementById((mode==22 ? 'csf' : 'mcs') + '-league-waiting-container');
           for (let g in currGamesApiResult) {
             var game = currGamesApiResult[g];
             if (!game.hasOwnProperty('id')) {
@@ -876,7 +878,7 @@
               throw "Could not find page element for game id " + game.id;
             } // end if found game id elem
           } // end loops updating divs for each game
-        } // end if mode 21/22/23
+        } // end if mode 20/21/22/23
       })
       .catch(err => {
         console.log(err);
@@ -910,7 +912,7 @@
         var leagues = Array.from(leaguesSet);
         leagues.sort();
 
-        if ((mode==30) || (mode==31) || (mode==32)) {
+        if ((mode==30) || (mode==31)) {
 
           /////////////////////////////////////////////
           // Division Series and Championship Series
@@ -1057,14 +1059,14 @@
             } // end loops updating divs for each game in the league
           } // end for each league
 
-        } else if (mode==33) {
+        } else if ((mode==32) || (mode==33)) {
 
           ////////////////////////////
-          // Diamond Cup Series
+          // Cup semifinal and cup series
           // In progress
 
-          // MCS has no league, single-column
-          var leagueContainerElem = document.getElementById('mcs-league-ongoing-container');
+          // CSF and MCS have no league, single-column
+          var leagueContainerElem = document.getElementById((mode==32 ? 'csf' : 'mcs') + '-league-ongoing-container');
           var g;
           for (g = 0; g < currGamesApiResult.length; g++) {
             var game = currGamesApiResult[g];

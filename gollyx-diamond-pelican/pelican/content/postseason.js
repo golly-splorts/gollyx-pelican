@@ -15,6 +15,7 @@
       'postseason-toc-container',
       'postseason-champion-container',
       'postseason-mcs-container',
+      'postseason-csf-container',
       'postseason-lcs-container',
       'postseason-lds-container'
     ],
@@ -116,10 +117,10 @@
           if (mode < 0) {
             throw "Invalid mode " + mode;
           } else if (mode <= 20) {
-            // Waiting for the postseason (the wild card round) to start
+            // Waiting for the postseason (the division series) to start
             this.postseasonWaitingMessage()
           } else if (mode==30 && modeApiResult.elapsed<3600) {
-            // Waiting for the wild card games to finish
+            // Waiting for the first division series games to finish
             this.postseasonWaitingMessage()
           } else {
             this.processPostseasonData(this.season);
@@ -192,14 +193,12 @@
             // Get lowercase series name
             var lower = series.toLowerCase();
             this.addTocLink(lower);
-            if (lower=='wc') {
-              this.fillWcSeriesContainer(postseasonApiResult[series]);
-            } else if (lower=='lds') {
+            if (lower=='lds') {
               this.fillLdsSeriesContainer(postseasonApiResult[series]);
             } else if (lower=='lcs') {
               this.fillLcsSeriesContainer(postseasonApiResult[series]);
-            } else if (lower=='mcs') {
-              this.fillXcsSeriesContainer(postseasonApiResult[series]);
+            } else if (lower=='csf' || lower=='mcs') {
+              this.fillCupSeriesContainer(lower, postseasonApiResult[series]);
             }
           }
         } // end for each series
@@ -276,68 +275,6 @@
     },
 
     /**
-     * Fill the Wild Card game containers for each league.
-     */
-    fillWcSeriesContainer : function(miniseason) {
-
-      var container = document.getElementById('postseason-wc-container');
-
-      if (this.leagues==null) {
-        this.getLeagueNames(miniseason);
-      }
-
-      var nWcGames = 2;
-      var seriesNameId, seriesNameElem, seriesName, leagueName, seriesContainerElem;
-      var iL;
-      for (iL = 0; iL < this.leagues.length; iL++) {
-        for (iS = 0; iS < nWcGames; iS++) {
-
-          seriesIdBase = 'wc-league-' + (iL+1) + '-series-' + (iS+1);
-          seriesNameId = seriesIdBase + '-name';
-          seriesNameElem = document.getElementById(seriesNameId);
-
-          leagueName = this.leagues[iL];
-          seriesName = leagueName + ' Wild Card ' + (iS + 1);
-          if (seriesNameElem != null) {
-            seriesNameElem.innerHTML = seriesName;
-          }
-
-          seriesContainerId = seriesIdBase + '-container';
-          seriesContainerElem = document.getElementById(seriesContainerId);
-
-          if (seriesContainerElem != null) {
-            this.populateWcGames(miniseason, seriesContainerElem, iL, iS);
-          }
-
-        }
-      }
-
-      container.classList.remove('invisible');
-    },
-
-    /**
-     * Populate a Wild Card series container with its single game.
-     */
-    populateWcGames : function(miniseason, seriesContainerElem, iLeague, iSeries) {
-      var league = this.leagues[iLeague];
-      var seriesMatchText = new RegExp((iSeries + 1) + "$", "g");
-
-      var iDay;
-      for (iDay = 0; iDay < miniseason.length; iDay++) {
-        var miniday = miniseason[iDay];
-        var iGame;
-        for (iGame = 0; iGame < miniday.length; iGame++) {
-          var minigame = miniday[iGame];
-          if (minigame.league == league) {
-            if (minigame.description.match(seriesMatchText)) {
-              this.populateGamesHelper(minigame, seriesContainerElem);
-            }
-          }
-        }
-      }
-    },
-
-    /**
      * Populate an LCS series container with games.
      */
     fillLcsSeriesContainer : function(miniseason) {
@@ -394,19 +331,19 @@
     },
 
     /**
-     * Fill the MCS game container (only one)
+     * Fill the game container of the cup semifinal (csf) or the cup series (mcs), one series each
      */
-    fillXcsSeriesContainer : function(miniseason) {
-      var container = document.getElementById('postseason-mcs-container');
-      var leagueContainer = document.getElementById('mcs-league-container');
-      this.populateXcsGames(miniseason, leagueContainer);
+    fillCupSeriesContainer : function(lower, miniseason) {
+      var container = document.getElementById('postseason-' + lower + '-container');
+      var leagueContainer = document.getElementById(lower + '-league-container');
+      this.populateCupGames(miniseason, leagueContainer);
       container.classList.remove('invisible');
     },
 
     /**
-     * Populate an MCS series container with games.
+     * Populate a cup semifinal or cup series container with games.
      */
-    populateXcsGames : function(miniseason, seriesContainerElem) {
+    populateCupGames : function(miniseason, seriesContainerElem) {
       var iDay;
       for (iDay = 0; iDay < miniseason.length; iDay++) {
         var miniday = miniseason[iDay];
