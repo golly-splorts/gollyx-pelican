@@ -24,14 +24,13 @@
 
     // http://www.mirekw.com/ca/rullex_gene.html
 
-    // Diamond Cup rule B23/S23/C14, counted over the 6 neighbors of each hex
+    // Diamond Cup rule B34/S234/C4, counted over the 12 neighbors of each triangle
     ruleParams : {
-      b : [2, 3],
-      s : [2, 3],
-      c : 14,
+      b : [3, 4],
+      s : [2, 3, 4],
+      c : 4,
       tolZero : 1e-8,
       tolStable : 1e-6,
-      // A multiple of the 120- and 240-generation cycles that hex boards settle into
       runningAvgMaxDim: 240,
     },
     // Range for the ?c= URL parameter: at least one dead wait generation
@@ -70,22 +69,24 @@
     // },
 
     // Initial Conditions:
-    // Default board: two random-fill strips per team, at the same fractions of the board as Star VIII
-    s1Default: '[{"16":[40,41,42,43,44,45,46,47,48,61,62,64,65,66,67,68,69]},{"17":[40,41,42,43,44,46,47,48,61,62,63,64,65,66,67,68,69]},{"18":[40,42,44,45,46,47,63,64,65,66,69]},{"19":[40,42,43,44,45,46,47,48,62,63,64,65,66,67,68]},{"20":[40,41,42,44,46,47,48,61,62,63,65,68]},{"21":[40,41,43,44,46,47,48,61,62,63,64,67,68,69]},{"22":[40,42,43,44,45,46,47,61,62,63,64,65,66,68,69]},{"23":[40,41,42,43,44,45,46,47,64,65,66,67,68,69]},{"24":[40,41,42,43,44,45,46,48,61,62,63,64,65,66,67,68,69]},{"25":[40,42,43,44,45,47,48,61,62,63,64,65,66,67,68,69]},{"26":[40,41,42,44,45,46,47,48,61,62,63,64,65,66,67,68,69]},{"27":[40,41,42,43,44,45,46,47,48,62,63,64,65,66,67,68,69]},{"28":[40,42,45,47,48,61,62,63,64,65,67,68,69]},{"29":[40,42,43,44,45,46,47,48,61,63,64,65,66,67,69]},{"30":[40,41,42,43,44,45,46,47,61,63,64,65,67,68]},{"31":[40,41,42,43,44,45,48,62,63,64,65,66,67,68,69]},{"32":[40,41,42,43,44,45,46,47,61,63,64,65,66,67,68,69]},{"33":[40,41,43,44,45,46,48,61,62,63,64,65,66,69]},{"34":[40,41,42,43,44,45,47,48,61,62,64,65,66,67,68,69]},{"35":[40,41,42,45,46,47,62,63,64,65,68,69]},{"36":[41,42,44,45,46,47,61,62,63,64,65,66,67,68,69]},{"37":[40,41,42,43,44,47,48,61,63,64,65,66,69]},{"38":[40,41,42,43,44,45,46,47,48,62,63,64,65,66,67,69]},{"39":[41,42,43,44,45,47,62,65,66,67,68]},{"40":[40,41,42,44,45,46,47,48,62,63,65,66,67]},{"41":[40,41,42,43,44,45,46,47,61,62,63,64,66,68,69]},{"42":[40,42,43,44,46,47,48,61,62,63,66,67,68,69]},{"43":[40,41,42,43,44,45,48,61,62,63,64,65,66,67,68,69]},{"44":[40,41,42,43,46,47,48,61,62,63,64,66,67,68,69]},{"45":[40,41,44,45,46,47,48,61,62,63,64,66,69]},{"46":[40,41,42,43,44,45,46,47,48,61,62,64,65,67,68,69]},{"47":[40,41,42,43,44,45,47,48,61,62,63,64,65,66,67,68]},{"48":[40,41,43,44,45,47,48,61,62,63,64,65,66,68,69]},{"49":[40,41,43,44,45,46,47,48,61,63,64,65,67,68]},{"50":[40,41,42,43,44,46,47,48,61,62,63,64,65,66,67,68,69]},{"51":[40,41,42,44,45,47,48,61,62,63,64,66,67,68]},{"52":[41,42,43,44,45,46,48,61,62,66,67,68,69]},{"53":[41,42,44,45,46,47,48,61,62,63,64,65,66,67,68,69]},{"54":[40,41,42,43,44,46,47,48,62,63,64,65,68,69]},{"55":[40,41,42,46,47,48,61,62,64,65,66,67,68,69]},{"56":[41,42,43,44,45,46,47,48,61,62,64,65,67,68]},{"57":[40,42,43,44,46,47,48,61,62,64,65,66,67,69]},{"58":[41,43,44,45,47,61,62,63,64,65,66,67,68,69]},{"59":[40,41,42,43,44,45,46,47,61,62,63,64,66,67,69]},{"60":[40,41,42,43,45,46,47,48,61,62,63,64,65,66,67,69]},{"61":[40,41,42,43,45,46,47,48,61,62,63,64,65,66,67,68,69]},{"62":[40,41,42,44,45,46,47,48,61,62,63,64,65,66,67,69]},{"63":[40,42,43,44,45,47,48,62,63,64,65,66,67,68,69]},{"64":[40,42,43,44,45,46,47,48,62,63,64,65,66,67,68,69]}]',
-    s2Default: '[{"16":[22,23,24,25,26,27,28,81,82,83,84,85,86,87,89]},{"17":[22,24,25,26,27,28,29,30,81,83,84,85,86,87,88,89]},{"18":[22,23,26,30,81,82,83,84,86,88,89]},{"19":[25,26,27,28,29,81,82,84,86,87,88,89]},{"20":[22,23,24,26,28,29,30,81,82,83,85,86,87,88]},{"21":[24,25,26,27,28,29,30,81,82,83,84,85,86,87,88,89]},{"22":[22,23,24,25,26,27,28,30,81,82,83,84,86,87,88,89]},{"23":[22,23,24,25,26,27,28,29,81,82,84,85,86,87,88,89]},{"24":[22,23,24,25,26,28,29,30,81,82,83,84,85,86,88]},{"25":[22,23,24,26,27,28,29,30,81,83,84,85,86,87,88]},{"26":[22,24,25,26,27,28,29,30,81,82,83,84,85,87,88,89]},{"27":[22,23,24,25,26,27,28,29,30,82,83,84,85,86,87,88,89]},{"28":[23,27,28,29,30,81,82,83,84,85,86,89]},{"29":[23,24,25,26,27,28,29,30,81,83,84,86,87,88,89]},{"30":[22,23,26,27,28,29,30,81,82,83,84,85,86,87,89]},{"31":[22,23,24,26,27,29,30,81,82,83,84,85,86,87,89]},{"32":[22,23,25,27,28,29,30,81,82,83,84,88,89]},{"33":[22,23,24,25,26,27,29,81,82,83,84,86,87,88,89]},{"34":[23,24,25,26,27,28,29,81,82,83,84,86,88,89]},{"35":[22,23,24,25,26,27,29,30,81,82,83,84,85,86,87,88,89]},{"36":[22,23,24,26,27,28,29,82,83,84,86,87,88,89]},{"37":[22,23,24,25,27,29,30,81,82,83,84,86,87,88]},{"38":[22,23,26,27,28,29,81,82,83,84,85,86,87,88,89]},{"39":[22,23,24,25,27,28,29,30,82,83,84,85,86,87,88,89]},{"40":[22,23,24,26,27,28,29,81,83,84,85,86,87,88]},{"41":[23,24,26,27,28,29,30,81,82,83,84,85,86,87,89]},{"42":[22,23,25,26,29,30,81,82,83,84,85,86]},{"43":[22,23,24,25,26,27,29,30,81,83,84,85,86,87]},{"44":[22,23,24,25,27,28,29,30,82,84,85,86,87,88,89]},{"45":[22,23,25,27,28,29,30,81,82,83,86,87,89]},{"46":[22,23,25,26,27,28,30,81,83,84,85,86,87,89]},{"47":[24,25,26,27,28,30,82,83,84,85,86,87,88]},{"48":[22,23,24,26,27,29,30,81,83,84,85,86,87,88,89]},{"49":[22,25,26,27,28,29,30,84,85,86,88,89]},{"50":[22,23,26,28,81,83,85,86,87,88,89]},{"51":[22,23,24,25,26,28,81,82,83,85,86,87,88,89]},{"52":[22,23,24,25,27,28,29,30,81,82,83,84,85,86,87]},{"53":[22,23,25,26,27,28,29,30,82,83,85,86]},{"54":[22,24,25,27,28,29,30,81,82,83,84,85,86,87,89]},{"55":[25,27,28,30,83,84,85,86,88]},{"56":[25,26,27,28,30,81,82,83,85,86,87,88]},{"57":[22,23,25,26,28,29,30,82,83,84,85,86,87,88,89]},{"58":[22,23,24,25,26,27,28,29,30,81,82,83,84,86,87,88,89]},{"59":[22,23,24,26,27,28,30,82,83,84,85,87,89]},{"60":[22,23,24,26,28,30,82,83,84,85,86,87,88,89]},{"61":[22,25,26,27,28,81,82,83,84,85,87,89]},{"62":[22,23,24,26,27,28,29,30,81,82,83,84,85,86,87,89]},{"63":[22,23,26,27,29,30,81,82,84,85,86,87,88]},{"64":[23,24,25,26,27,28,30,81,82,84,85,87,88,89]}]',
+    // Default board: two random-fill strips per team at 45% (seeded random generator, seed 4)
+    s1Default: '[{"9":[15,16,17,18,20,25,30,53,55,58,60]},{"10":[17,22,25,28,30,51,52,53,54,56,60,61]},{"11":[14,15,17,19,22,24,29,50,51,56,60,61,63]},{"12":[19,26,48,49,51,52,56,57,58]},{"13":[15,29,48,50,51,52,53,54,55,57,59,61]},{"14":[14,16,18,19,20,21,22,23,24,25,28,51,56,60,62]},{"15":[16,19,23,24,25,28,48,50,52,54,58,60]},{"16":[14,16,18,21,23,27,28,29,48,50,51,52,54,56,59,60,61,63]},{"17":[16,17,20,21,25,27,29,48,51,52,53,54,55,58,59,60]},{"18":[14,16,20,21,22,23,26,27,48,49,57,59]},{"19":[14,16,20,24,27,29,30,50,53,56,57,58,61,62,63]},{"20":[14,19,21,26,27,30,49,52,53,56,57,61,63]},{"21":[14,16,19,20,21,24,29,50,53,54,57,58,60,62]},{"22":[14,15,19,24,25,26,27,28,49,50,56,61,63]},{"23":[16,18,20,21,23,25,26,27,28,30,48,49,50,51,52,53,56,58]},{"24":[15,16,18,20,22,25,28,50,55,62]},{"25":[14,16,18,22,25,26,50,51,52,58,60,63]},{"26":[14,16,20,25,27,30,50,51,52,55,56,58,59,63]},{"27":[15,16,18,19,20,26,27,28,50,51,55,59,61]},{"28":[16,17,18,19,20,22,25,27,28,29,30,48,49,51,56,60,61,62]},{"29":[14,15,17,18,19,21,22,23,25,26,30,51,55,56,57,58,60,61,62,63]},{"30":[21,24,25,28,50,51,52,53,55,56,58,60,63]},{"31":[14,15,16,19,22,23,25,26,30,50,53,54,58,59,61,63]},{"32":[15,17,18,21,23,25,26,28,48,51,52,55,56,57]},{"33":[14,15,16,19,22,25,26,27,28,48,50,51,54,55,56,58,60,62]},{"34":[16,24,25,27,29,49,50,51,55,56,57,58,60]},{"35":[16,18,19,20,21,23,27,28,29,30,49,50,51,55,56,59,60,61]},{"36":[16,17,18,20,22,23,26,28,29,48,50,52,53,55,57,58,59]},{"37":[17,19,20,23,24,25,48,50,51,53,58,60,61,62,63]},{"38":[15,16,20,23,29,30,48,52,53,55,57,59,60,63]},{"39":[15,16,18,19,20,21,23,26,28,30,48,52,55,57]},{"40":[16,17,21,22,23,27,29,30,48,50,55,57,58,63]},{"41":[14,15,19,21,23,26,30,48,49,52,53,57,59,60,63]},{"42":[15,16,20,23,25,26,27,29,30,50,52,54,62,63]},{"43":[14,15,16,18,20,24,25,30,48,50,51,53,59]},{"44":[17,18,21,25,26,29,30,48,51,52,53,60,62]},{"45":[15,18,20,21,25,26,27,28,48,51,53,54,56,58,59,60,61,63]},{"46":[17,18,20,23,24,25,26,27,48,49,54,55,57,60,61,62]},{"47":[17,18,21,22,23,27,50,51,52,53,55,56,58,59,61,62,63]},{"48":[15,16,17,19,21,23,25,26,28,29,30,52,53,55,56,57,58]},{"49":[14,15,17,19,25,26,27,30,49,50,52,56,57,58,61,63]},{"50":[14,15,16,19,21,22,23,25,28,29,30,52,53,54,55,57,59,62,63]},{"51":[17,18,19,20,22,23,26,27,29,30,48,49,52,53,55,56,57]},{"52":[15,16,17,19,20,23,24,49,51,52,59,60]},{"53":[14,16,17,23,24,27,30,51,54,56,60,61,62,63]},{"54":[16,19,21,25,27,48,50,52,59,60,61]},{"55":[14,15,17,19,20,22,23,24,25,26,28,53,54,56,60,61,62,63]}]',
+    s2Default: '[{"9":[105,107,108,110,112,114,118,119,139,142,148,150,153,154]},{"10":[105,112,115,116,118,138,140,143,145,149,151,152]},{"11":[105,110,112,113,115,116,117,118,138,140,143,144,148,149]},{"12":[109,112,113,114,115,116,118,138,142,143,146,148,150,151,152,153]},{"13":[107,111,118,119,138,141,143,147,148,149,151]},{"14":[106,108,109,110,112,116,119,139,140,144,146,153,154]},{"15":[105,108,110,116,117,118,119,120,139,143,146,148,149,150,151,153,154]},{"16":[105,107,108,109,111,112,115,138,142,143,145,148,150,153]},{"17":[106,108,109,110,111,114,117,118,120,140,143,144,145,146,150]},{"18":[106,107,108,109,113,120,139,141,146,147,150,151,153,154]},{"19":[105,113,116,117,118,119,120,141,145,147,148,149,153]},{"20":[107,109,110,111,112,115,116,118,120,138,140,143,144,145,150]},{"21":[105,107,108,110,116,118,119,120,138,139,144,145,146,148,150,154]},{"22":[107,113,114,115,116,117,141,143,147,148,152,153,154]},{"23":[106,108,109,111,112,115,120,139,140,141,152,153]},{"24":[108,115,118,119,140,141,144,146,149,150,154]},{"25":[105,107,109,111,112,115,116,117,118,141,149,154]},{"26":[109,111,113,117,119,139,141,142,143,144,145,147]},{"27":[108,109,110,111,113,116,138,142,143,144,146,148,149,151,152,153]},{"28":[105,109,112,113,114,117,118,120,141,142,143,144,147,148,150,151,153]},{"29":[107,109,110,111,113,114,115,118,120,138,142,149,150]},{"30":[105,106,110,111,112,115,116,118,119,120,138,140,141,146,147,152]},{"31":[105,108,110,113,114,115,116,118,138,139,141,143,146,147,148,149,151]},{"32":[106,109,110,111,115,118,119,139,140,146,147,148,149,150,152]},{"33":[105,106,108,111,118,119,120,139,140,144,151,153,154]},{"34":[106,108,109,110,113,118,120,138,139,140,142,145,146,148,151,152]},{"35":[107,108,113,115,117,118,119,138,140,143,144,145,150,152,154]},{"36":[109,110,111,112,117,118,119,139,141,147,148,149,150,151,152,154]},{"37":[107,109,112,113,114,118,142,143,144,145,148,150,151,153]},{"38":[109,111,113,114,116,117,118,139,141,144,147,148,152,153,154]},{"39":[105,106,116,118,120,141,142,145,150,151,152,153]},{"40":[110,114,118,139,141,143,145,146,151,153]},{"41":[108,114,117,119,138,140,141,142,143,146,148,150,151,154]},{"42":[114,117,140,141,142,143,152,153,154]},{"43":[105,107,108,109,116,118,119,120,138,144,145,148,149]},{"44":[105,106,110,112,113,117,139,144,145,148,151,152,154]},{"45":[106,110,112,113,116,117,118,145,146,149,150,153,154]},{"46":[106,107,108,109,111,117,118,141,143,144,151,153]},{"47":[110,111,112,119,138,139,140,142,145,147,148,149,150,152]},{"48":[107,111,113,114,119,138,142,144,145,148]},{"49":[106,108,109,110,114,117,119,139,140,142,149,154]},{"50":[105,106,107,115,117,120,138,139,140,142,144,147,148,150,152,153]},{"51":[106,107,110,111,117,140,142,143,146,149,150,152,154]},{"52":[108,109,117,118,119,120,142,143,144,149,152,154]},{"53":[105,106,107,108,109,111,115,116,118,120,138,139,140,141,145,147,148,150]},{"54":[107,109,111,112,113,114,115,116,139,140,141,146,149,152,154]},{"55":[111,112,114,115,116,117,120,138,139,141,142,143,145,146,149,151,152,153,154]}]',
 
     // two acorns
     //s1Default: '[{"50":[60,160]},{"51":[62,162]},{"52":[59,60,63,64,65,159,160,163,164,165]}]',
     //s2Default: '[{"60":[60,160]},{"61":[62,162]},{"62":[59,60,63,64,65,159,160,163,164,165]}]',
 
     // Geometry:
-    // Pointy-top hexes in rows; odd rows sit half a hex to the right (odd-r offset coordinates).
-    defaultCols: 120,
-    defaultRows: 100,
-    // Hexes are drawn on a horizontal pitch of cellSize + 1 px
-    defaultCellSize: 6,
-    minCellSize: 0,
-    maxCellSize: 20,
+    // Equilateral triangles in rows; cell (x, y) points up when x + y is even.
+    defaultCols: 168,
+    defaultRows: 66,
+    // cellSize is the triangle side in px, even, so a column step is cellSize / 2 px
+    defaultCellSize: 10,
+    minCellSize: 2,
+    maxCellSize: 40,
+    // Below this cellSize the grid lines would cover most of each triangle
+    minGridCellSize: 8,
 
     // URLs:
     baseApiUrl : getBaseApiUrl(),
@@ -343,7 +344,7 @@
       // The following configuration/user variables can always be set,
       // regardless of whether in game mode, map mode, or sandbox mode
 
-      // Initial grid config: on unless ?grid=0, since the grid lines show the hexagons
+      // Initial grid config: on unless ?grid=0, since the grid lines show the triangles
       grid = parseInt(this.helpers.getUrlParameter('grid'), 10);
       if (isNaN(grid)) {
         grid = 1;
@@ -355,8 +356,8 @@
       // Rule override outside game mode, e.g. ?b=2&s=245&c=6: birth and survival neighbor counts, and c - 2 dead wait
       // generations; games always replay on the cup's rule
       if (this.gameId == null) {
-        this.ruleParams.b = this.parseRuleDigits(this.helpers.getUrlParameter('b'), /^[1-6]+$/, this.ruleParams.b);
-        this.ruleParams.s = this.parseRuleDigits(this.helpers.getUrlParameter('s'), /^[0-6]+$/, this.ruleParams.s);
+        this.ruleParams.b = this.parseRuleDigits(this.helpers.getUrlParameter('b'), /^[1-9]+$/, this.ruleParams.b);
+        this.ruleParams.s = this.parseRuleDigits(this.helpers.getUrlParameter('s'), /^[0-9]+$/, this.ruleParams.s);
         var cParam = this.helpers.getUrlParameter('c');
         if (cParam != null && /^[0-9]+$/.test(cParam) && parseInt(cParam, 10) >= this.minC && parseInt(cParam, 10) <= this.maxC) {
           this.ruleParams.c = parseInt(cParam, 10);
@@ -409,7 +410,7 @@
           var gameTitleElem = document.getElementById('golly-game-title');
           if (gameApiResult.isPostseason == true) {
             var sp1 = gameApiResult.season + 1;
-            gameTitleElem.innerHTML = "Hex: " + gameApiResult.description + " <small>- S" + sp1 + "</small>";
+            gameTitleElem.innerHTML = "Diamond: " + gameApiResult.description + " <small>- S" + sp1 + "</small>";
           } else {
             var sp1 = gameApiResult.season + 1;
             var dp1 = gameApiResult.day + 1;
@@ -485,7 +486,7 @@
 
           // Set the game title
           var gameTitleElem = document.getElementById('golly-game-title');
-          gameTitleElem.innerHTML = "Hex: " + mapApiResult.mapName;
+          gameTitleElem.innerHTML = "Diamond: " + mapApiResult.mapName;
 
           this.setTeamNames();
           this.setColors();
@@ -838,7 +839,7 @@
       if (isNaN(rows) || rows < 0 || rows > 1000) {
         rows = this.defaultRows;
       }
-      rows = this.evenRows(rows);
+      rows = this.evenCount(rows);
       if (rows >= 200) {
         // Turn off the grid
         this.grid.current = 1;
@@ -854,7 +855,8 @@
       if (isNaN(cols) || cols < 0 || cols > 1000) {
         cols = this.defaultCols;
       }
-      if (cols >= 200) {
+      cols = this.evenCount(cols);
+      if (cols >= 400) {
         // Turn off the grid
         this.grid.current = 1;
       }
@@ -869,11 +871,7 @@
       if (isNaN(cellSize) || cellSize < this.minCellSize || cellSize > this.maxCellSize) {
         cellSize = this.defaultCellSize;
       }
-      if (cellSize <= 5) {
-        // Turn off the grid
-        this.grid.current = 1;
-      }
-      return cellSize;
+      return this.evenCount(cellSize);
     },
 
     /**
@@ -891,19 +889,26 @@
         this.rows = this.getRowsFromUrlSafely();
         this.cellSize = this.getCellSizeFromUrlSafely();
       }
-      this.rows = this.evenRows(this.rows);
-      if (this.cellSize <= 5) {
+      this.columns = this.evenCount(this.columns);
+      this.rows = this.evenCount(this.rows);
+      this.cellSize = this.evenCount(this.cellSize || this.defaultCellSize);
+      if (this.cellSize < this.minGridCellSize) {
         // Turn off the grid (game mode gets its cell size from the API)
         this.grid.current = 1;
       }
     },
 
     /**
-     * Round an odd row count down to even (minimum 2): odd rows are shifted half a hex,
-     * so the top-bottom wraparound only lines up when the row count is even.
+     * Round an odd count down to even (minimum 2): up and down triangles alternate along rows and columns,
+     * so both wraparounds only line up when the column and row counts are even. cellSize is even too,
+     * so a column step (half a triangle side) is a whole number of pixels.
      */
-    evenRows : function(rows) {
-      return Math.max(2, rows - (rows % 2));
+    evenCount : function(n) {
+      n = parseInt(n, 10);
+      if (isNaN(n)) {
+        n = 2;
+      }
+      return Math.max(2, n - (n % 2));
     },
 
     /**
@@ -1661,8 +1666,8 @@
       age : null,
 
       // Pixel map, built once by buildPixelMap()
-      pitch : null,        // horizontal distance between hex centers, px
-      rowPitch : null,     // vertical distance between hex rows, px
+      step : null,         // horizontal distance between neighboring triangle centers (half a side), px
+      rowHeight : null,    // height of a triangle row, px
       owner : null,        // cell index (y * columns + x) of each canvas pixel
       kind : null,         // per pixel: 0 = cell interior, 1 = grid line, 2 = map-zone midline
       cellPixStart : null, // the pixels of cell k are cellPix[cellPixStart[k]] .. cellPix[cellPixStart[k + 1] - 1]
@@ -1696,48 +1701,63 @@
 
 
       /**
+       * Owner cell of the pixel with center (px + 0.5, py + 0.5) on a board of cols x rows triangles,
+       * with column step S and row height H, by a point-in-triangle test in integer arithmetic.
+       * The up triangle (x, y) has its apex at ((x + 0.5) S, y H) and its base from (x - 0.5) S to (x + 1.5) S
+       * at (y + 1) H; the down triangle is the same shape upside down. Pixels on an edge go to the up triangle.
+       */
+      ownerOf : function(px, py, cols, rows, S, H) {
+        var r = Math.floor(py / H);
+        var tH = 2 * (py - r * H) + 1;          // 2 H t, where t in (0, 1) is the depth into the row
+        var vS = 2 * px + 1 - S;                // 2 S v, where v = (px + 0.5) / S - 0.5
+        var x0 = Math.round(vS / (2 * S));      // nearest column to v
+        var d = vS - 2 * S * x0;                // 2 S (v - x0), in [-S, S]
+        var x;
+        if (((x0 + r) & 1) === 0) {
+          // x0 is an up triangle covering |v - x0| <= t
+          if (Math.abs(d) * H <= tH * S) {
+            x = x0;
+          } else {
+            x = d > 0 ? x0 + 1 : x0 - 1;
+          }
+        } else {
+          // x0 is a down triangle covering |v - x0| <= 1 - t
+          if (Math.abs(d) * H < (2 * H - tH) * S) {
+            x = x0;
+          } else {
+            x = d > 0 ? x0 + 1 : x0 - 1;
+          }
+        }
+        return (((r % rows) + rows) % rows) * cols + (((x % cols) + cols) % cols);
+      },
+
+
+      /**
        * buildPixelMap
-       * Size the canvas to exactly one period of the wrapped grid (columns hex widths by rows row pitches)
-       * and give every pixel to its nearest hex center, measured across the wraparound.
-       * Cells that straddle an edge of the canvas show up as pieces on both sides.
+       * Size the canvas to exactly one period of the wrapped grid (columns column steps by rows row heights)
+       * and give every pixel to the triangle that contains its center.
+       * The triangle that straddles the left and right canvas edges in each row shows up as pieces on both sides.
        */
       buildPixelMap : function() {
         var cols = GOL.columns, rows = GOL.rows;
-        var P = GOL.cellSize + 1;
-        var V = Math.max(1, Math.round(P * Math.sqrt(3) / 2));
-        var W = cols * P, H = rows * V, npix = W * H, ncells = cols * rows;
+        var S = Math.max(1, GOL.cellSize / 2);
+        var H = Math.max(1, Math.round(GOL.cellSize * Math.sqrt(3) / 2));
+        var W = cols * S, Ht = rows * H, npix = W * Ht, ncells = cols * rows;
         var px, py, p, k;
 
-        this.pitch = P;
-        this.rowPitch = V;
+        this.step = S;
+        this.rowHeight = H;
         this.width = W;
-        this.height = H;
+        this.height = Ht;
         this.canvas.setAttribute('width', W);
-        this.canvas.setAttribute('height', H);
-        this.imageData = this.context.createImageData(W, H);
+        this.canvas.setAttribute('height', Ht);
+        this.imageData = this.context.createImageData(W, Ht);
         this.pixels = new Uint32Array(this.imageData.data.buffer);
 
-        // Compare the nearest center in the row above and the row below each pixel center.
-        // Ties go to the upper row, and Math.round settles ties within a row, so same-parity cells get the same shape.
         var owner = new Int32Array(npix);
-        for (py = 0; py < H; py++) {
-          var yc = py + 0.5;
-          var r0 = Math.floor(yc / V - 0.5);
-          var dy0 = yc - (r0 + 0.5) * V, dy1 = dy0 - V;
-          var par0 = r0 & 1, par1 = 1 - par0; // rows is even, so row -1 (the last row) is odd
-          var rowOff0 = (((r0 % rows) + rows) % rows) * cols;
-          var rowOff1 = (((r0 + 1) % rows + rows) % rows) * cols;
+        for (py = 0; py < Ht; py++) {
           for (px = 0; px < W; px++) {
-            var xc = px + 0.5;
-            var x0 = Math.round(xc / P - 0.5 - 0.5 * par0);
-            var x1 = Math.round(xc / P - 0.5 - 0.5 * par1);
-            var dx0 = xc - (x0 + 0.5 + 0.5 * par0) * P;
-            var dx1 = xc - (x1 + 0.5 + 0.5 * par1) * P;
-            if (dx0 * dx0 + dy0 * dy0 <= dx1 * dx1 + dy1 * dy1) {
-              owner[py * W + px] = rowOff0 + (((x0 % cols) + cols) % cols);
-            } else {
-              owner[py * W + px] = rowOff1 + (((x1 % cols) + cols) % cols);
-            }
+            owner[py * W + px] = this.ownerOf(px, py, cols, rows, S, H);
           }
         }
 
@@ -1746,8 +1766,8 @@
         var kind = new Uint8Array(npix);
         var midCol = parseInt(cols / 2), midRow = parseInt(rows / 2);
         var overlay = (GOL.grid.mapOverlay == true);
-        for (py = 0; py < H; py++) {
-          var belowOff = ((py + 1) % H) * W;
+        for (py = 0; py < Ht; py++) {
+          var belowOff = ((py + 1) % Ht) * W;
           for (px = 0; px < W; px++) {
             p = py * W + px;
             var o = owner[p];
@@ -1762,7 +1782,7 @@
           }
         }
 
-        // Group pixel indices by owner cell
+      // Group pixel indices by owner cell
         var start = new Int32Array(ncells + 1);
         for (p = 0; p < npix; p++) {
           start[owner[p] + 1]++;
@@ -2086,7 +2106,7 @@
         }
         this.dyingCells = new Int32Array(size);
 
-        // Packed alive neighbor counts: bits 0-3 = total, bits 4-7 = team1, bits 8-11 = team2
+        // Packed alive neighbor counts: bits 0-3 = total, bits 4-7 = team1, bits 8-11 = team2 (each at most 12)
         // (referees count toward the total only)
         this.packedNeighbors = new Uint16Array(size);
         this.packedInc = new Uint16Array([0, 0x011, 0x101, 0x001]);
@@ -2095,9 +2115,9 @@
         this.checkedStamp = new Uint32Array(size);
         this._currentStamp = 1;
 
-        // Survive/birth lookup by number of alive neighbors (0 to 6)
-        this.survive = new Uint8Array(7);
-        this.born = new Uint8Array(7);
+        // Survive/birth lookup by number of alive neighbors (0 to 12)
+        this.survive = new Uint8Array(13);
+        this.born = new Uint8Array(13);
         for (i = 0; i < GOL.ruleParams.s.length; i++) {
           this.survive[GOL.ruleParams.s[i]] = 1;
         }
@@ -2105,24 +2125,8 @@
           this.born[GOL.ruleParams.b[i]] = 1;
         }
 
-        // Pre-computed toroidal wrapping
-        this.rowUp = new Int32Array(rows);
-        this.rowDown = new Int32Array(rows);
-        this.colLeft = new Int32Array(cols);
-        this.colRight = new Int32Array(cols);
-
-        var y, x;
-        for (y = 0; y < rows; y++) {
-          this.rowUp[y] = y === 0 ? rows - 1 : y - 1;
-          this.rowDown[y] = y === rows - 1 ? 0 : y + 1;
-        }
-        for (x = 0; x < cols; x++) {
-          this.colLeft[x] = x === 0 ? cols - 1 : x - 1;
-          this.colRight[x] = x === cols - 1 ? 0 : x + 1;
-        }
-
-        // Scratch list of the 6 neighbor indices of a cell
-        this.nbrs = new Int32Array(6);
+        // The 12 neighbors of every cell, wrapped, at nbrTable[12 * idx] .. nbrTable[12 * idx + 11]
+        this.nbrTable = this.buildNeighborTable(cols, rows);
 
         // Reusable result object for getLiveCounts
         this._liveCountsResult = {liveCells: 0, liveCellsColors: [0, 0, 0], livePct: 0};
@@ -2160,34 +2164,34 @@
 
 
       /**
-       * Fill this.nbrs with the indices of the 6 neighbors of hex (x, y),
-       * in the order upper left, upper right, left, right, lower left, lower right.
-       * Odd rows sit half a hex to the right, so even rows touch columns x-1 and x in the rows above and below,
-       * and odd rows touch columns x and x+1.
+       * Neighbor table of a cols x rows torus of triangles: every cell sharing an edge or a corner, 12 per cell.
+       * The up triangle (x, y) touches columns x - 1 to x + 1 in the row above, x - 2 to x + 2 in its own row
+       * and in the row below; a down triangle is the same with the rows above and below swapped.
        */
-      setNeighbors : function(x, y) {
-        var cols = this._cols;
-        var ym1Off = this.rowUp[y] * cols;
-        var yOff = y * cols;
-        var yp1Off = this.rowDown[y] * cols;
-        var xm1 = this.colLeft[x];
-        var xp1 = this.colRight[x];
-        var xa = (y & 1) ? x : xm1;
-        var xb = (y & 1) ? xp1 : x;
-        var nbrs = this.nbrs;
-        nbrs[0] = ym1Off + xa;
-        nbrs[1] = ym1Off + xb;
-        nbrs[2] = yOff + xm1;
-        nbrs[3] = yOff + xp1;
-        nbrs[4] = yp1Off + xa;
-        nbrs[5] = yp1Off + xb;
+      upOffsets : [[-1, -1], [0, -1], [1, -1], [-2, 0], [-1, 0], [1, 0], [2, 0],
+                   [-2, 1], [-1, 1], [0, 1], [1, 1], [2, 1]],
+      downOffsets : [[-2, -1], [-1, -1], [0, -1], [1, -1], [2, -1], [-2, 0], [-1, 0], [1, 0], [2, 0],
+                     [-1, 1], [0, 1], [1, 1]],
+
+      buildNeighborTable : function(cols, rows) {
+        var table = new Int32Array(cols * rows * 12);
+        var x, y, k, offs, i = 0;
+        for (y = 0; y < rows; y++) {
+          for (x = 0; x < cols; x++) {
+            offs = ((x + y) & 1) === 0 ? this.upOffsets : this.downOffsets;
+            for (k = 0; k < 12; k++) {
+              table[i++] = (((y + offs[k][1]) % rows + rows) % rows) * cols + (((x + offs[k][0]) % cols + cols) % cols);
+            }
+          }
+        }
+        return table;
       },
 
 
       /**
        * The main driver method: advance the state of the simulator forward one generation.
        *
-       * Rules (Star Wars is B2/S345/C4, counted over the 6 neighbors of each hex):
+       * Rules (Star Wars, counted over the 12 neighbors of each triangle):
        * - Alive cells with a survive number of alive neighbors stay alive, the rest enter dead wait phase 0.
        *   Either way the cell takes the majority color of its alive team neighbors. A tie goes to the
        *   majority color of alive plus dead wait team neighbors, and a second tie (or no alive team
@@ -2202,42 +2206,25 @@
         var color = this.color;
         var liveCells = this.liveCells;
         var numLive = this.liveCount;
-        var rowUp = this.rowUp;
-        var rowDown = this.rowDown;
-        var colLeft = this.colLeft;
-        var colRight = this.colRight;
+        var nbrTable = this.nbrTable;
         var packed = this.packedNeighbors;
         var packedInc = this.packedInc;
         var checkedStamp = this.checkedStamp;
         var stamp = this._currentStamp;
         var survive = this.survive;
         var born = this.born;
-        var nbrs = this.nbrs;
-        var li, m, idx, x, y, inc;
+        var li, m, idx, x, y, inc, base;
         this.redrawList = [];
         var redrawList = this.redrawList;
 
         // Phase 1: Accumulate packed alive neighbor counts
         for (li = 0; li < numLive; li++) {
           idx = liveCells[li];
-          y = (idx / cols) | 0;
-          x = idx - y * cols;
-          var ym1Off = rowUp[y] * cols;
-          var yOff = y * cols;
-          var yp1Off = rowDown[y] * cols;
-          var xm1 = colLeft[x];
-          var xp1 = colRight[x];
-          var xa = (y & 1) ? x : xm1;
-          var xb = (y & 1) ? xp1 : x;
-
           inc = packedInc[color[idx]];
-
-          packed[ym1Off + xa] += inc;
-          packed[ym1Off + xb] += inc;
-          packed[yOff + xm1]  += inc;
-          packed[yOff + xp1]  += inc;
-          packed[yp1Off + xa] += inc;
-          packed[yp1Off + xb] += inc;
+          base = idx * 12;
+          for (m = 0; m < 12; m++) {
+            packed[nbrTable[base + m]] += inc;
+          }
         }
 
         // Phase 2: Survive and birth steps.
@@ -2255,7 +2242,7 @@
           var n2 = (p >> 8) & 0xF;
           y = (idx / cols) | 0;
           x = idx - y * cols;
-          this.setNeighbors(x, y);
+          base = idx * 12;
 
           // Survival color: majority rule, then dead wait tiebreak, then keep own color
           var c;
@@ -2265,11 +2252,12 @@
             c = 2;
           } else if (n1 > 0) {
             var dw1 = 0, dw2 = 0;
-            for (m = 0; m < 6; m++) {
-              if (state[nbrs[m]] >= 2) {
-                if (color[nbrs[m]] === 1) {
+            for (m = 0; m < 12; m++) {
+              var dn = nbrTable[base + m];
+              if (state[dn] >= 2) {
+                if (color[dn] === 1) {
                   dw1++;
-                } else if (color[nbrs[m]] === 2) {
+                } else if (color[dn] === 2) {
                   dw2++;
                 }
               }
@@ -2288,9 +2276,9 @@
             redrawList.push([x, y, 3, c]); // First phase of dead wait
           }
 
-          // Birth: check all 6 neighbors of this alive cell for dead (not dead wait) candidates
-          for (m = 0; m < 6; m++) {
-            var nIdx = nbrs[m];
+          // Birth: check all 12 neighbors of this alive cell for dead (not dead wait) candidates
+          for (m = 0; m < 12; m++) {
+            var nIdx = nbrTable[base + m];
             if (state[nIdx] === 0 && checkedStamp[nIdx] !== stamp) {
               checkedStamp[nIdx] = stamp;
               var np = packed[nIdx];
