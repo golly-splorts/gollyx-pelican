@@ -283,8 +283,8 @@
       .then(res => res.json())
       .then((standingsApiResult) => {
 
-        // Leagues from north to south: New Castle, Kent, Sussex
-        const leagueOrder = ['New Castle League', 'Kent League', 'Sussex League'];
+        // Leagues in the Great Basin Union's order: Southern, Northern, Rural
+        const leagueOrder = ['Southern League', 'Northern League', 'Rural League'];
         standingsApiResult.leagues.sort((a, b) => leagueOrder.indexOf(a) - leagueOrder.indexOf(b));
 
         const mode = this.modeApiResult.mode;
