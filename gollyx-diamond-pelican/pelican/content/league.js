@@ -4,7 +4,9 @@
 
     baseApiUrl : getBaseApiUrl(),
     baseUIUrl : getBaseUIUrl(),
-    daysPerSeason: 21,
+    daysPerSeason: 27,
+    // Each team plays its 8 league-mates 3 times and sits out 3 days
+    gamesPerTeam: 24,
 
     loadingElem : null,
     season : null,
@@ -247,10 +249,9 @@
 
     clearStandings: function() {
         const ids = [
-            'league-1-division-1-tbody', 'league-1-division-2-tbody',
-            'league-1-division-3-tbody', 'league-1-division-4-tbody',
-            'league-2-division-1-tbody', 'league-2-division-2-tbody',
-            'league-2-division-3-tbody', 'league-2-division-4-tbody'
+            'league-1-division-1-tbody', 'league-1-division-2-tbody', 'league-1-division-3-tbody',
+            'league-2-division-1-tbody', 'league-2-division-2-tbody', 'league-2-division-3-tbody',
+            'league-3-division-1-tbody', 'league-3-division-2-tbody', 'league-3-division-3-tbody'
         ];
         ids.forEach(id => {
             const elem = document.getElementById(id);
@@ -282,8 +283,8 @@
       .then(res => res.json())
       .then((standingsApiResult) => {
 
-        // Puget Sound League first, then Columbia River League
-        const leagueOrder = ['Puget Sound League', 'Columbia River League'];
+        // Leagues from north to south: New Castle, Kent, Sussex
+        const leagueOrder = ['New Castle League', 'Kent League', 'Sussex League'];
         standingsApiResult.leagues.sort((a, b) => leagueOrder.indexOf(a) - leagueOrder.indexOf(b));
 
         const mode = this.modeApiResult.mode;
@@ -322,8 +323,8 @@
         const mode = this.modeApiResult.mode;
         const showGamesLeft = mode >= 10 && mode < 20;
 
-        // Football model: 4 division winners plus 2 wild cards per league.
-        const numWildCards = 2;
+        // 3 division winners plus 1 wild card per league.
+        const numWildCards = 1;
         const numPlayoffTeams = standingsApiResult.divisions.length + numWildCards;
 
         const gl_headers = document.getElementsByClassName('games-left-col');
@@ -502,7 +503,7 @@
                         let is_div_clinched = false;
                         if (teamStandingsItems.length > 1) {
                             const second_place_losses = teamStandingsItems[1].teamWinLoss[1];
-                            const magic = (this.daysPerSeason + 1) - our_wins - second_place_losses;
+                            const magic = (this.gamesPerTeam + 1) - our_wins - second_place_losses;
                             if (magic <= 0) {
                                 is_div_clinched = true;
                             }
@@ -514,11 +515,11 @@
                             prefix = 'x-';
                         }
                     } else { // Not division leader
-                        const elim_val = (this.daysPerSeason + 1) - divisionLeaderForPrefix.teamWinLoss[0] - our_losses;
+                        const elim_val = (this.gamesPerTeam + 1) - divisionLeaderForPrefix.teamWinLoss[0] - our_losses;
                         let is_eliminated = (elim_val <= 0);
                         if (numWildCards > 0 && wc_standings.length > numWildCards) {
                             const wc_challenger = wc_standings[numWildCards - 1];
-                            const wc_elim_val = (this.daysPerSeason + 1) - wc_challenger.teamWinLoss[0] - our_losses;
+                            const wc_elim_val = (this.gamesPerTeam + 1) - wc_challenger.teamWinLoss[0] - our_losses;
                             is_eliminated = (elim_val <= 0) && (wc_elim_val <= 0);
                         }
                         if (is_eliminated) {
@@ -530,7 +531,7 @@
                         let is_playoff_clinched = false;
                         if (overall_league_standings.length > numPlayoffTeams) {
                             const challenger = overall_league_standings[numPlayoffTeams];
-                            const playoff_clinch_magic = (this.daysPerSeason + 1) - our_wins - challenger.teamWinLoss[1];
+                            const playoff_clinch_magic = (this.gamesPerTeam + 1) - our_wins - challenger.teamWinLoss[1];
                             if (playoff_clinch_magic <= 0) {
                                 is_playoff_clinched = true;
                             }
@@ -644,7 +645,7 @@
                 var tdGl = document.createElement('td');
                 tdGl.classList.add('text-center', 'games-left-col');
                 const games_played = our_wins + our_losses;
-                tdGl.textContent = this.daysPerSeason - games_played;
+                tdGl.textContent = this.gamesPerTeam - games_played;
                 tr.appendChild(tdGl);
               }
 
@@ -667,7 +668,7 @@
               if (iS === 0) {
                   tdElim.textContent = '-';
               } else {
-                  const elim_val = (this.daysPerSeason + 1) - divisionLeader.teamWinLoss[0] - our_losses;
+                  const elim_val = (this.gamesPerTeam + 1) - divisionLeader.teamWinLoss[0] - our_losses;
                   tdElim.textContent = elim_val > 0 ? elim_val : '0';
               }
               tr.appendChild(tdElim);
@@ -680,7 +681,7 @@
               } else {
                 let wc_elim_val_str = '-';
                 if (wc_standings.length > numWildCards - 1) {
-                    const wc_elim_val = (this.daysPerSeason + 1) - wc_standings[numWildCards - 1].teamWinLoss[0] - our_losses;
+                    const wc_elim_val = (this.gamesPerTeam + 1) - wc_standings[numWildCards - 1].teamWinLoss[0] - our_losses;
                     if (wc_elim_val > 0) {
                       wc_elim_val_str = wc_elim_val;
                     } else {
