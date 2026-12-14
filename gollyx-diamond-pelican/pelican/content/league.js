@@ -323,9 +323,13 @@
         const mode = this.modeApiResult.mode;
         const showGamesLeft = mode >= 10 && mode < 20;
 
+        // Each league's own divisions, in the order the API lists them
+        const leagueDivisions = league => standingsApiResult.divisions.filter(
+            d => standingsApiResult.rankings[league] && d in standingsApiResult.rankings[league]);
+
         // 3 division winners plus 1 wild card per league.
         const numWildCards = 1;
-        const numPlayoffTeams = standingsApiResult.divisions.length + numWildCards;
+        const numPlayoffTeams = leagueDivisions(standingsApiResult.leagues[0]).length + numWildCards;
 
         const gl_headers = document.getElementsByClassName('games-left-col');
         for (let i = 0; i < gl_headers.length; i++) {
@@ -401,8 +405,9 @@
             var overall_league_standings = [];
             var wc_standings = [];
 
-            for (var iD_pre in standingsApiResult.divisions) {
-                var division_pre = standingsApiResult.divisions[iD_pre];
+            const divisions_pre = leagueDivisions(league_pre);
+            for (var iD_pre in divisions_pre) {
+                var division_pre = divisions_pre[iD_pre];
                 if (standingsApiResult.rankings[league_pre] && standingsApiResult.rankings[league_pre][division_pre]) {
                     var teams = standingsApiResult.rankings[league_pre][division_pre];
                     teams.forEach((team, index) => {
@@ -447,9 +452,10 @@
           const overall_league_standings = currentLeagueCalcs.overall;
           const wc_standings = currentLeagueCalcs.wildcard;
 
-          for (var iD in standingsApiResult.divisions) {
+          const divisions = leagueDivisions(league);
+          for (var iD in divisions) {
             var iDp1 = parseInt(iD) + 1;
-            var division = standingsApiResult.divisions[iD];
+            var division = divisions[iD];
 
             // Set the division name on the page
             var divisionNameId = 'league-' + iLp1 + '-division-' + iDp1 + '-name';
