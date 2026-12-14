@@ -1,0 +1,26 @@
+    {% block head %}
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ SITENAME }}</title>
+
+    <script>
+        var baseUIUrl  = '{{ GOLLYX_BASE_UI  }}';
+        var baseApiUrl = '{{ GOLLYX_BASE_API }}';
+        var mapsApiUrl = '{{ GOLLYX_MAPS_API }}';
+    </script>
+
+    <!--
+    CSS styles
+    -->
+    <link href="{{ SITEURL }}/theme/css/slate.css"  rel="stylesheet" type="text/css">
+    <link href="{{ SITEURL }}/theme/css/custom.css" rel="stylesheet" type="text/css">
+
+    <link rel="icon" type="image/png" href="{{ SITEURL }}/theme/img/diamond-favicon.png">
+    <link rel="icon" type="image/svg+xml" sizes="any" href="{{ SITEURL }}/theme/img/diamondcup.svg">
+
+    <!--
+        Versions:
+        gollyx-diamond-pelican: {{ GOLLYX_PELICAN_VERSION }}
+    -->
+
+    {% endblock head %}
