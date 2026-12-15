@@ -4,9 +4,9 @@
 
     baseApiUrl : getBaseApiUrl(),
     baseUIUrl : getBaseUIUrl(),
-    daysPerSeason: 27,
-    // Each team plays its 8 league-mates 3 times and sits out 3 days
-    gamesPerTeam: 24,
+    daysPerSeason: 33,
+    // Every team plays one three-team game each day
+    gamesPerTeam: 33,
 
     loadingElem : null,
     season : null,
@@ -327,10 +327,6 @@
         const leagueDivisions = league => standingsApiResult.divisions.filter(
             d => standingsApiResult.rankings[league] && d in standingsApiResult.rankings[league]);
 
-        // 3 division winners plus 1 wild card per league.
-        const numWildCards = 1;
-        const numPlayoffTeams = leagueDivisions(standingsApiResult.leagues[0]).length + numWildCards;
-
         const gl_headers = document.getElementsByClassName('games-left-col');
         for (let i = 0; i < gl_headers.length; i++) {
             if (showGamesLeft) {
@@ -386,56 +382,12 @@
                     }
                 });
 
-                // Assign prefixes: x- for division winners, w- for wild cards.
-                // The 'e-' prefix has already been assigned to all teams.
-                teamsInLeague.forEach(seededTeam => {
-                    if (divisionWinnerNames.has(seededTeam.teamName)) {
-                        seedPrefixes[leagueName][seededTeam.teamName] = 'x-';
-                    } else {
-                        seedPrefixes[leagueName][seededTeam.teamName] = 'w-';
-                    }
+                // x- for division winners; every other team keeps e-
+                divisionWinnerNames.forEach(teamName => {
+                    seedPrefixes[leagueName][teamName] = 'x-';
                 });
             }
         }
-
-        // --- Pre-calculations for each league ---
-        let leagueCalculations = {};
-        for (var iL_pre in standingsApiResult.leagues) {
-            var league_pre = standingsApiResult.leagues[iL_pre];
-            var overall_league_standings = [];
-            var wc_standings = [];
-
-            const divisions_pre = leagueDivisions(league_pre);
-            for (var iD_pre in divisions_pre) {
-                var division_pre = divisions_pre[iD_pre];
-                if (standingsApiResult.rankings[league_pre] && standingsApiResult.rankings[league_pre][division_pre]) {
-                    var teams = standingsApiResult.rankings[league_pre][division_pre];
-                    teams.forEach((team, index) => {
-                        overall_league_standings.push(team);
-                        if (index > 0) { // Not a division leader
-                            wc_standings.push(team);
-                        }
-                    });
-                }
-            }
-
-            // Sort by wins (desc), then losses (asc)
-            const sortTeams = (a, b) => {
-                if (b.teamWinLoss[0] !== a.teamWinLoss[0]) {
-                    return b.teamWinLoss[0] - a.teamWinLoss[0];
-                }
-                return a.teamWinLoss[1] - b.teamWinLoss[1];
-            };
-
-            overall_league_standings.sort(sortTeams);
-            wc_standings.sort(sortTeams);
-
-            leagueCalculations[league_pre] = {
-                overall: overall_league_standings,
-                wildcard: wc_standings
-            };
-        }
-
 
         // Use league/division info to figure out where to update league/division names
         for (var iL in standingsApiResult.leagues) {
@@ -446,11 +398,6 @@
           var leagueNameId = 'league-' + iLp1 + '-name';
           var leagueNameElem = document.getElementById(leagueNameId);
           leagueNameElem.innerHTML = league;
-
-          // Get pre-calculated standings for this league
-          const currentLeagueCalcs = leagueCalculations[league];
-          const overall_league_standings = currentLeagueCalcs.overall;
-          const wc_standings = currentLeagueCalcs.wildcard;
 
           const divisions = leagueDivisions(league);
           for (var iD in divisions) {
@@ -481,16 +428,16 @@
                     if (b.teamWinLoss[0] !== a.teamWinLoss[0]) {
                         return b.teamWinLoss[0] - a.teamWinLoss[0];
                     }
-                    // wins/losses are zero sum, so skip losses
+                    // every team has played the same number of games, so skip losses
 
                     // Now, for teams with the same W-L record, use clinch status.
                     const prefixA = seedPrefixes[league][a.teamName];
                     const prefixB = seedPrefixes[league][b.teamName];
 
-                    const order = { 'x-': 1, 'w-': 2, 'e-': 3 };
+                    const order = { 'x-': 1, 'e-': 3 };
 
-                    const orderA = order[prefixA] || 4; // Unranked last
-                    const orderB = order[prefixB] || 4;
+                    const orderA = order[prefixA] || 2;
+                    const orderB = order[prefixB] || 2;
 
                     return orderA - orderB;
                 });
@@ -522,30 +469,8 @@
                         }
                     } else { // Not division leader
                         const elim_val = (this.gamesPerTeam + 1) - divisionLeaderForPrefix.teamWinLoss[0] - our_losses;
-                        let is_eliminated = (elim_val <= 0);
-                        if (numWildCards > 0 && wc_standings.length > numWildCards) {
-                            const wc_challenger = wc_standings[numWildCards - 1];
-                            const wc_elim_val = (this.gamesPerTeam + 1) - wc_challenger.teamWinLoss[0] - our_losses;
-                            is_eliminated = (elim_val <= 0) && (wc_elim_val <= 0);
-                        }
-                        if (is_eliminated) {
+                        if (elim_val <= 0) {
                             prefix = 'e-';
-                        }
-                    }
-
-                    if (!prefix && numWildCards > 0) { // Playoff Clinch (w-)
-                        let is_playoff_clinched = false;
-                        if (overall_league_standings.length > numPlayoffTeams) {
-                            const challenger = overall_league_standings[numPlayoffTeams];
-                            const playoff_clinch_magic = (this.gamesPerTeam + 1) - our_wins - challenger.teamWinLoss[1];
-                            if (playoff_clinch_magic <= 0) {
-                                is_playoff_clinched = true;
-                            }
-                        } else {
-                            is_playoff_clinched = true;
-                        }
-                        if (is_playoff_clinched) {
-                            prefix = 'w-';
                         }
                     }
                     teamPrefixes[team.teamName] = prefix;
@@ -557,9 +482,9 @@
                     }
                     const prefixA = teamPrefixes[a.teamName];
                     const prefixB = teamPrefixes[b.teamName];
-                    const order = { 'x-': 1, 'w-': 2, 'e-': 3 };
-                    const orderA = order[prefixA] || 4;
-                    const orderB = order[prefixB] || 4;
+                    const order = { 'x-': 1, 'e-': 3 };
+                    const orderA = order[prefixA] || 2;
+                    const orderB = order[prefixB] || 2;
                     return orderA - orderB;
                 });
             }
@@ -661,9 +586,8 @@
               if (iS === 0) {
                   tdGb.textContent = '-';
               } else {
-                  const first_wins = divisionLeader.teamWinLoss[0];
-                  const first_losses = divisionLeader.teamWinLoss[1];
-                  const gb_val = ((first_wins - first_losses) - (our_wins - our_losses)) / 2;
+                  // Every team plays every day, so games behind is the difference in wins
+                  const gb_val = divisionLeader.teamWinLoss[0] - our_wins;
                   tdGb.textContent = gb_val > 0 ? gb_val : '-';
               }
               tr.appendChild(tdGb);
@@ -678,25 +602,6 @@
                   tdElim.textContent = elim_val > 0 ? elim_val : '0';
               }
               tr.appendChild(tdElim);
-
-              // Col 8: WC Elim #
-              var tdWcElim = document.createElement('td');
-              tdWcElim.classList.add('text-center'); // Align right
-              if (iS === 0 || numWildCards === 0) {
-                  tdWcElim.textContent = '-';
-              } else {
-                let wc_elim_val_str = '-';
-                if (wc_standings.length > numWildCards - 1) {
-                    const wc_elim_val = (this.gamesPerTeam + 1) - wc_standings[numWildCards - 1].teamWinLoss[0] - our_losses;
-                    if (wc_elim_val > 0) {
-                      wc_elim_val_str = wc_elim_val;
-                    } else {
-                      wc_elim_val_str = '0';
-                    }
-                }
-                tdWcElim.textContent = wc_elim_val_str;
-              }
-              tr.appendChild(tdWcElim);
 
               // Append row to fragment
               fragment.appendChild(tr);
