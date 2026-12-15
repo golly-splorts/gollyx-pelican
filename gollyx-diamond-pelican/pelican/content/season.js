@@ -196,15 +196,24 @@
       var dayContainer = document.getElementById('day-buttons-container');
       dayContainer.classList.remove('invisible');
 
-      var dayButtonsDivRow = document.createElement('div');
-      dayButtonsDivRow.classList.add('row');
-      dayButtonsDivRow.classList.add('justify-content-md-center');
-
-      var rowButtonUlList = document.createElement('ul');
-      rowButtonUlList.classList.add('pagination');
-      rowButtonUlList.classList.add('pagination-sm');
+      // nine day buttons per row: 27 days make three rows
+      var daysPerRow = 9;
+      var dayButtonsDivRow, rowButtonUlList;
 
       for (var iDay = 0; iDay < seasonApiResult.length; iDay++) {
+        if (iDay % daysPerRow == 0) {
+          dayButtonsDivRow = document.createElement('div');
+          dayButtonsDivRow.classList.add('row');
+          dayButtonsDivRow.classList.add('justify-content-center');
+
+          rowButtonUlList = document.createElement('ul');
+          rowButtonUlList.classList.add('pagination');
+          rowButtonUlList.classList.add('pagination-sm');
+          rowButtonUlList.classList.add('mb-1');
+
+          dayButtonsDivRow.appendChild(rowButtonUlList);
+          dayContainer.appendChild(dayButtonsDivRow);
+        }
         // Create a button for this day
         var day = iDay + 1;
         var buttonLiElement = document.createElement('li');
@@ -220,9 +229,6 @@
         buttonLiElement.appendChild(a);
         rowButtonUlList.appendChild(buttonLiElement);
       }
-
-      dayButtonsDivRow.appendChild(rowButtonUlList);
-      dayContainer.appendChild(dayButtonsDivRow);
     },
 
     /**
