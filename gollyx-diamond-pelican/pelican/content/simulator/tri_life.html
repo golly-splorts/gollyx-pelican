@@ -92,23 +92,54 @@
                       </td>
                     </tr>
 
+
                     <!-- team3 -->
-                    <tr class="scoreboard-table-last-row">
-                      <td class="scoreboard-table-column-wl">
+                    <tr class="scoreboard-table-nth-row">
+                      <td class="scoreboard-table-column-wl scoreboard-table-column-rank">
+                        <!-- width is 0px, set to 35px in JS when rank is shown -->
+                        <span class="badge bg-success badge-success" id="team3winner"></span>
+                        <span class="badge bg-danger badge-danger" id="team3loser"></span>
                       </td>
                       <td class="scoreboard-table-column-icon">
                         <!-- width is 35px -->
-                        <span class="icon-container team-icon-container" id="team3-icon-container">
-                          &nbsp;
-                        </span>
+                        <span class="icon-container team-icon-container" id="team3-icon-container"></span>
                       </td>
                       <td class="scoreboard-table-column-name">
-                        <span class="team3color team3name">Referees</span>
+                        <span class="team3color team3name"></span>
                       </td>
                       <td align="right" class="scoreboard-table-column-score">
                         <!-- width is 45px -->
                         <b>
                         <span class="team3color" id="livecells3"></span>
+                        </b>
+                      </td>
+                      <td align="right" class="scoreboard-table-column-spacing">
+                          <p>&nbsp;</p>
+                      </td>
+                      <td align="right" class="scoreboard-table-column-record">
+                        <!-- width is 45px -->
+                        <span class="team3color simulator-record" id="team3record"></span>
+                      </td>
+                    </tr>
+
+
+                    <!-- referees -->
+                    <tr class="scoreboard-table-last-row">
+                      <td class="scoreboard-table-column-wl">
+                      </td>
+                      <td class="scoreboard-table-column-icon">
+                        <!-- width is 35px -->
+                        <span class="icon-container team-icon-container" id="team4-icon-container">
+                          &nbsp;
+                        </span>
+                      </td>
+                      <td class="scoreboard-table-column-name">
+                        <span class="team4color team4name">Referees</span>
+                      </td>
+                      <td align="right" class="scoreboard-table-column-score">
+                        <!-- width is 45px -->
+                        <b>
+                        <span class="team4color" id="livecells4"></span>
                         </b>
                       </td>
                       <td align="right" class="scoreboard-table-column-spacing">
@@ -291,12 +322,13 @@
 
     <p>You can also control the appearance of the simulator.
     Use the <span class="badge bg-secondary badge-secondary">Colors</span> button to cycle through different
-    color schemes for the two teams. Use the <span class="badge bg-secondary badge-secondary">Grid</span> button
+    color schemes for the three teams. Use the <span class="badge bg-secondary badge-secondary">Grid</span> button
     to turn the grid on and off.
     </p>
 
-    <p>This simulator is a two-color cellular automata on a grid of triangles, in the Generations family of the Star Wars rule, with a
+    <p>This simulator is a three-team cellular automaton on a grid of triangles, in the Generations family of the Star Wars rule, with a
     birth-death rule of <span id="rule-bsc">B34/S234/C4</span>, plus the requirement that a dead cell must wait <span id="rule-wait">2 generations</span> before coming alive again.
+    A cell that comes alive takes the color of the team with the most live neighbors, and a tie makes a white referee cell.
     Each triangle has twelve neighbors, the triangles that share an edge or a corner with it. The grid wraps around at its edges,
     so the half triangles along the left and right edges are halves of the same cells.
     </p>

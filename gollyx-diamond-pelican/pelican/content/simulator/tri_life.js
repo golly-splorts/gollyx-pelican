@@ -70,8 +70,9 @@
 
     // Initial Conditions:
     // Default board: two random-fill strips per team at 45% (seeded random generator, seed 4)
-    s1Default: '[{"9":[15,16,17,18,20,25,30,53,55,58,60]},{"10":[17,22,25,28,30,51,52,53,54,56,60,61]},{"11":[14,15,17,19,22,24,29,50,51,56,60,61,63]},{"12":[19,26,48,49,51,52,56,57,58]},{"13":[15,29,48,50,51,52,53,54,55,57,59,61]},{"14":[14,16,18,19,20,21,22,23,24,25,28,51,56,60,62]},{"15":[16,19,23,24,25,28,48,50,52,54,58,60]},{"16":[14,16,18,21,23,27,28,29,48,50,51,52,54,56,59,60,61,63]},{"17":[16,17,20,21,25,27,29,48,51,52,53,54,55,58,59,60]},{"18":[14,16,20,21,22,23,26,27,48,49,57,59]},{"19":[14,16,20,24,27,29,30,50,53,56,57,58,61,62,63]},{"20":[14,19,21,26,27,30,49,52,53,56,57,61,63]},{"21":[14,16,19,20,21,24,29,50,53,54,57,58,60,62]},{"22":[14,15,19,24,25,26,27,28,49,50,56,61,63]},{"23":[16,18,20,21,23,25,26,27,28,30,48,49,50,51,52,53,56,58]},{"24":[15,16,18,20,22,25,28,50,55,62]},{"25":[14,16,18,22,25,26,50,51,52,58,60,63]},{"26":[14,16,20,25,27,30,50,51,52,55,56,58,59,63]},{"27":[15,16,18,19,20,26,27,28,50,51,55,59,61]},{"28":[16,17,18,19,20,22,25,27,28,29,30,48,49,51,56,60,61,62]},{"29":[14,15,17,18,19,21,22,23,25,26,30,51,55,56,57,58,60,61,62,63]},{"30":[21,24,25,28,50,51,52,53,55,56,58,60,63]},{"31":[14,15,16,19,22,23,25,26,30,50,53,54,58,59,61,63]},{"32":[15,17,18,21,23,25,26,28,48,51,52,55,56,57]},{"33":[14,15,16,19,22,25,26,27,28,48,50,51,54,55,56,58,60,62]},{"34":[16,24,25,27,29,49,50,51,55,56,57,58,60]},{"35":[16,18,19,20,21,23,27,28,29,30,49,50,51,55,56,59,60,61]},{"36":[16,17,18,20,22,23,26,28,29,48,50,52,53,55,57,58,59]},{"37":[17,19,20,23,24,25,48,50,51,53,58,60,61,62,63]},{"38":[15,16,20,23,29,30,48,52,53,55,57,59,60,63]},{"39":[15,16,18,19,20,21,23,26,28,30,48,52,55,57]},{"40":[16,17,21,22,23,27,29,30,48,50,55,57,58,63]},{"41":[14,15,19,21,23,26,30,48,49,52,53,57,59,60,63]},{"42":[15,16,20,23,25,26,27,29,30,50,52,54,62,63]},{"43":[14,15,16,18,20,24,25,30,48,50,51,53,59]},{"44":[17,18,21,25,26,29,30,48,51,52,53,60,62]},{"45":[15,18,20,21,25,26,27,28,48,51,53,54,56,58,59,60,61,63]},{"46":[17,18,20,23,24,25,26,27,48,49,54,55,57,60,61,62]},{"47":[17,18,21,22,23,27,50,51,52,53,55,56,58,59,61,62,63]},{"48":[15,16,17,19,21,23,25,26,28,29,30,52,53,55,56,57,58]},{"49":[14,15,17,19,25,26,27,30,49,50,52,56,57,58,61,63]},{"50":[14,15,16,19,21,22,23,25,28,29,30,52,53,54,55,57,59,62,63]},{"51":[17,18,19,20,22,23,26,27,29,30,48,49,52,53,55,56,57]},{"52":[15,16,17,19,20,23,24,49,51,52,59,60]},{"53":[14,16,17,23,24,27,30,51,54,56,60,61,62,63]},{"54":[16,19,21,25,27,48,50,52,59,60,61]},{"55":[14,15,17,19,20,22,23,24,25,26,28,53,54,56,60,61,62,63]}]',
-    s2Default: '[{"9":[105,107,108,110,112,114,118,119,139,142,148,150,153,154]},{"10":[105,112,115,116,118,138,140,143,145,149,151,152]},{"11":[105,110,112,113,115,116,117,118,138,140,143,144,148,149]},{"12":[109,112,113,114,115,116,118,138,142,143,146,148,150,151,152,153]},{"13":[107,111,118,119,138,141,143,147,148,149,151]},{"14":[106,108,109,110,112,116,119,139,140,144,146,153,154]},{"15":[105,108,110,116,117,118,119,120,139,143,146,148,149,150,151,153,154]},{"16":[105,107,108,109,111,112,115,138,142,143,145,148,150,153]},{"17":[106,108,109,110,111,114,117,118,120,140,143,144,145,146,150]},{"18":[106,107,108,109,113,120,139,141,146,147,150,151,153,154]},{"19":[105,113,116,117,118,119,120,141,145,147,148,149,153]},{"20":[107,109,110,111,112,115,116,118,120,138,140,143,144,145,150]},{"21":[105,107,108,110,116,118,119,120,138,139,144,145,146,148,150,154]},{"22":[107,113,114,115,116,117,141,143,147,148,152,153,154]},{"23":[106,108,109,111,112,115,120,139,140,141,152,153]},{"24":[108,115,118,119,140,141,144,146,149,150,154]},{"25":[105,107,109,111,112,115,116,117,118,141,149,154]},{"26":[109,111,113,117,119,139,141,142,143,144,145,147]},{"27":[108,109,110,111,113,116,138,142,143,144,146,148,149,151,152,153]},{"28":[105,109,112,113,114,117,118,120,141,142,143,144,147,148,150,151,153]},{"29":[107,109,110,111,113,114,115,118,120,138,142,149,150]},{"30":[105,106,110,111,112,115,116,118,119,120,138,140,141,146,147,152]},{"31":[105,108,110,113,114,115,116,118,138,139,141,143,146,147,148,149,151]},{"32":[106,109,110,111,115,118,119,139,140,146,147,148,149,150,152]},{"33":[105,106,108,111,118,119,120,139,140,144,151,153,154]},{"34":[106,108,109,110,113,118,120,138,139,140,142,145,146,148,151,152]},{"35":[107,108,113,115,117,118,119,138,140,143,144,145,150,152,154]},{"36":[109,110,111,112,117,118,119,139,141,147,148,149,150,151,152,154]},{"37":[107,109,112,113,114,118,142,143,144,145,148,150,151,153]},{"38":[109,111,113,114,116,117,118,139,141,144,147,148,152,153,154]},{"39":[105,106,116,118,120,141,142,145,150,151,152,153]},{"40":[110,114,118,139,141,143,145,146,151,153]},{"41":[108,114,117,119,138,140,141,142,143,146,148,150,151,154]},{"42":[114,117,140,141,142,143,152,153,154]},{"43":[105,107,108,109,116,118,119,120,138,144,145,148,149]},{"44":[105,106,110,112,113,117,139,144,145,148,151,152,154]},{"45":[106,110,112,113,116,117,118,145,146,149,150,153,154]},{"46":[106,107,108,109,111,117,118,141,143,144,151,153]},{"47":[110,111,112,119,138,139,140,142,145,147,148,149,150,152]},{"48":[107,111,113,114,119,138,142,144,145,148]},{"49":[106,108,109,110,114,117,119,139,140,142,149,154]},{"50":[105,106,107,115,117,120,138,139,140,142,144,147,148,150,152,153]},{"51":[106,107,110,111,117,140,142,143,146,149,150,152,154]},{"52":[108,109,117,118,119,120,142,143,144,149,152,154]},{"53":[105,106,107,108,109,111,115,116,118,120,138,139,140,141,145,147,148,150]},{"54":[107,109,111,112,113,114,115,116,139,140,141,146,149,152,154]},{"55":[111,112,114,115,116,117,120,138,139,141,142,143,145,146,149,151,152,153,154]}]',
+    s1Default: '[{"9":[6,7,8,9,10,11,15,17,18,19,20,37,38,43,47,49]},{"10":[9,15,17,18,19,21,34,36,39,41,42,43,45,46,48]},{"11":[7,8,9,12,13,14,16,34,35,38,42,43,44,45,46,48,49]},{"12":[6,7,9,10,11,13,14,15,16,17,19,20,34,36,39,42,43,44,45,46]},{"13":[6,7,8,9,10,12,13,17,35,36,40,48]},{"14":[7,11,13,16,17,34,35,37,39,45,47]},{"15":[8,9,14,15,18,21,35,37,38,41,42,46,49]},{"16":[7,8,10,12,14,15,17,21,34,39,40,42,48]},{"17":[8,12,13,15,17,18,19,21,35,37,39,40,42,44,45,46,47]},{"18":[9,16,34,36,40,41,42,46,47,49]},{"19":[6,7,8,12,15,16,21,34,35,36,40,41,42,44,49]},{"20":[7,8,9,10,11,12,14,39,42,43,45,46,49]},{"21":[6,7,8,10,12,13,16,20,38,42,45,49]},{"22":[7,10,13,35,36,41,42,43,47]},{"23":[7,11,13,15,16,20,21,35,36,40,44,45,46,49]},{"24":[7,10,12,14,15,16,18,20,34,35,36,41,42,45,46,48]},{"25":[6,10,12,14,16,17,18,19,20,35,37,38,43,48,49]},{"26":[6,10,14,15,16,17,19,21,34,37,38,40,41,42,47,48]},{"27":[6,7,8,10,11,12,13,16,17,18,36,41,42,44,45,46,47,48,49]},{"28":[7,8,13,14,17,19,21,37,40,43,48,49]},{"29":[8,10,14,15,16,20,21,34,35,37,41,45,46,47,49]},{"30":[6,13,14,15,16,18,19,20,34,36,38,41,42,43,47,49]},{"31":[11,17,18,19,20,21,34,36,37,39,42,44,45,47,48]},{"32":[6,9,10,12,13,14,16,17,19,20,21,35,39,40,42,43,48]},{"33":[6,7,8,9,10,11,12,17,20,34,40,46,47,48]},{"34":[8,9,12,13,14,16,18,35,36,37,38,48]},{"35":[11,13,15,16,19,20,35,39,40,41,42,45,47,49]},{"36":[6,7,9,10,12,17,19,20,21,35,38,39,40,42,43]},{"37":[7,10,11,12,17,19,21,34,35,38,41,46]},{"38":[6,9,10,11,13,15,18,21,35,36,38,41,43,46,48,49]},{"39":[6,10,11,12,15,16,34,35,43,44,48]},{"40":[6,7,8,9,11,12,15,16,17,19,21,35,37,39,42,43,45,46,47,48]},{"41":[6,7,13,14,16,18,34,37,39,42,43,47,48,49]},{"42":[13,17,18,19,20,21,34,36,37,38,40,42,44,45,48]},{"43":[6,9,10,11,13,18,34,37,38,40,42,43,48,49]},{"44":[9,15,17,18,20,21,35,36,37,39,42,43,44,45,49]},{"45":[8,10,12,14,20,34,36,37,38,40,42,49]},{"46":[7,8,11,12,13,16,17,18,20,35,37,40,47,48]},{"47":[9,12,17,18,39,40,42,44,46,47,48]},{"48":[7,8,10,11,12,16,18,20,21,35,37,38,40,41,47,48]},{"49":[6,8,10,11,16,17,18,19,34,36,40,42,43,48]},{"50":[6,9,13,14,15,16,19,36,39,41,44,45,47,48]},{"51":[6,7,8,10,11,12,13,18,19,21,35,40,41,42,49]},{"52":[8,9,11,12,14,15,16,17,19,20,21,36,38,39,40,42,44,45,46,48]},{"53":[12,13,18,19,21,36,37,38,40,44,45]},{"54":[9,10,13,15,16,17,20,21,34,37,38,42]},{"55":[13,14,19,20,21,36,41,42,44]}]',
+    s2Default: '[{"9":[66,68,70,75,91,92,93,94,96,99,100,101,102,105]},{"10":[65,66,70,72,91,92,96,99,101,105]},{"11":[62,63,68,74,75,92,93,97,99,100,104]},{"12":[62,64,65,68,69,77,90,91,92,93,97,98,101,102,104]},{"13":[63,64,66,69,74,75,76,77,93,99,100,101,105]},{"14":[63,65,68,71,72,74,75,76,91,92,93,95,96,99,102,104]},{"15":[63,64,67,69,75,91,97,101,102,104]},{"16":[69,70,71,72,73,74,76,91,93,94,95,96,97,100,101,102,103,105]},{"17":[62,64,65,67,69,72,73,75,77,90,91,92,96,97,101,103,104]},{"18":[62,63,64,65,66,67,70,72,73,74,77,90,93,95,96,97,98,99,100,105]},{"19":[62,65,66,68,70,73,74,75,91,94,96,101,102]},{"20":[62,63,67,68,71,72,76,90,93,95,96,98,99,101,104]},{"21":[63,65,66,71,73,75,77,91,92,97,102,103]},{"22":[62,64,67,71,74,75,76,93,96,98,102,104]},{"23":[63,64,67,70,74,76,77,91,93,96,100,103,104]},{"24":[62,65,66,67,71,74,90,91,94,95,96,98,99,100,103]},{"25":[62,64,65,67,68,73,77,90,92,93,97,99,102,103]},{"26":[63,65,66,73,74,75,76,77,91,92,95,99,101,103,104,105]},{"27":[63,66,69,71,72,92,93,96,98,99,100,101,103,104]},{"28":[62,64,65,68,72,73,76,92,94,96,97,98,99,100,101,103,104,105]},{"29":[62,68,70,72,75,93,94,96,97,99,100,102,103]},{"30":[65,67,68,70,71,72,73,74,75,77,90,91,92,93,94,95,96,101,103]},{"31":[65,66,68,69,74,75,77,94,95,97,101,103]},{"32":[64,67,69,70,71,73,93,96,97,100,103,104,105]},{"33":[62,65,68,71,72,73,74,76,90,93,94,98,100,101,102]},{"34":[63,65,68,69,72,73,75,90,91,102,103]},{"35":[62,65,68,70,71,73,75,90,94,95,96,97,99,100,102,103,105]},{"36":[67,69,70,71,72,73,76,90,91,92,93,94,95,98,102,103,104]},{"37":[67,68,69,73,75,96,98,101,102]},{"38":[62,65,67,69,75,76,77,90,93,94,95,96,99,102]},{"39":[62,64,65,67,71,73,75,76,90,91,93,95,97,99,102,103,104]},{"40":[62,66,70,71,72,74,90,94,96,98,100,101,104]},{"41":[64,67,68,69,71,73,74,76,77,91,92,93,95,105]},{"42":[62,63,67,68,69,70,71,73,74,75,77,94,95,98,99,100,102,105]},{"43":[64,65,68,70,71,74,75,76,90,92,95,96,101,102,103,104]},{"44":[62,63,65,66,67,71,75,76,77,91,100,101,103,104,105]},{"45":[67,68,70,72,75,76,77,92,94,96,97,102,104]},{"46":[62,65,69,70,72,73,75,76,77,91,93,95,102]},{"47":[64,68,69,76,77,94,95,96,97,99,100,102,105]},{"48":[62,66,67,68,69,70,74,76,77,91,92,93,99,101,102,103]},{"49":[63,64,65,75,77,93,94,95,96,97,98,99,100,101]},{"50":[62,66,67,70,74,75,92,94,98,99,100,104]},{"51":[62,63,64,66,68,74,75,76,77,92,98,100,101,102,104]},{"52":[62,63,65,66,69,76,90,98,100,102,104,105]},{"53":[62,63,65,69,70,72,76,91,95,97,104]},{"54":[62,73,75,76,77,90,91,92,93,95,97,98,99,103,104]},{"55":[63,67,68,70,72,74,77,90,92,94,97,98,99,100,102,103,105]}]',
+    s3Default: '[{"9":[118,119,120,121,124,128,130,146,147,151,157,158,160,161]},{"10":[120,122,123,128,129,133,150,151,154,158,159,160,161]},{"11":[119,122,123,124,127,129,130,132,146,148,150,152,153,157,158,159]},{"12":[118,121,124,125,127,128,129,131,147,148,149,150,151,153,159]},{"13":[119,120,125,126,129,132,149,150,152,153,155,158,159]},{"14":[119,121,123,124,125,126,127,130,132,133,146,147,156,158]},{"15":[119,120,122,124,127,128,129,133,150,153,154,155,157,158,159]},{"16":[119,120,121,123,124,126,127,130,132,133,146,151,153,154,156,158]},{"17":[118,119,121,122,123,124,126,131,133,146,147,149,150,153,156,160,161]},{"18":[119,121,122,123,124,128,130,146,149,150,151,153,154,157,158,160,161]},{"19":[118,119,121,125,127,129,148,149,151,152,153,154,157,158,159,160]},{"20":[118,120,122,123,124,126,127,128,129,130,147,151,154,161]},{"21":[118,119,121,122,125,127,128,131,132,147,150,153,154,155,158,161]},{"22":[118,119,121,123,125,128,132,147,148,149,150,152,153,154,158,159,161]},{"23":[120,124,125,128,129,131,147,149,151,152,153,156,158,159,161]},{"24":[118,119,121,122,123,124,126,127,129,147,151,153,154,155,156,157,158,159,160]},{"25":[118,121,124,126,130,146,148,149,154,156,158]},{"26":[120,123,124,125,127,129,133,148,149,150,153,154,159,160,161]},{"27":[120,124,125,133,146,148,149,151,152,153,154,155,160,161]},{"28":[122,123,126,127,128,129,130,131,132,133,157,158]},{"29":[122,123,124,125,126,127,128,131,132,148,151,154,158]},{"30":[118,120,126,129,130,146,149,150,152,153,154,155,156,158,159]},{"31":[118,119,124,125,126,127,133,151,153,154,156,158]},{"32":[118,119,123,124,125,147,151,155,158]},{"33":[118,119,123,124,125,126,128,132,133,148,149,150,155,159]},{"34":[119,121,130,131,133,146,147,148,150,153,155,160,161]},{"35":[118,119,122,124,127,132,149,150,151,152,154,156,157,158,161]},{"36":[118,120,122,123,126,127,128,129,130,131,147,148,150,151,153,156,157,158,159,161]},{"37":[121,124,125,128,130,131,132,149,152,153,155]},{"38":[118,120,122,123,125,128,130,131,132,133,146,147,150,151,152,154,156,157,160,161]},{"39":[119,120,121,123,127,130,131,132,133,148,150,153,154,155,156]},{"40":[120,121,123,124,125,126,127,129,132,149,151,152,153,156,157,158,160]},{"41":[119,120,122,123,126,131,132,133,146,148,153,156,157,159,160,161]},{"42":[118,122,125,128,130,132,147,148,150,151,152,154,156,159,160]},{"43":[119,120,123,125,128,129,131,133,146,148,150,152,154,155,156,158,161]},{"44":[118,121,122,123,128,130,148,149,154,156,161]},{"45":[118,120,123,125,132,133,146,147,149,154,155,161]},{"46":[119,121,122,123,124,128,130,132,149,152,155,158,159,160]},{"47":[118,119,120,122,130,131,133,146,151,154,158,160,161]},{"48":[120,122,123,124,126,128,129,147,150,151,153,154,157,158,161]},{"49":[124,127,128,130,133,149,150,152,153,155,157,158,159]},{"50":[118,120,121,122,125,126,127,128,129,131,146,147,149,151,154,155,161]},{"51":[119,121,122,124,128,129,130,131,132,146,147,149,151,152,157,158,161]},{"52":[121,122,126,127,131,132,133,146,147,154,156,157,159]},{"53":[120,123,127,128,131,132,146,148,150,151,154,157,160]},{"54":[119,120,121,123,124,125,126,128,129,130,133,150,152,156]},{"55":[122,123,124,125,126,127,128,129,130,131,147,149,151,153,154,160]}]',
 
     // two acorns
     //s1Default: '[{"50":[60,160]},{"51":[62,162]},{"52":[59,60,63,64,65,159,160,163,164,165]}]',
@@ -128,7 +129,7 @@
     // or set by the user via the schemes (sandbox mode)
     colors : {
 
-      ncolors: 3,
+      ncolors: 4,
 
       currentScheme : 0,
 
@@ -144,20 +145,20 @@
       // https://www.colorhexa.com/ffc20a-to-272b30
       schemes : [
         {
-          aliveLabels: ['Pink', 'Green', 'Referees'],
-          alive:       ['#ff2e93', '#2ee65c', '#ffffff'],
+          aliveLabels: ['Pink', 'Green', 'Blue', 'Referees'],
+          alive:       ['#ff2e93', '#2ee65c', '#3d9bff', '#ffffff'],
         },
         {
-          aliveLabels: ['Yellow', 'Red', 'Referees'],
-          alive: ['#ffc20a', '#dc3220', '#ffffff'],
+          aliveLabels: ['Yellow', 'Red', 'Blue', 'Referees'],
+          alive: ['#ffc20a', '#dc3220', '#1a85ff', '#ffffff'],
         },
         {
-          aliveLabels: ['Orange', 'Purple', 'Referees'],
-          alive: ['#e66100', '#9963ab', '#ffffff'],
+          aliveLabels: ['Orange', 'Purple', 'Teal', 'Referees'],
+          alive: ['#e66100', '#9963ab', '#20b2aa', '#ffffff'],
         },
         {
-          aliveLabels: ['Bright', 'Not So Bright', 'Referees'],
-          alive: ['#aaaaaa', '#666666', '#ffffff'],
+          aliveLabels: ['Bright', 'Not So Bright', 'Dim', 'Referees'],
+          alive: ['#c8c8c8', '#8a8a8a', '#5a5a5a', '#ffffff'],
         }
       ],
 
@@ -300,11 +301,10 @@
       this.patternName = this.helpers.getUrlParameter('patternName');
       // Or specify the random flag,
       this.random = parseInt(this.helpers.getUrlParameter('random'));
-      // Or specify the states of the two colors
+      // Or specify the states of the three teams
       this.s1user = this.helpers.getUrlParameter('s1');
       this.s2user = this.helpers.getUrlParameter('s2');
-      // Remove ability to specify referee state by URL
-      // this.s3user = this.helpers.getUrlParameter('s3');
+      this.s3user = this.helpers.getUrlParameter('s3');
 
       if (this.gameId != null) {
         // Game simulation mode with map overlay
@@ -322,7 +322,7 @@
         this.sandboxMode = true;
         this.grid.mapOverlay = false;
 
-      } else if ((this.s1user != null) || (this.s2user != null)) {
+      } else if ((this.s1user != null) || (this.s2user != null) || (this.s3user != null)) {
         // User-provided patterns
         this.sandboxMode = true;
         this.grid.mapOverlay = false;
@@ -421,16 +421,12 @@
           // Determine if we know a winner/loser
           if (
             this.gameApiResult.hasOwnProperty('team1Score') &&
-            this.gameApiResult.hasOwnProperty('team2Score')
+            this.gameApiResult.hasOwnProperty('team2Score') &&
+            this.gameApiResult.hasOwnProperty('team3Score')
           ) {
-            var s1 = this.gameApiResult.team1Score;
-            var s2 = this.gameApiResult.team2Score;
             this.showWinnersLosers = true;
-            if (s1 > s2) {
-              this.whoWon = 1;
-            } else {
-              this.whoWon = 2;
-            }
+            this.whoWon = this.topTeam({liveCellsColors: [
+              this.gameApiResult.team1Score, this.gameApiResult.team2Score, this.gameApiResult.team3Score]});
           }
 
           this.setTeamNames();
@@ -440,6 +436,7 @@
           // Map initial conditions
           this.initialState1 = this.gameApiResult.initialConditions1;
           this.initialState2 = this.gameApiResult.initialConditions2;
+          this.initialState3 = this.gameApiResult.initialConditions3;
           this.columns = this.gameApiResult.columns;
           this.rows = this.gameApiResult.rows;
           this.cellSize = this.gameApiResult.cellSize;
@@ -529,17 +526,10 @@
         this.setColors();
         this.setZoomState();
 
-        if ((this.s1user != null) || (this.s2user != null)) {
-          if (this.s1user != null) {
-            this.initialState1 = this.s1user;
-          } else {
-            this.initialState1 = [{}];
-          }
-          if (this.s2user != null) {
-            this.initialState2 = this.s2user;
-          } else {
-            this.initialState2 = [{}];
-          }
+        if ((this.s1user != null) || (this.s2user != null) || (this.s3user != null)) {
+          this.initialState1 = (this.s1user != null) ? this.s1user : '[]';
+          this.initialState2 = (this.s2user != null) ? this.s2user : '[]';
+          this.initialState3 = (this.s3user != null) ? this.s3user : '[]';
 
           // Set the game title
           var gameTitleElem = document.getElementById('golly-game-title');
@@ -548,15 +538,13 @@
         } else {
           this.initialState1 = this.s1Default;
           this.initialState2 = this.s2Default;
+          this.initialState3 = this.s3Default;
 
           // Set the game title
           var gameTitleElem = document.getElementById('golly-game-title');
           gameTitleElem.innerHTML = "Sandbox";
 
         }
-        // No ability to specify referee state by URL, and no default state
-        this.initialState3 = [{}];
-
         // Remove loading message, show controls and grid
         this.removeLoadingElem();
         this.showControlsElem();
@@ -601,7 +589,8 @@
       // end hard-coded rules format
       ////////////////////////////////
 
-      var shutoutConditions = (zeroScores == 1);
+      // At most one team on the board at the start: no victory check, or the game would stop at once
+      var shutoutConditions = (zeroScores >= this.colors.ncolors - 2);
       if (shutoutConditions) {
         this.zeroStart = true;
       }
@@ -616,18 +605,24 @@
       if (this.gameMode === true) {
         // Indicate winner/loser, if we know
         if (this.showWinnersLosers) {
-          if (this.whoWon == 1) {
-            this.element.team1winner.innerHTML = 'W';
-            this.element.team2loser.innerHTML = 'L';
-          } else if (this.whoWon == 2) {
-            this.element.team2winner.innerHTML = 'W';
-            this.element.team1loser.innerHTML = 'L';
+          if (this.whoWon >= 1 && this.whoWon <= 3) {
+            this.markWinner();
           } else {
             // should only be here if already a victor,
             // but the user pressed clear
             this.showWinnersLosers = false;
           }
         }
+      }
+    },
+
+    /**
+     * Badge the winner W and the other two teams L (whoWon 1 to 3), or clear every badge (whoWon 0)
+     */
+    markWinner : function() {
+      for (var t = 1; t <= 3; t++) {
+        this.element['team' + t + 'winner'].innerHTML = (this.whoWon === t) ? 'W' : '';
+        this.element['team' + t + 'loser'].innerHTML = (this.whoWon >= 1 && this.whoWon !== t) ? 'L' : '';
       }
     },
 
@@ -655,12 +650,13 @@
     },
 
     /**
-     * Set the names of the two teams
+     * Set the names of the three teams
      */
     setTeamNames : function() {
       if (this.gameMode === true) {
         // If game mode, get team names from game API result
-        this.teamNames = [this.gameApiResult.team1Name, this.gameApiResult.team2Name, this.colors.getRefereeLabel()];
+        this.teamNames = [this.gameApiResult.team1Name, this.gameApiResult.team2Name, this.gameApiResult.team3Name,
+                          this.colors.getRefereeLabel()];
       } else {
         // Use color labels
         this.teamNames = this.colors.schemes[this.colors.currentScheme].aliveLabels;
@@ -708,7 +704,7 @@
     },
 
     /**
-     * Dead wait colors: one row of [team 1, team 2, referee] per dead wait phase (c - 2 rows).
+     * Dead wait colors: one row of [team 1, team 2, team 3, referee] per dead wait phase (c - 2 rows).
      * Team colors fade toward the background; referees fade from #999999 to #444444.
      */
     deadWaitColors : function(alive) {
@@ -719,6 +715,7 @@
         rows.push([
           '#' + this.interpolateDeadWaitColor(alive[0], realBackgroundColor, k + 1),
           '#' + this.interpolateDeadWaitColor(alive[1], realBackgroundColor, k + 1),
+          '#' + this.interpolateDeadWaitColor(alive[2], realBackgroundColor, k + 1),
           '#' + ref + ref + ref,
         ]);
       }
@@ -745,9 +742,10 @@
         // - update the labels for each color scheme to be the team names
         this.colors.schemes.unshift({
           // Hard-coded referee color
-          aliveLabels : [this.gameApiResult.team1Name, this.gameApiResult.team2Name, 'Referees'],
-          alive : [this.gameApiResult.team1Color, this.gameApiResult.team2Color, '#ffffff'],
-          deadWait : this.deadWaitColors([this.gameApiResult.team1Color, this.gameApiResult.team2Color]),
+          aliveLabels : [this.gameApiResult.team1Name, this.gameApiResult.team2Name, this.gameApiResult.team3Name, 'Referees'],
+          alive : [this.gameApiResult.team1Color, this.gameApiResult.team2Color, this.gameApiResult.team3Color, '#ffffff'],
+          deadWait : this.deadWaitColors([this.gameApiResult.team1Color, this.gameApiResult.team2Color,
+                                          this.gameApiResult.team3Color]),
         });
         this.colors.currentScheme = 0;
         this.colors.alive = this.colors.schemes[this.colors.currentScheme].alive;
@@ -780,15 +778,15 @@
         this.teamApiResult = teamApiResult;
 
         // Assemble team abbr/colors/names
-        var teamAbbrs = [this.gameApiResult.team1Abbr.toLowerCase(), this.gameApiResult.team2Abbr.toLowerCase()];
-        var teamColors = [this.gameApiResult.team1Color, this.gameApiResult.team2Color];
-        var teamNames = [this.gameApiResult.team1Name, this.gameApiResult.team2Name];
+        var teamAbbrs = [this.gameApiResult.team1Abbr, this.gameApiResult.team2Abbr, this.gameApiResult.team3Abbr];
+        var teamColors = [this.gameApiResult.team1Color, this.gameApiResult.team2Color, this.gameApiResult.team3Color];
+        var teamNames = [this.gameApiResult.team1Name, this.gameApiResult.team2Name, this.gameApiResult.team3Name];
 
         // For each team, make a new <object> tag
         // that gets data from an svg file.
         var iconSize = "25";
         var i;
-        for (i = 0; i < 2; i++) {
+        for (i = 0; i < 3; i++) {
           var ip1 = i + 1;
           var containerId = "team" + ip1 + "-icon-container";
           var iconId = "team" + ip1 + "-icon";
@@ -930,7 +928,7 @@
     },
 
     /**
-     * Parse the initial state variables s1/s2/s3.
+     * Parse the initial state variables s1/s2/s3, one per team; a lower team number wins overlapping cells.
      * Initialize the internal state of the simulator.
      *
      * The internal state is stored as a list of live cells,
@@ -959,17 +957,18 @@
         }
       }
 
-      // state 2 parameter
-      state2 = jsonParse(decodeURI(this.initialState2));
-      var irow, icol, y;
-      for (irow = 0; irow < state2.length; irow++) {
-        for (y in state2[irow]) {
-          for (icol = 0 ; icol < state2[irow][y].length ; icol++) {
-            var yy = parseInt(y);
-            var xx = state2[irow][yy][icol];
-            if (!this.listLife.isAlive(xx, yy)) {
-              color = 2;
-              this.listLife.addAliveCell(xx, yy, color);
+      // state 2 and 3 parameters
+      var later = [this.initialState2, this.initialState3], k;
+      for (k = 0; k < later.length; k++) {
+        var stateK = jsonParse(decodeURI(later[k] || '[]'));
+        for (irow = 0; irow < stateK.length; irow++) {
+          for (y in stateK[irow]) {
+            for (icol = 0 ; icol < stateK[irow][y].length ; icol++) {
+              var yy = parseInt(y);
+              var xx = stateK[irow][yy][icol];
+              if (!this.listLife.isAlive(xx, yy)) {
+                this.listLife.addAliveCell(xx, yy, k + 2);
+              }
             }
           }
         }
@@ -1001,6 +1000,16 @@
       return diff < tol;
     },
 
+
+    /**
+     * The team (1 to 3) with the most live cells, or 0 when the top count is shared
+     */
+    topTeam : function(liveCounts) {
+      var c = liveCounts.liveCellsColors;
+      var top = Math.max(c[0], c[1], c[2]);
+      var leaders = [0, 1, 2].filter(function(t) { return c[t] === top; });
+      return leaders.length === 1 ? leaders[0] + 1 : 0;
+    },
 
     /**
      * Check for a victor
@@ -1066,13 +1075,7 @@
             if (victoryByStability) {
               // Someone won due to the simulation becoming stable
               this.foundVictor = true;
-              if (liveCounts.liveCellsColors[0] > liveCounts.liveCellsColors[1]) {
-                this.whoWon = 1;
-              } else if (liveCounts.liveCellsColors[1] > liveCounts.liveCellsColors[0]) {
-                this.whoWon = 2;
-              } else {
-                this.whoWon = 0;
-              }
+              this.whoWon = this.topTeam(liveCounts);
               this.showWinnersLosers = true;
               this.handlers.buttons.run();
               this.running = false;
@@ -1085,9 +1088,9 @@
         var victoryByShutout = false;
 
         /////////////////////////////////
-        // hard-coded rules format
+        // hard-coded rules format: the game ends when at most one team has live cells
         var zeroScore = 0;
-        var threshold = 1;
+        var threshold = GOL.colors.ncolors - 2;
         var r;
         for (r=0; r<GOL.colors.ncolors-1; r++) {
           if (liveCounts.liveCellsColors[r] == 0) {
@@ -1103,13 +1106,7 @@
         if (victoryByShutout) {
           // Someone won because everyone else died
           this.foundVictor = true;
-          if (liveCounts.liveCellsColors[0] > liveCounts.liveCellsColors[1]) {
-            this.whoWon = 1;
-          } else if (liveCounts.liveCellsColors[1] > liveCounts.liveCellsColors[0]) {
-            this.whoWon = 2;
-          } else {
-            this.whoWon = 0;
-          }
+          this.whoWon = this.topTeam(liveCounts);
           this.showWinnersLosers = true;
           this.handlers.buttons.run();
           this.running = false;
@@ -1125,6 +1122,7 @@
       this.element.livecells1.innerHTML = liveCounts.liveCellsColors[0];
       this.element.livecells2.innerHTML = liveCounts.liveCellsColors[1];
       this.element.livecells3.innerHTML = liveCounts.liveCellsColors[2];
+      this.element.livecells4.innerHTML = liveCounts.liveCellsColors[3];
       this.element.livepct.innerHTML    = liveCounts.livePct.toFixed(1) + "%";
     },
 
@@ -1149,19 +1147,17 @@
         var game = this.gameApiResult;
         if (game.isPostseason) {
           // Postseason: win-loss record in current series
-          var t1_wlstr = game.team1SeriesWinLoss[0] + "-" + game.team1SeriesWinLoss[1];
-          var t2_wlstr = game.team2SeriesWinLoss[0] + "-" + game.team2SeriesWinLoss[1];
-
-          this.element.team1wlrec.innerHTML = t1_wlstr;
-          this.element.team2wlrec.innerHTML = t2_wlstr;
+          for (var t = 1; t <= 3; t++) {
+            var swl = game['team' + t + 'SeriesWinLoss'];
+            this.element['team' + t + 'wlrec'].innerHTML = swl[0] + "-" + swl[1];
+          }
 
         } else {
           // Season: win-loss record to date
-          var t1_wlstr = game.team1WinLoss[0] + "-" + game.team1WinLoss[1];
-          var t2_wlstr = game.team2WinLoss[0] + "-" + game.team2WinLoss[1];
-
-          this.element.team1wlrec.innerHTML = t1_wlstr;
-          this.element.team2wlrec.innerHTML = t2_wlstr;
+          for (var t = 1; t <= 3; t++) {
+            var wl = game['team' + t + 'WinLoss'];
+            this.element['team' + t + 'wlrec'].innerHTML = wl[0] + "-" + wl[1];
+          }
         }
       } else {
 
@@ -1191,26 +1187,18 @@
     },
 
     updateTeamNamesColors : function() {
-      var i, e;
+      var i, t;
 
-      // Team colors
-      for (i = 0; i < this.element.team1color.length; i++) {
-        e = this.element.team1color[i];
-        e.style.color = this.colors.alive[0];
-      }
-      for (i = 0; i < this.element.team2color.length; i++) {
-        e = this.element.team2color[i];
-        e.style.color = this.colors.alive[1];
-      }
-
-      // Team names
-      for (i = 0; i < this.element.team1name.length; i++) {
-        e = this.element.team1name[i];
-        e.innerHTML = this.teamNames[0];
-      }
-      for (i = 0; i < this.element.team2name.length; i++) {
-        e = this.element.team2name[i];
-        e.innerHTML = this.teamNames[1];
+      // Colors and names of teams 1 to 3 and the referees (4)
+      for (t = 1; t <= 4; t++) {
+        var colorElems = this.element['team' + t + 'color'];
+        var nameElems = this.element['team' + t + 'name'];
+        for (i = 0; i < colorElems.length; i++) {
+          colorElems[i].style.color = this.colors.alive[t - 1];
+        }
+        for (i = 0; i < nameElems.length; i++) {
+          nameElems[i].innerHTML = this.teamNames[t - 1];
+        }
       }
     },
 
@@ -1230,19 +1218,18 @@
       this.element.livecells1 = document.getElementById('livecells1');
       this.element.livecells2 = document.getElementById('livecells2');
       this.element.livecells3 = document.getElementById('livecells3');
-
-      this.element.team1wlrec = document.getElementById("team1record");
-      this.element.team2wlrec = document.getElementById("team2record");
-      this.element.team1wlrecCont = document.getElementById("team1record-container");
-      this.element.team2wlrecCont = document.getElementById("team2record-container");
+      this.element.livecells4 = document.getElementById('livecells4');
 
       this.element.livepct    = document.getElementById('livePct');
 
-      this.element.team1color = document.getElementsByClassName("team1color");
-      this.element.team1name  = document.getElementsByClassName("team1name");
-
-      this.element.team2color = document.getElementsByClassName("team2color");
-      this.element.team2name  = document.getElementsByClassName("team2name");
+      // Teams 1 to 3, and the referees as 4
+      for (var t = 1; t <= 4; t++) {
+        this.element['team' + t + 'wlrec'] = document.getElementById('team' + t + 'record');
+        this.element['team' + t + 'color'] = document.getElementsByClassName('team' + t + 'color');
+        this.element['team' + t + 'name'] = document.getElementsByClassName('team' + t + 'name');
+        this.element['team' + t + 'winner'] = document.getElementById('team' + t + 'winner');
+        this.element['team' + t + 'loser'] = document.getElementById('team' + t + 'loser');
+      }
 
       this.element.clearButton = document.getElementById('buttonClear');
       this.element.colorButton = document.getElementById('buttonColors');
@@ -1252,10 +1239,6 @@
 
       this.element.speedSlider = document.getElementById('speed-slider');
 
-      this.element.team1winner = document.getElementById('team1winner');
-      this.element.team2winner = document.getElementById('team2winner');
-      this.element.team1loser = document.getElementById('team1loser');
-      this.element.team2loser = document.getElementById('team2loser');
     },
 
 
@@ -1391,13 +1374,7 @@
 
       // Update winner/loser if found
       if (GOL.showWinnersLosers) {
-        if (GOL.whoWon == 1) {
-          GOL.element.team1winner.innerHTML = 'W';
-          GOL.element.team2loser.innerHTML = 'L';
-        } else {
-          GOL.element.team2winner.innerHTML = 'W';
-          GOL.element.team1loser.innerHTML = 'L';
-        }
+        GOL.markWinner();
       }
 
       r = 1.0/GOL.generation;
@@ -1559,10 +1536,7 @@
               GOL.foundVictor = false;
               GOL.whoWon = 0;
               GOL.showWinnersLosers = false;
-              GOL.element.team1winner.innerHTML = '';
-              GOL.element.team2winner.innerHTML = '';
-              GOL.element.team1loser.innerHTML = '';
-              GOL.element.team2loser.innerHTML = '';
+              GOL.markWinner();
 
               // GOL.listLife alive and dead wait cells should now be empty
               liveCounts = GOL.getCounts();
@@ -1983,13 +1957,11 @@
         // TODO fix
         if (GOL.sandboxMode===true) {
           if (GOL.listLife.isAlive(i, j)) {
-            // User can only paint two colors, no referee
-            if (GOL.listLife.getCellColor(i, j) == 1) {
-              // Swap colors
-              GOL.listLife.removeAliveCell(i, j);
-              GOL.listLife.addAliveCell(i, j, 2);
-            } else if (GOL.listLife.getCellColor(i, j) == 2) {
-              GOL.listLife.removeAliveCell(i, j);
+            // Clicks cycle team 1, team 2, team 3, dead; users never paint referees
+            var paintColor = GOL.listLife.getCellColor(i, j);
+            GOL.listLife.removeAliveCell(i, j);
+            if (paintColor === 1 || paintColor === 2) {
+              GOL.listLife.addAliveCell(i, j, paintColor + 1);
             }
           } else {
             GOL.listLife.addAliveCell(i, j, 1);
@@ -2088,7 +2060,7 @@
         // Dense cell state: 0=dead, 1=alive, 2..c-1=dead wait phases 0..c-3
         this.state = new Uint8Array(size);
 
-        // Dense cell color for alive and dead wait cells (1=team1, 2=team2, 3=referee), 0 for dead cells
+        // Dense cell color for alive and dead wait cells (1=team1, 2=team2, 3=team3, 4=referee), 0 for dead cells
         this.color = new Uint8Array(size);
 
         // Alive cell index lists (double-buffered)
@@ -2106,10 +2078,10 @@
         }
         this.dyingCells = new Int32Array(size);
 
-        // Packed alive neighbor counts: bits 0-3 = total, bits 4-7 = team1, bits 8-11 = team2 (each at most 12)
+        // Packed alive neighbor counts: bits 0-3 = total, 4-7 = team1, 8-11 = team2, 12-15 = team3 (each at most 12)
         // (referees count toward the total only)
         this.packedNeighbors = new Uint16Array(size);
-        this.packedInc = new Uint16Array([0, 0x011, 0x101, 0x001]);
+        this.packedInc = new Uint16Array([0, 0x0011, 0x0101, 0x1001, 0x0001]);
 
         // Generation stamps for birth-candidate dedup
         this.checkedStamp = new Uint32Array(size);
@@ -2128,8 +2100,11 @@
         // The 12 neighbors of every cell, wrapped, at nbrTable[12 * idx] .. nbrTable[12 * idx + 11]
         this.nbrTable = this.buildNeighborTable(cols, rows);
 
+        // Dead wait neighbor counts by color, for survival tiebreaks
+        this._dwCounts = new Int32Array(5);
+
         // Reusable result object for getLiveCounts
-        this._liveCountsResult = {liveCells: 0, liveCellsColors: [0, 0, 0], livePct: 0};
+        this._liveCountsResult = {liveCells: 0, liveCellsColors: [0, 0, 0, 0], livePct: 0};
 
         this._cols = cols;
         this._buffersReady = true;
@@ -2145,7 +2120,7 @@
         var liveCells = this.liveCells;
         var numLive = this.liveCount;
 
-        var counts = [0, 0, 0, 0];
+        var counts = [0, 0, 0, 0, 0];
         for (var i = 0; i < numLive; i++) {
           counts[color[liveCells[i]]]++;
         }
@@ -2158,6 +2133,7 @@
         r.liveCellsColors[0] = counts[1];
         r.liveCellsColors[1] = counts[2];
         r.liveCellsColors[2] = counts[3];
+        r.liveCellsColors[3] = counts[4];
         r.livePct = livePct;
         return r;
       },
@@ -2191,11 +2167,11 @@
       /**
        * The main driver method: advance the state of the simulator forward one generation.
        *
-       * Rules (Star Wars, counted over the 12 neighbors of each triangle):
+       * Rules (Star Wars with three teams, counted over the 12 neighbors of each triangle):
        * - Alive cells with a survive number of alive neighbors stay alive, the rest enter dead wait phase 0.
-       *   Either way the cell takes the majority color of its alive team neighbors. A tie goes to the
-       *   majority color of alive plus dead wait team neighbors, and a second tie (or no alive team
-       *   neighbors) keeps the cell's own color.
+       *   Either way the cell takes the majority color of its alive team neighbors. A tie goes to whichever
+       *   tied team has the most dead wait neighbors, and a second tie (or no alive team neighbors) keeps
+       *   the cell's own color.
        * - Dead cells (not in dead wait) with a birth number of alive neighbors come alive with the
        *   majority color of their alive team neighbors. A tie (or no alive team neighbors) makes a referee.
        * - Dead wait cells move to the next phase; cells in the last phase die.
@@ -2240,31 +2216,39 @@
           var p = packed[idx];
           var n1 = (p >> 4) & 0xF;
           var n2 = (p >> 8) & 0xF;
+          var n3 = (p >> 12) & 0xF;
           y = (idx / cols) | 0;
           x = idx - y * cols;
           base = idx * 12;
 
-          // Survival color: majority rule, then dead wait tiebreak, then keep own color
+          // Survival color: majority rule, then dead wait tiebreak among the tied teams, then keep own color
           var c;
-          if (n1 > n2) {
-            c = 1;
-          } else if (n2 > n1) {
-            c = 2;
-          } else if (n1 > 0) {
-            var dw1 = 0, dw2 = 0;
+          var top = Math.max(n1, n2, n3);
+          if (top === 0) {
+            c = color[idx];
+          } else if ((n1 === top) + (n2 === top) + (n3 === top) === 1) {
+            c = (n1 === top) ? 1 : ((n2 === top) ? 2 : 3);
+          } else {
+            var dw = this._dwCounts;
+            dw[1] = dw[2] = dw[3] = dw[4] = 0;
             for (m = 0; m < 12; m++) {
               var dn = nbrTable[base + m];
               if (state[dn] >= 2) {
-                if (color[dn] === 1) {
-                  dw1++;
-                } else if (color[dn] === 2) {
-                  dw2++;
+                dw[color[dn]]++;
+              }
+            }
+            var best = -1, own = color[idx], nTeam = [0, n1, n2, n3];
+            c = own;
+            for (var t = 1; t <= 3; t++) {
+              if (nTeam[t] === top) {
+                if (dw[t] > best) {
+                  best = dw[t];
+                  c = t;
+                } else if (dw[t] === best) {
+                  c = own;
                 }
               }
             }
-            c = (dw1 > dw2) ? 1 : ((dw2 > dw1) ? 2 : color[idx]);
-          } else {
-            c = color[idx];
           }
 
           color[idx] = c;
@@ -2285,7 +2269,8 @@
               if (born[np & 0xF]) {
                 var b1 = (np >> 4) & 0xF;
                 var b2 = (np >> 8) & 0xF;
-                var bc = (b1 > b2) ? 1 : ((b2 > b1) ? 2 : 3);
+                var b3 = (np >> 12) & 0xF;
+                var bc = (b1 > b2 && b1 > b3) ? 1 : ((b2 > b1 && b2 > b3) ? 2 : ((b3 > b1 && b3 > b2) ? 3 : 4));
                 state[nIdx] = 1;
                 color[nIdx] = bc;
                 newLiveCells[newCount++] = nIdx;
@@ -2434,12 +2419,12 @@
 
 
       /**
-       * Add an alive cell with the given color (1, 2, 3) at location (x, y).
+       * Add an alive cell with the given color (1, 2, 3 for the teams, 4 for referees) at location (x, y).
        * A cell that is already alive keeps its color.
        * A dead wait cell comes alive.
        */
       addAliveCell : function(x, y, color) {
-        if ((color < 1) || (color > 3)) {
+        if ((color < 1) || (color > 4)) {
           throw "addAliveCell() called with invalid color "+color;
         }
         var idx = this.cellIndex(x, y);
