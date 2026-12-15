@@ -18,12 +18,8 @@
       'container-mode11',
       'container-mode20',
       'container-mode21',
-      'container-mode22',
-      'container-mode23',
       'container-mode30',
       'container-mode31',
-      'container-mode32',
-      'container-mode33',
       'container-mode40plus'
     ],
 
@@ -199,18 +195,13 @@
      */
     mode2029 : function(mode, countdownStart) {
 
-      // Handle special cases
+      // 20: league series up next, 21: Diamond Cup series up next
       var container;
-      if (mode==20) {
-        container = this.filterContainers('container-mode20');
-      } else if (mode==21) {
-        container = this.filterContainers('container-mode21');
-      } else if (mode==22) {
-        container = this.filterContainers('container-mode22');
-      } else if (mode==23) {
-        container = this.filterContainers('container-mode23');
+      if (mode==20 || mode==21) {
+        container = this.filterContainers('container-mode' + mode);
       } else {
         this.error(-1);
+        return;
       }
       this.updateSeasonHeader();
       this.updateCountdownClock(countdownStart);
@@ -223,18 +214,13 @@
      */
     mode3039 : function(mode) {
 
-      // Handle special cases
+      // 30: league series underway, 31: Diamond Cup series underway
       var container;
-      if (mode==30) {
-        container = this.filterContainers('container-mode30');
-      } else if (mode==31) {
-        container = this.filterContainers('container-mode31');
-      } else if (mode==32) {
-        container = this.filterContainers('container-mode32');
-      } else if (mode==33) {
-        container = this.filterContainers('container-mode33');
+      if (mode==30 || mode==31) {
+        container = this.filterContainers('container-mode' + mode);
       } else {
         this.error(-1);
+        return;
       }
       this.updateSeasonHeader();
       this.updateBracket();
@@ -321,13 +307,11 @@
       if (elem == null) {
         return;
       }
-      var activeSeries = {20: 'LDS', 30: 'LDS', 21: 'LCS', 31: 'LCS', 22: 'CSF', 32: 'CSF', 23: 'MCS', 33: 'MCS'}[this.mode];
+      var activeSeries = {20: 'LCS', 30: 'LCS', 21: 'MCS', 31: 'MCS'}[this.mode];
       var api = this.baseApiUrl;
-      // While a series waits to start, its first games name the teams of the semifinal and cup series
-      var endpoints = ['/seeds', '/teams', '/postseason'].concat(this.mode < 30 ? ['/currentGames'] : []);
-      Promise.all(endpoints.map(endpoint => fetch(api + endpoint).then(res => res.json())))
-      .then(([seeds, teams, postseason, upcoming]) => {
-        PostseasonBracket.draw(elem, seeds, teams, postseason, activeSeries, upcoming);
+      Promise.all(['/seeds', '/teams', '/postseason'].map(endpoint => fetch(api + endpoint).then(res => res.json())))
+      .then(([seeds, teams, postseason]) => {
+        PostseasonBracket.draw(elem, seeds, teams, postseason, activeSeries);
       })
       .catch(err => {
         console.log("Error while drawing the postseason bracket");
@@ -432,758 +416,74 @@
     },
 
     /**
-     * Utility method to populate a league div with results from the /currentGames API
+     * Lay games out in the page's three league columns (#league-N-container, #league-N-name), one card each.
      */
-    fillLeagueContainer : function(leagueContainerElem, leagueNameElem, leagueName, currGamesApiResult, templateId) {
-
-      leagueNameElem.innerHTML = leagueName;
-
-      // Create divs for all of the games in this league
-      for (let g in currGamesApiResult) {
-        var game = currGamesApiResult[g];
-        if (game.league==leagueName) {
-
-          // Create a clone of the template
-          var gametemplate = document.getElementById(templateId);
-          var cloneFragment = gametemplate.content.cloneNode(true);
-
-          // Add the game id to the template game id
-          if (game.hasOwnProperty('id')) {
-            cloneFragment.querySelector(".card").setAttribute("id", game.id);
-          } else {
-            console.log("Malformed season game data");
-            this.error(-1);
-          }
-
-          // Add the template game div to the page
-          leagueContainerElem.appendChild(cloneFragment);
+    fillColumns : function(games, templateId, opts) {
+      var cols = GameCard.columns(games, 3);
+      for (var i = 0; i < cols.length; i++) {
+        var container = document.getElementById('league-' + (i + 1) + '-container');
+        var name = document.getElementById('league-' + (i + 1) + '-name');
+        if (container == null || name == null) {
+          throw "Could not find the column for league " + (i + 1);
         }
+        name.innerHTML = cols[i].name;
+        cols[i].games.forEach(game => GameCard.add(container, templateId, game, opts));
       }
-
-      // Now populate each div
-      for (let g in currGamesApiResult) {
-        var game = currGamesApiResult[g];
-        if (game.league==leagueName) {
-
-          var elem = document.getElementById(game.id);
-          if (elem!=null) {
-
-            // Mode 10:
-
-            // Team name labels
-            if (game.hasOwnProperty('team1Name') && game.hasOwnProperty('team2Name')) {
-              var t1tags = elem.getElementsByClassName('team1name');
-              var t2tags = elem.getElementsByClassName('team2name');
-              var t;
-              for (t = 0; t < t1tags.length; t++) {
-                teamNameElem = t1tags[t];
-                teamNameElem.innerHTML = game.team1Name;
-              }
-              for (t = 0; t < t2tags.length; t++) {
-                teamNameElem = t2tags[t];
-                teamNameElem.innerHTML = game.team2Name;
-              }
-            }
-
-            // Team colors
-            if (game.hasOwnProperty('team1Color') && game.hasOwnProperty('team2Color')) {
-              var t1tags = elem.getElementsByClassName('team1color');
-              var t2tags = elem.getElementsByClassName('team2color');
-              var t;
-              for (t = 0; t < t1tags.length; t++) {
-                teamColorElem = t1tags[t];
-                teamColorElem.style.color = game.team1Color;
-              }
-              for (t = 0; t < t2tags.length; t++) {
-                teamColorElem = t2tags[t];
-                teamColorElem.style.color = game.team2Color;
-              }
-            }
-
-            // Assemble team W-L records
-            if (game.hasOwnProperty('team1WinLoss') && game.hasOwnProperty('team2WinLoss')) {
-              var wlstr1 = "(" + game.team1WinLoss[0] + "-" + game.team1WinLoss[1] + ")";
-              var wlstr2 = "(" + game.team2WinLoss[0] + "-" + game.team2WinLoss[1] + ")";
-              var t1tags = elem.getElementsByClassName('team1record');
-              var t2tags = elem.getElementsByClassName('team2record');
-              var t;
-              for (t = 0; t < t1tags.length; t++) {
-                teamWinLossElem = t1tags[t];
-                teamWinLossElem.innerHTML = wlstr1;
-              }
-              for (t = 0; t < t2tags.length; t++) {
-                teamWinLossElem = t2tags[t];
-                teamWinLossElem.innerHTML = wlstr2;
-              }
-            }
-
-            // Update map pattern name
-            if (game.hasOwnProperty('mapName')) {
-              var mapName = game.mapName;
-              var mapTags = elem.getElementsByClassName('map-name');
-              var mt;
-              for (mt = 0; mt < mapTags.length; mt++) {
-                mapNameElem = mapTags[mt];
-                mapNameElem.innerHTML = mapName;
-              }
-            }
-
-            // Update simulate game button link
-            if (game.hasOwnProperty('id')) {
-              var btnUrl = this.baseUIUrl + '/simulator/index.html?gameId=' + game.id;
-              var btnTags = elem.getElementsByClassName('simulate');
-              var bt;
-              for (bt = 0; bt < btnTags.length; bt++) {
-                btnNameElem = btnTags[bt];
-                btnNameElem.setAttribute('href', btnUrl);
-              }
-            }
-          } else {
-            console.log('Could not find element for game ' + game.id);
-          }
-        } // End if game in correct league
-      } // End populate each div
-    },
-
-
-    /**
-     * Use the golly API to get the current games for this regular season day,
-     * and populate the league divs with games.
-     */
-    populateSeasonGames : function(mode, container) {
-      // get the league names from the games
-      let url = this.baseApiUrl + '/currentGames';
-      fetch(url)
-      .then(res => res.json())
-      .then((currGamesApiResult) => {
-
-        this.loading(false);
-
-        // Assemble a sorted list of leagues
-        var leaguesSet = new Set();
-        for (let g in currGamesApiResult) {
-          leaguesSet.add(currGamesApiResult[g].league);
-        }
-        var leagues = Array.from(leaguesSet);
-        leagues.sort();
-
-        // Get references to league containers and name labels
-        var leagueContainers = Array();
-        var leagueNames = Array();
-        var iL;
-        for (iL = 0; iL < leagues.length; iL++) {
-          var iLp1 = iL + 1;
-
-          var containerId = "league-" + iLp1 + "-container";
-          var c = document.getElementById(containerId);
-          if (c == null) {
-            throw "Could not find " + containerId + " for current games";
-          }
-          leagueContainers.push(c);
-
-          var nameId = "league-" + iLp1 + "-name";
-          var n = document.getElementById(nameId);
-          if (n == null) {
-            throw "Could not find " + nameId + " for current games";
-          }
-          leagueNames.push(n);
-        }
-
-        // Loop over each league and populate its coresponding div with games
-        for (let i in leagues) {
-
-          // This is the container we will add each game to
-          var leagueContainerElem = leagueContainers[i];
-          var leagueNameElem = leagueNames[i];
-          var leagueName = leagues[i];
-
-          var templateId = (mode == 11) ? 'scheduled-game-template' : 'inprogress-game-template';
-          this.fillLeagueContainer(leagueContainerElem, leagueNameElem, leagueName, currGamesApiResult, templateId);
-
-        } // end for each league
-
-      })
-      .catch(err => {
-        console.log(err);
-        this.error(-1);
-      }); // end /currentGames api call
     },
 
     /**
-     * Populate the list of upcoming postseason games.
+     * Get the games underway (or up next) from the API /currentGames endpoint and hand them to fn.
      */
-    populatePostseasonWaiting : function(mode, container) {
-
-      // get the league names from the games
-      let url = this.baseApiUrl + '/currentGames';
-      fetch(url)
+    withCurrentGames : function(fn) {
+      fetch(this.baseApiUrl + '/currentGames')
       .then(res => res.json())
-      .then((currGamesApiResult) => {
-
+      .then((games) => {
         this.loading(false);
-
-        // Assemble a sorted list of leagues
-        var leaguesSet = new Set();
-        for (let iG in currGamesApiResult) {
-          var game = currGamesApiResult[iG];
-          if (game.hasOwnProperty('league')) {
-            var league = game.league;
-            leaguesSet.add(league);
-          }
-        }
-        var leagues = Array.from(leaguesSet);
-        leagues.sort();
-
-        if ((mode==20) || (mode==21)) {
-
-          /////////////////////////////////////////////
-          // Division Series and Championship Series
-          // Scheduled
-
-          // Get references to league containers and name labels
-          var leagueContainers = Array();
-          var leagueNames = Array();
-          var iL;
-          for (iL = 0; iL < leagues.length; iL++) {
-            var iLp1 = iL + 1;
-
-            var containerId = "league-" + iLp1 + "-container";
-            var c = document.getElementById(containerId);
-            if (c == null) {
-              throw "Could not find " + containerId + " for current games";
-            }
-            leagueContainers.push(c);
-
-            var nameId = "league-" + iLp1 + "-name";
-            var n = document.getElementById(nameId);
-            if (n == null) {
-              throw "Could not find " + nameId + " for current games";
-            }
-            leagueNames.push(n);
-          }
-
-          // Loop over each league and populate its coresponding div with games
-          for (let i in leagues) {
-
-            var leagueContainerElem = leagueContainers[i];
-            var leagueNameElem = leagueNames[i];
-
-            leagueNameElem.innerHTML = leagues[i];
-
-            // Create divs for all of the games in this league
-            for (let g in currGamesApiResult) {
-              var game = currGamesApiResult[g];
-              if (!game.hasOwnProperty('league') || !game.hasOwnProperty('id')) {
-                throw "Missing required keys (league, id) from result from /currentGames API";
-              }
-              if (game.league==leagues[i]) {
-                // Create a clone of the postgame template
-                var postTemplate = document.getElementById('scheduled-postgame-template');
-                var cloneFragment = postTemplate.content.cloneNode(true);
-
-                // Add the game id to the template game id
-                cloneFragment.querySelector(".card").setAttribute("id", game.id);
-
-                // Add the template game div to the league container
-                leagueContainerElem.appendChild(cloneFragment);
-              }
-            } // end loop creating divs for each game in league
-
-            // Now populate each div
-            for (let g in currGamesApiResult) {
-
-              var game = currGamesApiResult[g];
-              if (game.league==leagues[i]) {
-                var t1tags, t2tags, t, elem;
-                var elem = document.getElementById(game.id);
-                if (elem!=null) {
-
-                  // Team names and records
-                  if (game.hasOwnProperty('team1Name') && game.hasOwnProperty('team2Name')) {
-
-                    // Team name labels
-                    t1tags = elem.getElementsByClassName('team1name');
-                    t2tags = elem.getElementsByClassName('team2name');
-                    for (var t = 0; t < t1tags.length; t++) {
-                      teamNameElem = t1tags[t];
-                      teamNameElem.innerHTML = game.team1Name;
-                    }
-                    for (var t = 0; t < t2tags.length; t++) {
-                      teamNameElem = t2tags[t];
-                      teamNameElem.innerHTML = game.team2Name;
-                    }
-
-                    var t1tags, t2tags;
-                    t1tags = elem.getElementsByClassName('team1seed');
-                    t2tags = elem.getElementsByClassName('team2seed');
-
-                    // Originally, we had seed, but that requires an extra API call
-                    // Then we tried postseason win/loss, but that was too confusing
-                    // Then we tried season win/loss and had errrors.
-                    // So just forget it.
-                    // TODO: Put seed number instead
-                    for (var t = 0; t < t1tags.length; t++) {
-                      t1tags[t].remove();
-                    }
-                    for (var t = 0; t < t2tags.length; t++) {
-                      t2tags[t].remove();
-                    }
-
-                  } // end team names/records
-
-                  // Game description
-                  if (game.hasOwnProperty('description')) {
-                    descrElems = elem.getElementsByClassName('postseason-game-description');
-                    for (let d in descrElems) {
-                      descrElems[d].innerHTML = game.description.replace(", ", "<br>");
-                    }
-                  }
-
-                  // Update map pattern name
-                  if (game.hasOwnProperty('mapName')) {
-                    var mapName = game.mapName;
-                    var mapTags = elem.getElementsByClassName('map-name');
-                    for (let mt in mapTags) {
-                      mapTags[mt].innerHTML = mapName;
-                    }
-                  }
-
-
-                  // Team colors
-                  if (game.hasOwnProperty('team1Color') && game.hasOwnProperty('team2Color')) {
-                    t1tags = elem.getElementsByClassName('team1color');
-                    t2tags = elem.getElementsByClassName('team2color');
-
-                    var iT;
-                    for (iT = 0; iT < t1tags.length; iT++) {
-                      var teamColorElem = t1tags[iT];
-                      teamColorElem.style.color = game.team1Color;
-                    }
-                    for (iT = 0; iT < t2tags.length; iT++) {
-                      var teamColorElem = t2tags[iT];
-                      teamColorElem.style.color = game.team2Color;
-                    }
-
-                  }
-
-                } else {
-                  throw "Could not find page element for game id " + game.id;
-                } // end if found game id elem
-              } // end if correct league
-            } // end loops updating divs for each game in the league
-          } // end for each league
-
-        } else if ((mode==22) || (mode==23)) {
-
-          ////////////////////////////
-          // Cup semifinal and cup series
-          // Scheduled
-
-          // CSF and MCS have no league, single-column
-          var leagueContainerElem = document.getElementById((mode==22 ? 'csf' : 'mcs') + '-league-waiting-container');
-          for (let g in currGamesApiResult) {
-            var game = currGamesApiResult[g];
-            if (!game.hasOwnProperty('id')) {
-              throw "Missing required key (id) from result from /currentGames API";
-            }
-
-            // Create a clone of the template
-            var postTemplate = document.getElementById('scheduled-postgame-template');
-            var cloneFragment = postTemplate.content.cloneNode(true);
-
-            // Add the game id to the template game id
-            if (game.hasOwnProperty('id')) {
-              cloneFragment.querySelector(".card").setAttribute("id", game.id);
-            }
-
-            // Add the template game div to the page
-            leagueContainerElem.appendChild(cloneFragment);
-
-          } // end loop creating divs for each game in league
-
-          // Now populate the div
-          for (let g in currGamesApiResult) {
-            var game = currGamesApiResult[g];
-
-
-            var t1tags, t2tags, t, elem;
-            var elem = document.getElementById(game.id);
-            if (elem != null) { 
-
-              // Team names and records
-              if (game.hasOwnProperty('team1Name') && game.hasOwnProperty('team2Name')) {
-
-                // Team name labels
-                t1tags = elem.getElementsByClassName('team1name');
-                t2tags = elem.getElementsByClassName('team2name');
-                for (let t in t1tags) {
-                  teamNameElem = t1tags[t];
-                  teamNameElem.innerHTML = game.team1Name;
-                }
-                for (let t in t2tags) {
-                  teamNameElem = t2tags[t];
-                  teamNameElem.innerHTML = game.team2Name;
-                }
-
-                var t1tags, t2tags;
-                t1tags = elem.getElementsByClassName('team1seed');
-                t2tags = elem.getElementsByClassName('team2seed');
-
-                // Originally, we had seed, but that requires an extra API call
-                // Then we tried postseason win/loss, but that was too confusing
-                // Then we tried season win/loss and had errrors.
-                // So just forget it.
-                // TODO: Put seed number instead
-                for (var t = 0; t < t1tags.length; t++) {
-                  t1tags[t].remove();
-                }
-                for (var t = 0; t < t2tags.length; t++) {
-                  t2tags[t].remove();
-                }
-
-              } // end team names/records
-
-              // Game description
-              if (game.hasOwnProperty('description')) {
-                descrElems = elem.getElementsByClassName('postseason-game-description');
-                for (let d in descrElems) {
-                  descrElems[d].innerHTML = game.description.replace(", ", "<br>");
-                }
-              }
-
-              // Update map pattern name
-              if (game.hasOwnProperty('mapName')) {
-                var mapName = game.mapName;
-                var mapTags = elem.getElementsByClassName('map-name');
-                for (let mt in mapTags) {
-                  mapTags[mt].innerHTML = mapName;
-                }
-              }
-
-              // Team colors
-              if (game.hasOwnProperty('team1Color') && game.hasOwnProperty('team2Color')) {
-                t1tags = elem.getElementsByClassName('team1color');
-                t2tags = elem.getElementsByClassName('team2color');
-                for (t = 0; t < t1tags.length; t++) {
-                  teamColorElem = t1tags[t];
-                  teamColorElem.style.color = game.team1Color;
-                }
-                for (t = 0; t < t2tags.length; t++) {
-                  teamColorElem = t2tags[t];
-                  teamColorElem.style.color = game.team2Color;
-                }
-              }
-
-            } else {
-              throw "Could not find page element for game id " + game.id;
-            } // end if found game id elem
-          } // end loops updating divs for each game
-        } // end if mode 20/21/22/23
-      })
-      .catch(err => {
-        console.log(err);
-        this.error(-1);
-      }); // end API /currentGames
-    },
-
-    /**
-     * Populate the list of ongoing postseason games.
-     */
-    populatePostseasonOngoing : function(mode, container) {
-
-      // get the league names from the games
-      let url = this.baseApiUrl + '/currentGames';
-
-      fetch(url)
-      .then(res => res.json())
-      .then((currGamesApiResult) => {
-
-        this.loading(false);
-
-        // Assemble a sorted list of leagues
-        var leaguesSet = new Set();
-        for (let iG in currGamesApiResult) {
-          var game = currGamesApiResult[iG];
-          if (game.hasOwnProperty('league')) {
-            var league = game.league;
-            leaguesSet.add(league);
-          }
-        }
-        var leagues = Array.from(leaguesSet);
-        leagues.sort();
-
-        if ((mode==30) || (mode==31)) {
-
-          /////////////////////////////////////////////
-          // Division Series and Championship Series
-          // In progress
-
-          // Get references to league containers and name labels
-          var leagueContainers = Array();
-          var leagueNames = Array();
-          var iL;
-          for (iL = 0; iL < leagues.length; iL++) {
-            var iLp1 = iL + 1;
-
-            var containerId = "league-" + iLp1 + "-container";
-            var c = document.getElementById(containerId);
-            if (c == null) {
-              throw "Could not find " + containerId + " for current games";
-            }
-            leagueContainers.push(c);
-
-            var nameId = "league-" + iLp1 + "-name";
-            var n = document.getElementById(nameId);
-            if (n == null) {
-              throw "Could not find " + nameId + " for current games";
-            }
-            leagueNames.push(n);
-          }
-
-          // Loop over each league and populate its coresponding div with games
-          for (let i in leagues) {
-
-            var leagueContainerElem = leagueContainers[i];
-            var leagueNameElem = leagueNames[i];
-
-            leagueNameElem.innerHTML = leagues[i];
-
-            // Create divs for all of the games in this league
-            for (let g in currGamesApiResult) {
-              var game = currGamesApiResult[g];
-              if (!game.hasOwnProperty('league') || !game.hasOwnProperty('id')) {
-                throw "Missing required keys (league, id) from result from /currentGames API";
-              }
-              if (game.league==leagues[i]) {
-                // Create a clone of the postgame template
-                var postTemplate = document.getElementById('inprogress-postgame-template');
-                var cloneFragment = postTemplate.content.cloneNode(true);
-
-                // Add the game id to the template game id
-                cloneFragment.querySelector(".card").setAttribute("id", game.id);
-
-                // Add the template game div to the league container
-                leagueContainerElem.appendChild(cloneFragment);
-              }
-            } // end loop creating divs for each game in league
-
-            // Now populate each div
-            for (let g in currGamesApiResult) {
-              var game = currGamesApiResult[g];
-              if (game.league==leagues[i]) {
-                var t1tags, t2tags, t, elem;
-                elem = document.getElementById(game.id);
-                if (elem!=null) {
-
-                  // Team names and records
-                  if (game.hasOwnProperty('team1Name') && game.hasOwnProperty('team2Name')) {
-
-                    // Team name labels
-                    t1tags = elem.getElementsByClassName('team1name');
-                    t2tags = elem.getElementsByClassName('team2name');
-                    for (let t in t1tags) {
-                      t1tags[t].innerHTML = game.team1Name;
-                    }
-                    for (let t in t2tags) {
-                      t2tags[t].innerHTML = game.team2Name;
-                    }
-
-                    // Series W-L
-                    var t1tags, t2tags;
-                    t1tags = elem.getElementsByClassName('team1seed');
-                    t2tags = elem.getElementsByClassName('team2seed');
-
-                    var wl, t1wl, t2wl;
-                    wl = game['team1SeriesWinLoss'];
-                    t1wl = wl[0] + '-' + wl[1];
-                    wl = game['team2SeriesWinLoss'];
-                    t2wl = wl[0] + '-' + wl[1];
-
-                    for (let t in t1tags) {
-                      t1tags[t].innerHTML = "(" + t1wl + ")";
-                    }
-                    for (let t in t2tags) {
-                      t2tags[t].innerHTML = "(" + t2wl + ")";
-                    }
-
-                  } // end team names/records
-
-                  // Game description
-                  if (game.hasOwnProperty('description')) {
-                    descrElems = elem.getElementsByClassName('postseason-game-description');
-                    var d;
-                    for (d = 0; d < descrElems.length; d++) {
-                      descrElems[d].innerHTML = game.description.replace(", ", "<br>");
-                    }
-                  }
-
-                  // Update map name
-                  if (game.hasOwnProperty('mapName')) {
-                    var mapName = game.mapName;
-                    var mapTags = elem.getElementsByClassName('map-name');
-                    var mt;
-                    for (mt = 0; mt < mapTags.length; mt++) {
-                      mapTags[mt].innerHTML = mapName;
-                    }
-                  }
-
-                  // Team colors
-                  if (game.hasOwnProperty('team1Color') && game.hasOwnProperty('team2Color')) {
-                    t1tags = elem.getElementsByClassName('team1color');
-                    t2tags = elem.getElementsByClassName('team2color');
-                    for (t = 0; t < t1tags.length; t++) {
-                      var teamColorElem = t1tags[t];
-                      teamColorElem.style.color = game.team1Color;
-                    }
-                    for (t = 0; t < t2tags.length; t++) {
-                      var teamColorElem = t2tags[t];
-                      teamColorElem.style.color = game.team2Color;
-                    }
-                  }
-
-                  // Update simulate game button link
-                  if (game.hasOwnProperty('id')) {
-                    var btnUrl = this.baseUIUrl + '/simulator/index.html?gameId=' + game.id;
-                    var btnTags = elem.getElementsByClassName('simulate');
-                    var bt;
-                    for (bt = 0; bt < btnTags.length; bt++) {
-                      btnNameElem = btnTags[bt];
-                      btnNameElem.setAttribute('href', btnUrl);
-                    }
-                  }
-
-                } else {
-                  throw "Could not find page element for game id " + game.id;
-                } // end if found game id elem
-              } // end if correct league
-            } // end loops updating divs for each game in the league
-          } // end for each league
-
-        } else if ((mode==32) || (mode==33)) {
-
-          ////////////////////////////
-          // Cup semifinal and cup series
-          // In progress
-
-          // CSF and MCS have no league, single-column
-          var leagueContainerElem = document.getElementById((mode==32 ? 'csf' : 'mcs') + '-league-ongoing-container');
-          var g;
-          for (g = 0; g < currGamesApiResult.length; g++) {
-            var game = currGamesApiResult[g];
-
-            // Create a clone of the template
-            var postTemplate = document.getElementById('inprogress-postgame-template');
-            var cloneFragment = postTemplate.content.cloneNode(true);
-
-            // Add the game id to the template game id
-            if (game.hasOwnProperty('id')) {
-              cloneFragment.querySelector(".card").setAttribute("id", game.id);
-            }
-
-            // Add the template game div to the league container
-            leagueContainerElem.appendChild(cloneFragment);
-          }
-
-          // Now populate the div
-          for (g = 0; g < currGamesApiResult.length; g++) {
-            var game;
-            var t1tags, t2tags, t, elem;
-
-            game = currGamesApiResult[g];
-            elem = document.getElementById(game.id);
-
-            // Team names and records
-            if (game.hasOwnProperty('team1Name') && game.hasOwnProperty('team2Name')) {
-
-              // Team name labels
-              t1tags = elem.getElementsByClassName('team1name');
-              t2tags = elem.getElementsByClassName('team2name');
-              for (t = 0; t < t1tags.length; t++) {
-                teamNameElem = t1tags[t];
-                teamNameElem.innerHTML = game.team1Name;
-              }
-              for (t = 0; t < t2tags.length; t++) {
-                teamNameElem = t2tags[t];
-                teamNameElem.innerHTML = game.team2Name;
-              }
-
-              // Series W-L
-              var t1tags, t2tags;
-              t1tags = elem.getElementsByClassName('team1seed');
-              t2tags = elem.getElementsByClassName('team2seed');
-
-              var wl, t1wl, t2wl;
-              wl = game['team1SeriesWinLoss'];
-              t1wl = wl[0] + '-' + wl[1];
-              wl = game['team2SeriesWinLoss'];
-              t2wl = wl[0] + '-' + wl[1];
-
-              for (t = 0; t < t1tags.length; t++) {
-                t1tags[t].innerHTML = "(" + t1wl + ")";
-              }
-              for (t = 0; t < t2tags.length; t++) {
-                t2tags[t].innerHTML = "(" + t2wl + ")";
-              }
-
-            } // end team names/records
-
-            // Game description
-            if (game.hasOwnProperty('description')) {
-              descTags = elem.getElementsByClassName('postseason-game-description');
-              var j;
-              for (j = 0; j < descTags.length; j++) {
-                descElem = descTags[j];
-                descElem.innerHTML = game.description.replace(", ", "<br>");
-              }
-            }
-
-            // Update map pattern name
-            if (game.hasOwnProperty('mapName')) {
-              var mapName = game.mapName;
-              var mapTags = elem.getElementsByClassName('map-name');
-              var mt;
-              for (mt = 0; mt < mapTags.length; mt++) {
-                mapNameElem = mapTags[mt];
-                mapNameElem.innerHTML = mapName;
-              }
-            }
-
-
-            // Team colors
-            if (game.hasOwnProperty('team1Color') && game.hasOwnProperty('team2Color')) {
-              t1tags = elem.getElementsByClassName('team1color');
-              t2tags = elem.getElementsByClassName('team2color');
-              for (t = 0; t < t1tags.length; t++) {
-                teamColorElem = t1tags[t];
-                teamColorElem.style.color = game.team1Color;
-              }
-              for (t = 0; t < t2tags.length; t++) {
-                teamColorElem = t2tags[t];
-                teamColorElem.style.color = game.team2Color;
-              }
-            }
-
-            // Update simulate game button link
-            if (game.hasOwnProperty('id')) {
-              var btnUrl = this.baseUIUrl + '/simulator/index.html?gameId=' + game.id;
-              var btnTags = elem.getElementsByClassName('simulate');
-              var bt;
-              for (bt = 0; bt < btnTags.length; bt++) {
-                btnNameElem = btnTags[bt];
-                btnNameElem.setAttribute('href', btnUrl);
-              }
-            }
-          } // end loop populating divs for each game
-
-        } // end if mode 33
-
+        fn(games);
       })
       .catch(err => {
         console.log("Encountered an error in the /currentGames API call");
         console.log(err);
         this.error(-1);
-      }); // end /currentGames api call
+      });
+    },
 
+    /**
+     * Regular season: today's games, three teams per card, in the three league columns.
+     */
+    populateSeasonGames : function(mode, container) {
+      var templateId = (mode == 11) ? 'scheduled-game-template' : 'inprogress-game-template';
+      this.withCurrentGames(games => this.fillColumns(games, templateId, {baseUIUrl: this.baseUIUrl}));
+    },
+
+    /**
+     * Postseason, waiting: the first game of each league series (mode 20) or of the Diamond Cup series (mode 21).
+     */
+    populatePostseasonWaiting : function(mode, container) {
+      this.withCurrentGames(games => {
+        if (mode == 20) {
+          this.fillColumns(games, 'scheduled-postgame-template', {});
+        } else {
+          var cup = document.getElementById('mcs-league-waiting-container');
+          games.forEach(game => GameCard.add(cup, 'scheduled-postgame-template', game, {}));
+        }
+      });
+    },
+
+    /**
+     * Postseason, underway: today's league series games (mode 30) or Diamond Cup series game (mode 31),
+     * with each team's series record.
+     */
+    populatePostseasonOngoing : function(mode, container) {
+      var opts = {series: true, baseUIUrl: this.baseUIUrl};
+      this.withCurrentGames(games => {
+        if (mode == 30) {
+          this.fillColumns(games, 'inprogress-postgame-template', opts);
+        } else {
+          var cup = document.getElementById('mcs-league-ongoing-container');
+          games.forEach(game => GameCard.add(cup, 'inprogress-postgame-template', game, opts));
+        }
+      });
     },
 
     /**

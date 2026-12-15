@@ -1,229 +1,171 @@
 /*
- * 12-team postseason bracket for three leagues: in each league the division series (seed 1 vs 4, seed 2 vs 3)
- * and the championship series; then the two pennant winners behind the one with the best record play the cup
- * semifinal, and its winner meets that pennant winner in the cup series.
- * Series wins come from the API's /postseason response, which holds only games that have aired; the games of the
- * series up next (API /currentGames) name the semifinal and cup series teams before their first game airs.
+ * Radial tree bracket: the nine division winners on the outer ring, each league's champion on the inner ring, and
+ * the Diamond Cup champion in the center. Each league championship series (LCS) and the Diamond Cup series (MCS)
+ * is three teams per game, first to 3 wins; the winner's path is drawn thick in its team color.
+ * Series wins come from the API's /postseason response, which holds only games that have aired.
  */
 var PostseasonBracket = (function () {
 
-  var ROUNDS = [
-    {series: 'LDS', name: 'Division Series', length: 'Best of 5'},
-    {series: 'LCS', name: 'Championship Series', length: 'Best of 7'},
-    {series: 'CSF', name: 'Cup Semifinal', length: 'Best of 5'},
-    {series: 'MCS', name: 'Diamond Cup', length: 'Best of 7'}
-  ];
-  var WINS_NEEDED = {LDS: 3, LCS: 4, CSF: 3, MCS: 4};
-  var SVG_NS = 'http://www.w3.org/2000/svg';
+  var WINS_NEEDED = 3;
+  var NTEAMS = 3;
+  var NODE = '#1f2228', MUTED = '#4a515e', EDGE = '#3c424d';
+  var RL = 112, RT = 208, R = [46, 28, 26];  // inner and outer ring radii, node radii from the center out
 
-  function el(tag, cls, text) {
-    var e = document.createElement(tag);
-    if (cls) { e.className = cls; }
-    if (text != null) { e.textContent = text; }
-    return e;
+  // City names of the Great Basin Union; a team name is split into city and nickname for its two label lines
+  var CITIES = ['Battle Mountain', 'Blue Diamond', 'Boulder City', 'Carlin', 'Carson City', 'Crystal Bay', 'Ely',
+    'Enterprise', 'Fallon', 'Gardnerville', 'Indian Springs', 'Laughlin', 'Lovelock', 'Nellis', 'Owyhee', 'Pahrump',
+    'Primm', 'Reno', 'Silver Springs', 'Sparks', 'Spring Valley', 'Stateline', 'Sun Valley', 'Tonopah', 'Wells',
+    'West Wendover', 'Winnemucca'];
+
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function n1(v) { return v.toFixed(1); }
+
+  function polar(r, a) {
+    var t = a * Math.PI / 180;
+    return [r * Math.sin(t), -r * Math.cos(t)];
+  }
+
+  function splitName(name) {
+    var city = CITIES.filter(c => name.indexOf(c + ' ') === 0)[0];
+    if (!city) {
+      // Unknown city: break at the space that leaves the longest line shortest
+      var words = name.split(' '), best = 1, bestLen = Infinity;
+      for (var i = 1; i < words.length; i++) {
+        var len = Math.max(words.slice(0, i).join(' ').length, words.slice(i).join(' ').length);
+        if (len < bestLen) { best = i; bestLen = len; }
+      }
+      city = words.slice(0, best).join(' ');
+    }
+    return [city, name.slice(city.length + 1)];
   }
 
   // series -> team name -> wins, for every team that has played in the series
   function seriesWins(postseason) {
     var wins = {};
-    Object.keys(postseason).forEach(function (series) {
+    Object.keys(postseason).forEach(series => {
       wins[series] = {};
-      postseason[series].forEach(function (day) {
-        day.forEach(function (g) {
-          [g.team1Name, g.team2Name].forEach(function (n) {
-            if (!(n in wins[series])) { wins[series][n] = 0; }
-          });
-          wins[series][g.team1Score > g.team2Score ? g.team1Name : g.team2Name] += 1;
-        });
-      });
+      postseason[series].forEach(day => day.forEach(g => {
+        var best = null;
+        for (var k = 1; k <= NTEAMS; k++) {
+          var n = g['team' + k + 'Name'];
+          if (!n) { continue; }
+          if (!(n in wins[series])) { wins[series][n] = 0; }
+          if (best === null || g['team' + k + 'Score'] > g['team' + best + 'Score']) { best = k; }
+        }
+        wins[series][g['team' + best + 'Name']] += 1;
+      }));
     });
     return wins;
   }
 
-  // The two teams of a series without a league, from its first aired game, or from the upcoming games of the
-  // series up next; null while neither names them
-  function seriesTeams(series, postseason, ctx) {
-    var days = postseason[series] || [];
-    var game = days.length ? days[0][0] : (series === ctx.activeSeries && ctx.upcoming.length ? ctx.upcoming[0] : null);
-    return game ? [game.team1Name, game.team2Name] : null;
+  function winnerOf(names, wins) {
+    return names.filter(n => wins[n] === WINS_NEEDED)[0] || null;
   }
 
-  function matchup(series, teams, placeholders, wins) {
-    var played = wins[series] || {};
-    var winner = null;
-    teams.forEach(function (n) {
-      if (n && played[n] === WINS_NEEDED[series]) { winner = n; }
-    });
-    return {series: series, teams: teams, placeholders: placeholders, winner: winner};
+  function icon(t, cx, cy, size) {
+    if (!t.d) { return ''; }
+    return '<path d="' + t.d + '" fill="' + t.color + '" transform="translate(' + n1(cx - size / 2) + ' ' +
+      n1(cy - size / 2) + ') scale(' + (size / 512).toFixed(4) + ')"/>';
   }
 
-  function matchupBox(m, ctx, label) {
-    var box = el('div', 'bracket-matchup');
-    if (label) {
-      box.appendChild(el('div', 'bracket-matchup-label', label));
+  function node(p, r, t, title) {
+    if (!t) {
+      return '<circle cx="' + n1(p[0]) + '" cy="' + n1(p[1]) + '" r="' + r + '" fill="' + NODE + '" stroke="' + MUTED +
+        '" stroke-width="1.5" stroke-dasharray="4 4"/>';
     }
-    if (m.series === ctx.activeSeries && !m.winner && m.teams[0] && m.teams[1]) {
-      box.classList.add('bracket-matchup-active');
-    }
-    var played = ctx.wins[m.series] || {};
-    m.teams.forEach(function (name, i) {
-      var slot = el('div', 'bracket-slot');
-      if (!name) {
-        slot.classList.add('bracket-slot-empty');
-        slot.appendChild(el('span', 'bracket-placeholder', m.placeholders[i]));
-        box.appendChild(slot);
-        return;
-      }
-      var team = ctx.teams[name] || {};
-      var seed = ctx.seeds[name];
-      slot.appendChild(el('span', 'bracket-seed', '#' + seed.number));
-      var icon = el('span', 'bracket-icon');
-      if (team.teamAbbr) {
-        var url = 'url(../img/' + team.teamAbbr.toLowerCase() + '.svg)';
-        icon.style.webkitMaskImage = url;
-        icon.style.maskImage = url;
-        icon.style.backgroundColor = team.teamColor;
-      }
-      slot.appendChild(icon);
-      var label = el('span', 'bracket-name', name);
-      label.style.color = team.teamColor;
-      slot.appendChild(label);
-      slot.appendChild(el('span', 'bracket-wins', name in played ? played[name] : ''));
-      slot.title = name + ', seed #' + seed.number + ', ' + seed.record[0] + '-' + seed.record[1];
-      if (m.winner) {
-        slot.classList.add(m.winner === name ? 'bracket-slot-won' : 'bracket-slot-lost');
-      }
-      box.appendChild(slot);
-    });
-    return box;
+    return '<g><title>' + esc(title) + '</title><circle cx="' + n1(p[0]) + '" cy="' + n1(p[1]) + '" r="' + r +
+      '" fill="' + NODE + '" stroke="' + t.color + '" stroke-width="2.5"/>' + icon(t, p[0], p[1], r * 1.2) + '</g>';
   }
 
-  function place(elem, column, row) {
-    elem.style.gridColumn = column;
-    elem.style.gridRow = row;
-    return elem;
+  function edge(p, q, t) {
+    return '<line x1="' + n1(p[0]) + '" y1="' + n1(p[1]) + '" x2="' + n1(q[0]) + '" y2="' + n1(q[1]) + '" stroke="' +
+      (t ? t.color : EDGE) + '" stroke-width="' + (t ? 5 : 1.5) + '" stroke-linecap="round"/>';
   }
 
-  // Elbow lines from the right edge of each feeding matchup to the slot it fills
-  function drawLines(grid, path, links) {
-    var g = grid.getBoundingClientRect();
-    var svg = path.parentNode;
-    svg.setAttribute('width', g.width);
-    svg.setAttribute('height', g.height);
-    var d = '';
-    links.forEach(function (link) {
-      var a = link.from.getBoundingClientRect();
-      var b = link.to.getElementsByClassName('bracket-slot')[link.slot].getBoundingClientRect();
-      var x1 = a.right - g.left, y1 = Math.round(a.top + a.height / 2 - g.top) + 0.5;
-      var x2 = b.left - g.left, y2 = Math.round(b.top + b.height / 2 - g.top) + 0.5;
-      var xm = Math.round((x1 + x2) / 2) + 0.5;
-      d += 'M' + x1 + ' ' + y1 + 'H' + xm + 'V' + y2 + 'H' + x2;
+  // Text lines beside a point, anchored by which side of the wheel the point is on
+  function textBlock(p, a, lines) {
+    var s = Math.sin(a * Math.PI / 180), c = Math.cos(a * Math.PI / 180), lh = 15;
+    var anchor = s > 0.35 ? 'start' : s < -0.35 ? 'end' : 'middle';
+    var h = lh * lines.length;
+    var top = c > 0.35 ? p[1] - h + 4 : c < -0.35 ? p[1] + 11 : p[1] - h / 2 + 11;
+    return lines.map((ln, i) => '<text x="' + n1(p[0]) + '" y="' + n1(top + i * lh) + '" text-anchor="' + anchor +
+      '" class="bracket-' + ln.cls + '">' + esc(ln.text) + '</text>').join('');
+  }
+
+  function plural(n) { return n + (n === 1 ? ' win' : ' wins'); }
+
+  function svg(leagues, seeds, info, wins) {
+    var edges = '', nodes = '', labels = '';
+    var lcs = wins.LCS || {}, mcs = wins.MCS || {};
+    var champs = leagues.map(league => winnerOf(seeds[league].map(t => t.teamName), lcs));
+    var cup = winnerOf(champs.filter(c => c), mcs);
+
+    leagues.forEach((league, i) => {
+      var al = i * 120, pl = polar(RL, al), lw = champs[i];
+      edges += edge([0, 0], pl, cup && cup === lw ? info[lw] : null);
+      seeds[league].forEach((seed, j) => {
+        var name = seed.teamName, t = info[name] || {color: MUTED};
+        var a = al + (j - 1) * 40, pt = polar(RT, a);
+        edges += edge(pl, pt, lw === name ? t : null);
+        var rec = seed.teamWinLoss ? ' (' + seed.teamWinLoss[0] + '-' + seed.teamWinLoss[1] + ')' : '';
+        nodes += node(pt, R[2], t, name + ', ' + (t.division || league) + ' winner' + rec);
+        var parts = splitName(name);
+        var lines = [{text: parts[0], cls: 'city'}, {text: parts[1], cls: 'nick'}];
+        if (name in lcs && !lw) {
+          lines.push({text: plural(lcs[name]), cls: 'wins'});
+        }
+        if (j === 1) {
+          var header = {text: league.toUpperCase(), cls: 'league'};
+          if (Math.cos(a * Math.PI / 180) > 0.35) {
+            lines.unshift(header, {text: '', cls: 'gap'});
+          } else {
+            lines.push({text: '', cls: 'gap'}, header);
+          }
+        }
+        labels += textBlock(polar(RT + R[2] + 10, a), a, lines);
+      });
+      var title = lw ? league + ': ' + lw + ' won the league series' +
+        (lw in mcs ? ', ' + plural(mcs[lw]) + ' in the Diamond Cup series' : '') : '';
+      nodes += node(pl, R[1], lw ? info[lw] : null, title);
     });
-    path.setAttribute('d', d);
+    nodes += node([0, 0], R[0], cup ? info[cup] : null, cup ? cup + ' won the Diamond Cup' : '');
+    return '<svg viewBox="-380 -340 760 680" role="img" aria-label="Postseason bracket">' + edges + nodes + labels +
+      '</svg>';
+  }
+
+  // Path data of a team icon: each icon file is one path in a 512 by 512 box
+  function iconPath(abbr) {
+    return fetch('../img/' + abbr.toLowerCase() + '.svg')
+      .then(res => res.text())
+      .then(text => {
+        var path = new DOMParser().parseFromString(text, 'image/svg+xml').querySelector('path');
+        return path ? path.getAttribute('d') : null;
+      })
+      .catch(() => null);
   }
 
   /**
    * Draw the bracket into elem.
-   * seeds: API /seeds ({league: [{teamName, teamWinLoss}, ...]} in seed order)
-   * teams: API /teams ([{teamName, teamAbbr, teamColor, ...}])
-   * postseason: API /postseason ({series: [[game, ...], ...]})
-   * activeSeries: the series underway or up next ('LDS', 'LCS', 'CSF' or 'MCS'), outlined in the bracket
-   * upcoming: API /currentGames while a series waits to start (optional)
+   * seeds: API /seeds ({league: [{teamName, teamWinLoss}, ...]}, the league's three division winners)
+   * teams: API /teams ([{teamName, teamAbbr, teamColor, division, ...}])
+   * postseason: API /postseason ({LCS: [[game, ...], ...], MCS: [[game], ...]})
    */
-  function draw(elem, seeds, teams, postseason, activeSeries, upcoming) {
+  function draw(elem, seeds, teams, postseason) {
     var leagues = Object.keys(seeds).sort();
     if (leagues.length !== 3) {
       return;
     }
-    var ctx = {activeSeries: activeSeries, upcoming: upcoming || [], wins: seriesWins(postseason), teams: {}, seeds: {}};
-    teams.forEach(function (t) { ctx.teams[t.teamName] = t; });
-    leagues.forEach(function (league) {
-      seeds[league].forEach(function (t, i) {
-        ctx.seeds[t.teamName] = {number: i + 1, record: t.teamWinLoss};
-      });
+    var info = {};
+    teams.forEach(t => { info[t.teamName] = {color: t.teamColor, abbr: t.teamAbbr, division: t.division}; });
+    var names = [].concat.apply([], leagues.map(l => seeds[l].map(t => t.teamName))).filter(n => info[n]);
+    Promise.all(names.map(n => iconPath(info[n].abbr))).then(paths => {
+      names.forEach((n, i) => { info[n].d = paths[i]; });
+      elem.innerHTML = '<h2 class="bracket-heading text-center">Postseason Bracket</h2>' +
+        '<div class="bracket-tree">' + svg(leagues, seeds, info, seriesWins(postseason)) + '</div>';
     });
-
-    elem.textContent = '';
-    elem.appendChild(el('h2', 'bracket-heading text-center', 'Postseason Bracket'));
-    var scroll = el('div', 'bracket-scroll');
-    var grid = el('div', 'bracket');
-    scroll.appendChild(grid);
-    elem.appendChild(scroll);
-
-    var svg = document.createElementNS(SVG_NS, 'svg');
-    svg.setAttribute('class', 'bracket-lines');
-    var path = document.createElementNS(SVG_NS, 'path');
-    svg.appendChild(path);
-    grid.appendChild(svg);
-
-    ROUNDS.forEach(function (r, i) {
-      var head = el('div', 'bracket-round');
-      head.appendChild(el('div', 'bracket-round-name', r.name));
-      head.appendChild(el('div', 'bracket-round-length', r.length));
-      grid.appendChild(place(head, i + 1, 1));
-    });
-
-    // Rows: 1 round names; per league a name row and two rows, one per division series
-    var links = [];
-    var champions = {};
-    var lcsBoxes = {};
-    leagues.forEach(function (league, iL) {
-      var row = 2 + 3 * iL;
-      var s = seeds[league].map(function (t) { return t.teamName; });
-      grid.appendChild(place(el('div', 'bracket-league', league), '1 / 3', row));
-
-      var lds = [
-        matchup('LDS', [s[0], s[3]], [], ctx.wins),
-        matchup('LDS', [s[1], s[2]], [], ctx.wins)
-      ];
-      var lcs = matchup('LCS', [lds[0].winner, lds[1].winner],
-                        ['Division Series winner', 'Division Series winner'], ctx.wins);
-      champions[league] = lcs.winner;
-
-      var lcsBox = place(matchupBox(lcs, ctx), 2, (row + 1) + ' / ' + (row + 3));
-      [0, 1].forEach(function (t) {
-        var ldsBox = place(matchupBox(lds[t], ctx), 1, row + 1 + t);
-        grid.appendChild(ldsBox);
-        links.push({from: ldsBox, to: lcsBox, slot: t});
-      });
-      grid.appendChild(lcsBox);
-      lcsBoxes[league] = lcsBox;
-    });
-
-    // The semifinal's games name its teams; the third pennant winner waits for the cup series
-    var csfTeams = seriesTeams('CSF', postseason, ctx) || [null, null];
-    var csf = matchup('CSF', csfTeams, ['Pennant winner', 'Pennant winner'], ctx.wins);
-    var waiting = null;
-    if (csfTeams[0]) {
-      leagues.forEach(function (league) {
-        var c = champions[league];
-        if (c && csfTeams.indexOf(c) < 0) { waiting = c; }
-      });
-    }
-    var cupTeams = seriesTeams('MCS', postseason, ctx) || [waiting, csf.winner];
-    var cup = matchup('MCS', cupTeams, ['Best pennant winner', 'Semifinal winner'], ctx.wins);
-
-    var csfBox = place(matchupBox(csf, ctx), 3, '5 / 9');
-    var cupBox = place(matchupBox(cup, ctx), 4, '4 / 8');
-    grid.appendChild(csfBox);
-    grid.appendChild(cupBox);
-    leagues.forEach(function (league) {
-      var c = champions[league];
-      if (c && csfTeams.indexOf(c) >= 0) {
-        links.push({from: lcsBoxes[league], to: csfBox, slot: csfTeams.indexOf(c)});
-      } else if (c && cupTeams.indexOf(c) >= 0) {
-        links.push({from: lcsBoxes[league], to: cupBox, slot: cupTeams.indexOf(c)});
-      }
-    });
-    var csfSlot = csf.winner && cupTeams.indexOf(csf.winner) >= 0 ? cupTeams.indexOf(csf.winner) : 1;
-    links.push({from: csfBox, to: cupBox, slot: csfSlot});
-
-    var redraw = function () { drawLines(grid, path, links); };
-    if (window.ResizeObserver) {
-      new ResizeObserver(redraw).observe(grid);
-    }
-    window.addEventListener('resize', redraw);
-    redraw();
   }
 
   return {draw: draw};
