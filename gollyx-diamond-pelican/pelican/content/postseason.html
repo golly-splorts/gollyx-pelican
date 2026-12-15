@@ -29,10 +29,9 @@
     <div class="col-lg-12">
       <div class="text-center lead postseason-jump-to">Jump to:</div>
       <div class="text-center lead" id="postseason-toc-text">
-        <a class="postseason-toc-text" id="lds-postseason-toc-text" href="#lds">Division Series</a>
-        <a class="postseason-toc-text" id="lcs-postseason-toc-text" href="#lcs">Championship Series</a>
-        <a class="postseason-toc-text" id="csf-postseason-toc-text" href="#csf">Cup Semifinal</a>
-        <a class="postseason-toc-text" id="mcs-postseason-toc-text" href="#mcs">Diamond Cup</a>
+        <a class="postseason-toc-text" id="bracket-postseason-toc-text" href="#bracket" style="display: none">Bracket</a>
+        <a class="postseason-toc-text" id="mcs-postseason-toc-text" href="#mcs" style="display: none">Diamond Cup</a>
+        <a class="postseason-toc-text" id="lcs-postseason-toc-text" href="#lcs" style="display: none">League Championship Series</a>
       </div>
     </div>
   </div>
@@ -51,37 +50,24 @@
 </div>
 
 
+<div class="container invisible" id="postseason-bracket-container">
+  <a name="bracket" class="padded-anchor"></a>
+  <div class="postseason-bracket" id="postseason-bracket">
+  </div>
+</div>
+
+
 <div class="container invisible" id="postseason-mcs-container">
 
   <div class="row justify-content-md-center postseason-series-header">
     <div class="col-lg-8">
         <a name="mcs" class="padded-anchor"></a>
         <h2 class="text-center">Diamond Cup</h2>
-        <p class="text-center lead">Best of 7</p>
+        <p class="text-center lead">The three league champions, first to 3 wins</p>
     </div>
   </div>
 
-  <div class="row justify-content-lg-center posteseason-leagues-container" id="mcs-leagues-container">
-    <div class="col-lg-6" id="mcs-league-container">
-    </div>
-  </div>
-
-</div>
-
-
-<div class="container invisible" id="postseason-csf-container">
-
-  <div class="row justify-content-md-center postseason-series-header">
-    <div class="col-lg-8">
-        <a name="csf" class="padded-anchor"></a>
-        <h2 class="text-center">Diamond Cup Semifinal</h2>
-        <p class="text-center lead">Best of 5</p>
-    </div>
-  </div>
-
-  <div class="row justify-content-lg-center posteseason-leagues-container" id="csf-leagues-container">
-    <div class="col-lg-6" id="csf-league-container">
-    </div>
+  <div class="row justify-content-center postseason-leagues-container" id="mcs-league-container">
   </div>
 
 </div>
@@ -93,7 +79,7 @@
     <div class="col-lg-8">
         <a name="lcs" class="padded-anchor"></a>
         <h2 class="text-center">League Championship Series</h2>
-        <p class="text-center lead">Best of 7</p>
+        <p class="text-center lead">Each league's three division winners, first to 3 wins</p>
     </div>
   </div>
 
@@ -114,61 +100,12 @@
 </div>
 
 
-<div class="container invisible" id="postseason-lds-container">
-
-  <div class="row justify-content-lg-center postseason-series-header" id="lds-series-header">
-    <div class="col-lg-10">
-      <a name="lds" class="padded-anchor"></a>
-      <h2 class="text-center">League Division Series</h2>
-      <p class="text-center lead">Best of 5</p>
-    </div>
-  </div>
-
-  <div class="postseason-leagues-container" id="lds-leagues-container">
-
-    <div class="row justify-content-lg-center postseason-leagues-container" id="lds-series-1-leagues-container">
-
-      <div class="col-lg-4 league-container league-1-container" id="lds-league-1-series-1-container">
-        <h4 class="text-center league-container-header"><span id="lds-league-1-series-1-name"></span></h4>
-      </div>
-
-      <div class="col-lg-4 league-container league-2-container" id="lds-league-2-series-1-container">
-        <h4 class="text-center league-container-header"><span id="lds-league-2-series-1-name"></span></h4>
-      </div>
-
-      <div class="col-lg-4 league-container league-3-container" id="lds-league-3-series-1-container">
-        <h4 class="text-center league-container-header"><span id="lds-league-3-series-1-name"></span></h4>
-      </div>
-
-    </div>
-
-    <div class="row justify-content-lg-center postseason-leagues-container" id="lds-series-2-leagues-container">
-
-      <div class="col-lg-4 league-container league-1-container" id="lds-league-1-series-2-container">
-        <h4 class="text-center league-container-header"><span id="lds-league-1-series-2-name"></span></h4>
-      </div>
-
-      <div class="col-lg-4 league-container league-2-container" id="lds-league-2-series-2-container">
-        <h4 class="text-center league-container-header"><span id="lds-league-2-series-2-name"></span></h4>
-      </div>
-
-      <div class="col-lg-4 league-container league-3-container" id="lds-league-3-series-2-container">
-        <h4 class="text-center league-container-header"><span id="lds-league-3-series-2-name"></span></h4>
-      </div>
-
-    </div>
-
-  </div>
-
-</div>
-
-
 
 <div class="container invisible" id="container-postseason-waiting">
 
     <div class="row text-center notify-header">
       <div class="col-md-12">
-          <h4 class="text-success">The postseason will begin on Day 28...</h4>
+          <h4 class="text-success">The postseason will begin on Day 34.</h4>
       </div>
     </div>
 
@@ -218,5 +155,6 @@
 
 {% endblock %}
 {% block javascript %}
+<script type="text/javascript" src="{{ SITEURL }}/theme/js/bracket.js"></script>
 <script type="text/javascript" src="postseason.js"></script>
 {% endblock %}
