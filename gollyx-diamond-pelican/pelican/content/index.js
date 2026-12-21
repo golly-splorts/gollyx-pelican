@@ -178,7 +178,7 @@
      */
     mode1019 : function(mode, countdownStart) {
       if (mode == 11) {
-        // Overnight break: count down to the next game day and list its games
+        // Between game blocks: count down to the next game day and list its games
         var container = this.filterContainers('container-mode11');
         this.updateSeasonHeader();
         this.updateCountdownClock(countdownStart);
@@ -272,7 +272,8 @@
           fetch(url)
           .then(res => res.json())
           .then((todayApiResult) => {
-            var day = todayApiResult[1] + 1;
+            // /today gives the last day played (0-indexed); between game blocks the header names the next day
+            var day = todayApiResult[1] + ((this.mode == 11) ? 2 : 1);
             var dayNumber = document.getElementById('landing-header-day-number');
             dayNumber.innerHTML = day;
             dayText.classList.remove('invisible');
