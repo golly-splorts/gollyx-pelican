@@ -1,7 +1,7 @@
 import os, re, glob
 
 
-GOLLYX_PELICAN_VERSION = "815.4"
+GOLLYX_PELICAN_VERSION = "815.5"
 
 
 # Yes, this is supposed to be UI not URI...
