@@ -427,15 +427,14 @@ div.league-container, div#ws-league-container { margin-top: 24px; }
 
 .postseason-bracket { margin-top: 56px; }
 .bracket-heading { margin-bottom: 24px; }
-.bracket-scroll { overflow-x: auto; padding-bottom: 8px; }
+.bracket-scroll { padding-bottom: 8px; }
 
 .bracket {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(4, minmax(210px, 1fr));
-  column-gap: 32px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: 24px;
   row-gap: 12px;
-  min-width: 960px;
 }
 
 .bracket-lines { position: absolute; top: 0; left: 0; pointer-events: none; overflow: visible; }
@@ -479,7 +478,7 @@ div.league-container, div#ws-league-container { margin-top: 24px; }
 
 .bracket-matchup-active { border-color: var(--accent-line); box-shadow: 0 0 0 3px var(--accent-soft); }
 
-.bracket-slot { display: flex; align-items: center; gap: 7px; height: 38px; padding: 0 9px; min-width: 0; }
+.bracket-slot { display: flex; align-items: center; gap: 7px; min-height: 38px; padding: 5px 9px; min-width: 0; }
 .bracket-slot + .bracket-slot { border-top: 1px solid var(--border); }
 .bracket-seed { flex: none; width: 20px; text-align: right; color: var(--muted); font-family: var(--mono); font-size: 12px; }
 
@@ -495,12 +494,40 @@ div.league-container, div#ws-league-container { margin-top: 24px; }
   mask-position: center;
 }
 
-.bracket-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; font-size: 14px; }
+.bracket-name { flex: 1; min-width: 0; overflow-wrap: break-word; line-height: 1.2; font-weight: 600; font-size: 14px; }
 .bracket-wins { flex: none; min-width: 12px; text-align: right; font-family: var(--mono); font-weight: 700; font-size: 14px; font-variant-numeric: tabular-nums; }
 .bracket-wins:empty { display: none; }
 .bracket-slot-won .bracket-name { font-weight: 800; }
 .bracket-slot-lost { opacity: 0.4; }
 .bracket-placeholder { color: var(--muted); font-size: 13px; font-style: italic; }
+
+/* Narrow screens: the four rounds still fit side by side, with smaller type and no seed numbers */
+@media (max-width: 991.98px) {
+  .bracket { column-gap: 14px; }
+  .bracket-matchup { margin: 32px 0; }
+  .bracket-matchup-label { white-space: normal; }
+  .bracket-slot { gap: 5px; padding: 4px 6px; }
+  .bracket-seed { display: none; }
+  .bracket-name, .bracket-wins { font-size: 12px; }
+  .bracket-round-name { font-size: 13px; }
+}
+@media (max-width: 767.98px) {
+  .bracket { column-gap: 8px; }
+  .bracket-icon { display: none; }
+  .bracket-slot { padding: 3px 4px; }
+  .bracket-name, .bracket-wins { font-size: 10px; }
+}
+@media (max-width: 575.98px) {
+  .bracket { column-gap: 6px; }
+  .bracket-slot { gap: 3px; padding: 3px; }
+  .bracket-name, .bracket-wins { font-size: 9px; }
+  .bracket-wins { min-width: 6px; }
+  .bracket-round-name { font-size: 11px; }
+  .bracket-round-length, .bracket-matchup-label, .bracket-placeholder { font-size: 9px; }
+}
+@media (max-width: 359.98px) {
+  .bracket-name, .bracket-wins { font-size: 8px; }
+}
 
 /* ---------- champion / countdown / minilife ---------- */
 
