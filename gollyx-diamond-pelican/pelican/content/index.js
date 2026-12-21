@@ -178,9 +178,10 @@
      */
     mode1019 : function(mode, countdownStart) {
       if (mode == 11) {
-        // Overnight break: count down to the next game day and list its games
+        // Between game blocks: count down to the next game day and list its games
         var container = this.filterContainers('container-mode11');
         this.updateSeasonHeader();
+        this.updateBreakTitle(countdownStart);
         this.updateCountdownClock(countdownStart);
         this.populateSeasonGames(mode, container);
         return;
@@ -272,7 +273,8 @@
           fetch(url)
           .then(res => res.json())
           .then((todayApiResult) => {
-            var day = todayApiResult[1] + 1;
+            // /today gives the last day played (0-indexed); between game blocks the header names the next day
+            var day = todayApiResult[1] + ((this.mode == 11) ? 2 : 1);
             var dayNumber = document.getElementById('landing-header-day-number');
             dayNumber.innerHTML = day;
             dayText.classList.remove('invisible');
@@ -288,6 +290,20 @@
         }
       }
 
+    },
+
+    /**
+     * Title the page between game blocks: Night Watch until 6 AM (6 hours before the 12 PM block), then Day Break
+     */
+    updateBreakTitle : function(countdownSeconds) {
+      var title = document.getElementById('landing-header-break-title');
+      var dawnSeconds = 6 * 3600;
+      if (countdownSeconds > dawnSeconds) {
+        title.innerHTML = 'Night Watch';
+        setTimeout(function() { title.innerHTML = 'Day Break'; }, (countdownSeconds - dawnSeconds) * 1000);
+      } else {
+        title.innerHTML = 'Day Break';
+      }
     },
 
     updateCountdownClock : function(countdownSeconds) {
