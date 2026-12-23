@@ -1,6 +1,6 @@
 /*
  * Radial tree bracket: the nine division winners on the outer ring, each league's champion on the inner ring, and
- * the Diamond Cup champion in the center. Each league championship series (LCS) and the Diamond Cup series (MCS)
+ * the Diamond Cup champion in the center. Each league championship series (LCS) and the Diamond Cup series (DCS)
  * is three teams per game, first to 3 wins; the winner's path is drawn thick in its team color.
  * Series wins come from the API's /postseason response, which holds only games that have aired.
  */
@@ -99,9 +99,9 @@ var PostseasonBracket = (function () {
 
   function svg(leagues, seeds, info, wins) {
     var edges = '', nodes = '', labels = '';
-    var lcs = wins.LCS || {}, mcs = wins.MCS || {};
+    var lcs = wins.LCS || {}, dcs = wins.DCS || {};
     var champs = leagues.map(league => winnerOf(seeds[league].map(t => t.teamName), lcs));
-    var cup = winnerOf(champs.filter(c => c), mcs);
+    var cup = winnerOf(champs.filter(c => c), dcs);
 
     leagues.forEach((league, i) => {
       var al = i * 120, pl = polar(RL, al), lw = champs[i];
@@ -128,7 +128,7 @@ var PostseasonBracket = (function () {
         labels += textBlock(polar(RT + R[2] + 10, a), a, lines);
       });
       var title = lw ? league + ': ' + lw + ' won the league series' +
-        (lw in mcs ? ', ' + plural(mcs[lw]) + ' in the Diamond Cup series' : '') : '';
+        (lw in dcs ? ', ' + plural(dcs[lw]) + ' in the Diamond Cup series' : '') : '';
       nodes += node(pl, R[1], lw ? info[lw] : null, title);
     });
     nodes += node([0, 0], R[0], cup ? info[cup] : null, cup ? cup + ' won the Diamond Cup' : '');
@@ -151,7 +151,7 @@ var PostseasonBracket = (function () {
    * Draw the bracket into elem.
    * seeds: API /seeds ({league: [{teamName, teamWinLoss}, ...]}, the league's three division winners)
    * teams: API /teams ([{teamName, teamAbbr, teamColor, division, ...}])
-   * postseason: API /postseason ({LCS: [[game, ...], ...], MCS: [[game], ...]})
+   * postseason: API /postseason ({LCS: [[game, ...], ...], DCS: [[game], ...]})
    */
   function draw(elem, seeds, teams, postseason) {
     var leagues = Object.keys(seeds).sort();

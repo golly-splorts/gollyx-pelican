@@ -323,7 +323,7 @@
       if (elem == null) {
         return;
       }
-      var activeSeries = {20: 'LCS', 30: 'LCS', 21: 'MCS', 31: 'MCS'}[this.mode];
+      var activeSeries = {20: 'LCS', 30: 'LCS', 21: 'DCS', 31: 'DCS'}[this.mode];
       var api = this.baseApiUrl;
       Promise.all(['/seeds', '/teams', '/postseason'].map(endpoint => fetch(api + endpoint).then(res => res.json())))
       .then(([seeds, teams, postseason]) => {
@@ -480,7 +480,7 @@
         if (mode == 20) {
           this.fillColumns(games, 'scheduled-postgame-template', {});
         } else {
-          var cup = document.getElementById('mcs-league-waiting-container');
+          var cup = document.getElementById('dcs-league-waiting-container');
           games.forEach(game => GameCard.add(cup, 'scheduled-postgame-template', game, {}));
         }
       });
@@ -496,7 +496,7 @@
         if (mode == 30) {
           this.fillColumns(games, 'inprogress-postgame-template', opts);
         } else {
-          var cup = document.getElementById('mcs-league-ongoing-container');
+          var cup = document.getElementById('dcs-league-ongoing-container');
           games.forEach(game => GameCard.add(cup, 'inprogress-postgame-template', game, opts));
         }
       });
