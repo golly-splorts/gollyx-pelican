@@ -14,7 +14,7 @@
       'postseason-toc-container',
       'postseason-champion-container',
       'postseason-bracket-container',
-      'postseason-mcs-container',
+      'postseason-dcs-container',
       'postseason-lcs-container'
     ],
 
@@ -164,7 +164,7 @@
     },
 
     /**
-     * Get the postseason games and fill the bracket, the Diamond Cup series (MCS) and the three league
+     * Get the postseason games and fill the bracket, the Diamond Cup series (DCS) and the three league
      * championship series (LCS).
      */
     processPostseasonData : function(season0) {
@@ -188,10 +188,10 @@
 
         // In the current season, a series that has not started is missing or an empty list
         var lcs = postseasonApiResult['LCS'] || [];
-        var mcs = postseasonApiResult['MCS'] || [];
-        if (mcs.length > 0) {
-          this.addTocLink('mcs');
-          this.fillMcsContainer(mcs);
+        var dcs = postseasonApiResult['DCS'] || [];
+        if (dcs.length > 0) {
+          this.addTocLink('dcs');
+          this.fillDcsContainer(dcs);
         }
         if (lcs.length > 0) {
           this.addTocLink('lcs');
@@ -252,15 +252,15 @@
     /**
      * Fill the Diamond Cup series row, one column per game.
      */
-    fillMcsContainer : function(miniseason) {
-      var row = document.getElementById('mcs-league-container');
+    fillDcsContainer : function(miniseason) {
+      var row = document.getElementById('dcs-league-container');
       [].concat.apply([], miniseason).forEach(g => {
         var column = document.createElement('div');
         column.classList.add('col-lg-4', 'league-container');
         row.appendChild(column);
         this.addGame(g, column);
       });
-      document.getElementById('postseason-mcs-container').classList.remove('invisible');
+      document.getElementById('postseason-dcs-container').classList.remove('invisible');
     },
 
     addGame : function(game, container) {
@@ -360,7 +360,7 @@
     },
 
     /**
-     * Show the table of contents link to a section (bracket, mcs or lcs)
+     * Show the table of contents link to a section (bracket, dcs or lcs)
      */
     addTocLink : function(lower) {
       var idLabel = lower + '-postseason-toc-text';
