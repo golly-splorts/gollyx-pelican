@@ -293,11 +293,11 @@
     },
 
     /**
-     * Title the page between game blocks: Night Watch until 6 AM (6 hours before the 12 PM block), then Day Break
+     * Title the page between game blocks: Night Watch until 6 AM (3 hours before the 9 AM block), then Day Break
      */
     updateBreakTitle : function(countdownSeconds) {
       var title = document.getElementById('landing-header-break-title');
-      var dawnSeconds = 6 * 3600;
+      var dawnSeconds = 3 * 3600;
       if (countdownSeconds > dawnSeconds) {
         title.innerHTML = 'Night Watch';
         setTimeout(function() { title.innerHTML = 'Day Break'; }, (countdownSeconds - dawnSeconds) * 1000);
