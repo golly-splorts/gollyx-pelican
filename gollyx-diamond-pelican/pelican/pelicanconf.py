@@ -1,7 +1,9 @@
-import os, re, glob
+import os, re, glob, time
 
 
 GOLLYX_PELICAN_VERSION = "815.6"
+# Build stamp on CSS and JS links, so a reload after a deploy fetches the new files
+GOLLYX_BUILD = str(int(time.time()))
 
 
 # Yes, this is supposed to be UI not URI...

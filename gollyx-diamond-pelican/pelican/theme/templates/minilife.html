@@ -28,7 +28,7 @@ minilife requires javascript,
 add this to pelican pages:
 
 {% block javascript %}
-<script type="text/javascript" src="{{ SITEURL }}/theme/js/json-sans-eval.js"></script>
-<script type="text/javascript" src="{{ SITEURL }}/theme/js/minilife.js"></script>
+<script type="text/javascript" src="{{ SITEURL }}/theme/js/json-sans-eval.js?v={{ GOLLYX_BUILD }}"></script>
+<script type="text/javascript" src="{{ SITEURL }}/theme/js/minilife.js?v={{ GOLLYX_BUILD }}"></script>
 {% endblock %}
 -->

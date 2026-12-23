@@ -327,14 +327,14 @@
 
 {% endblock %}
 {% block css %}
-  <link href="{{ SITEURL }}/theme/css/flipdown.min.css"  rel="stylesheet" type="text/css">
+  <link href="{{ SITEURL }}/theme/css/flipdown.min.css?v={{ GOLLYX_BUILD }}"  rel="stylesheet" type="text/css">
   <!-- re-include custom.css to override some flipdown.css settings -->
-  <link href="{{ SITEURL }}/theme/css/custom.css"  rel="stylesheet" type="text/css">
+  <link href="{{ SITEURL }}/theme/css/custom.css?v={{ GOLLYX_BUILD }}"  rel="stylesheet" type="text/css">
 {% endblock %}
 {% block javascript %}
-  <script type="text/javascript" src="{{ SITEURL }}/theme/js/json-sans-eval.js"></script>
-  <script type="text/javascript" src="{{ SITEURL }}/theme/js/minilife_core.js"></script>
-  <script type="text/javascript" src="{{ SITEURL }}/theme/js/flipdown.min.js"></script>
-  <script type="text/javascript" src="{{ SITEURL }}/theme/js/bracket.js"></script>
-  <script type="text/javascript" src="index.js"></script>
+  <script type="text/javascript" src="{{ SITEURL }}/theme/js/json-sans-eval.js?v={{ GOLLYX_BUILD }}"></script>
+  <script type="text/javascript" src="{{ SITEURL }}/theme/js/minilife_core.js?v={{ GOLLYX_BUILD }}"></script>
+  <script type="text/javascript" src="{{ SITEURL }}/theme/js/flipdown.min.js?v={{ GOLLYX_BUILD }}"></script>
+  <script type="text/javascript" src="{{ SITEURL }}/theme/js/bracket.js?v={{ GOLLYX_BUILD }}"></script>
+  <script type="text/javascript" src="index.js?v={{ GOLLYX_BUILD }}"></script>
   {% endblock %}
