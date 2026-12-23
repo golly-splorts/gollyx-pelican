@@ -196,8 +196,8 @@
       var dayContainer = document.getElementById('day-buttons-container');
       dayContainer.classList.remove('invisible');
 
-      // nine day buttons per row: 27 days make three rows
-      var daysPerRow = 9;
+      // eleven day buttons per row: the 33 days make three rows, one per game block
+      var daysPerRow = 11;
       var dayButtonsDivRow, rowButtonUlList;
 
       for (var iDay = 0; iDay < seasonApiResult.length; iDay++) {
