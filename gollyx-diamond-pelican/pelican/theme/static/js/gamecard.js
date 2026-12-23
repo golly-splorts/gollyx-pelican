@@ -51,14 +51,13 @@ var GameCard = (function () {
       }
     }
 
-    // On cards that show scores, grey out every team but the winner
+    // On cards that show scores, mark the winner and grey out every other team
     if (scores.length > 1 && elem.getElementsByClassName('livecells1').length > 0) {
       var best = Math.max.apply(null, scores.map(s => s[1]));
       if (scores.filter(s => s[1] == best).length == 1) {
         scores.forEach(s => {
-          if (s[1] < best) {
-            each(elem, 'game-card-team' + s[0], e => e.classList.add('game-card-lost'));
-          }
+          var cls = (s[1] < best) ? 'game-card-lost' : 'game-card-won';
+          each(elem, 'game-card-team' + s[0], e => e.classList.add(cls));
         });
       }
     }

@@ -381,6 +381,12 @@ div.league-container, div#ws-league-container { margin-top: 24px; }
   mask-position: center;
 }
 
+/* Season page cards: the winner's icon, and an empty box for each losing team, centered in the icon's width */
+.finished-game-card .team-swatch { margin: 0 6px; }
+.finished-game-card .team-icon-mark,
+.finished-game-card .game-card-won .team-swatch { display: none; }
+.finished-game-card .game-card-won .team-icon-mark { display: block; }
+
 .game-card-lost .team-swatch {
   background: transparent;
   border: 2px solid currentColor;
