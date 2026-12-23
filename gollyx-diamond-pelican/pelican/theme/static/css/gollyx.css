@@ -367,6 +367,20 @@ div.league-container, div#ws-league-container { margin-top: 24px; }
   background: currentColor;
 }
 
+/* Team icon in the team's color: the icon SVG (set per card in gamecard.js) masks a block of currentColor */
+.team-icon-mark {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  background: currentColor;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+
 .game-card-lost .team-swatch {
   background: transparent;
   border: 2px solid currentColor;

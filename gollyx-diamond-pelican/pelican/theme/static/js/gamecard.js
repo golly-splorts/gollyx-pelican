@@ -30,6 +30,10 @@ var GameCard = (function () {
       if (game[t + 'Color']) {
         each(elem, t + 'color', e => { e.style.color = game[t + 'Color']; });
       }
+      if (game[t + 'Abbr']) {
+        var mask = 'url(../img/' + game[t + 'Abbr'].toLowerCase() + '.svg)';
+        each(elem, t + 'icon', e => { e.style.webkitMaskImage = mask; e.style.maskImage = mask; });
+      }
       if (game[t + 'WinLoss']) {
         each(elem, t + 'record', e => { e.innerHTML = record(game[t + 'WinLoss']); });
       }
